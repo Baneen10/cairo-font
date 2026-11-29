@@ -26,6 +26,9 @@ if ($use_recaptcha) {
     require_once($CFG->libdir . '/recaptchalib_v2.php');
 }
 
+// قيم الحقول: تبقى معبّأة إذا ظهر خطأ حتى لا يعيد المتقدم كتابتها
+$form = ['fullname' => '', 'email' => '', 'degree' => '', 'specialty' => '', 'bio' => ''];
+
 // معالجة نموذج طلب الانضمام
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_application'])) {
     require_sesskey(); // حماية أمنية مدمجة في Moodle
@@ -36,6 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_application'])
     $specialty = trim(required_param('specialty', PARAM_TEXT));
     $bio = trim(optional_param('bio', '', PARAM_TEXT));
     $honeypot = optional_param('website', '', PARAM_RAW); // حقل مخفي لا يملؤه إلا الروبوت
+    $form = ['fullname' => $fullname, 'email' => $email, 'degree' => $degree, 'specialty' => $specialty, 'bio' => $bio];
 
     // سجل الطلبات السابقة من نفس الـ IP خلال النافذة الزمنية
     $attempts = $ratecache->get($ipkey) ?: [];
@@ -66,17 +70,47 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_application'])
             || core_text::strlen($degree) > 150 || core_text::strlen($bio) > 2000) {
         $error_msg = 'بعض الحقول أطول من المسموح. يرجى اختصار النص.';
     } else {
-        // إرسال إشعار لمدير النظام (Admin) بالبريد الإلكتروني
-        $admin = get_admin();
-        $subject = "طلب انضمام كمعلم جديد: " . $fullname;
-        $messagetext = "تفاصيل المتقدم للانضمام إلى الكادر التدريسي:\n\n"
-                     . "الاسم الكامل: $fullname\n"
-                     . "البريد الإلكتروني: $email\n"
-                     . "اللقب العلمي / الشهادة: $degree\n"
-                     . "التخصص الدقيق: $specialty\n"
-                     . "نبذة ومقترح المقرر: $bio\n";
+        // إرسال الطلب كإشعار رسمي من Moodle لكل مدراء الموقع.
+        // الإشعار يُحفظ في قاعدة البيانات ويظهر في جرس الإشعارات حتى لو لم يكن البريد مضبوطاً،
+        // ويُرسل بالبريد أيضاً إذا كان خادم البريد (SMTP) مضبوطاً. بهذا لا يضيع أي طلب.
+        $subject = 'طلب انضمام كمعلم جديد: ' . $fullname;
+        $lines = [
+            'الاسم الكامل' => $fullname,
+            'البريد الإلكتروني' => $email,
+            'اللقب العلمي / الشهادة' => $degree,
+            'التخصص الدقيق' => $specialty,
+            'نبذة ومقترح المقرر' => $bio,
+        ];
+        $plain = "تفاصيل المتقدم للانضمام إلى الكادر التدريسي:\n\n";
+        $html = '<p>تفاصيل المتقدم للانضمام إلى الكادر التدريسي:</p><ul>';
+        foreach ($lines as $label => $value) {
+            $plain .= $label . ': ' . $value . "\n";
+            $html .= '<li><strong>' . s($label) . ':</strong> ' . s($value) . '</li>';
+        }
+        $html .= '</ul>';
 
-        if (email_to_user($admin, $admin, $subject, $messagetext)) {
+        $sent = 0;
+        foreach (get_admins() as $admin) {
+            $message = new \core\message\message();
+            $message->component = 'moodle';
+            $message->name = 'notices';
+            $message->userfrom = core_user::get_noreply_user();
+            $message->userto = $admin;
+            $message->subject = $subject;
+            $message->fullmessage = $plain;
+            $message->fullmessageformat = FORMAT_PLAIN;
+            $message->fullmessagehtml = $html;
+            $message->smallmessage = $subject;
+            $message->notification = 1;
+            $message->contexturl = (new moodle_url('/join_teacher.php'))->out(false);
+            $message->contexturlname = 'صفحة طلبات الانضمام';
+            $message->replyto = $email; // الرد على الإيميل يذهب مباشرة إلى المتقدم
+            if (message_send($message)) {
+                $sent++;
+            }
+        }
+
+        if ($sent > 0) {
             $attempts[] = time();
             $ratecache->set($ipkey, array_values($attempts));
             unset($SESSION->join_teacher_formtime);
@@ -252,33 +286,33 @@ echo $OUTPUT->header();
                     
                     <div class="form-group">
                         <label>الاسم الثلاثي واللقب *</label>
-                        <input type="text" name="fullname" maxlength="150" class="form-control-custom" placeholder="مثال: د. أحمد محمد علي" required>
+                        <input type="text" name="fullname" maxlength="150" value="<?php echo s($form['fullname']); ?>" class="form-control-custom" placeholder="مثال: د. أحمد محمد علي" required>
                     </div>
 
                     <div class="form-group">
                         <label>البريد الإلكتروني الرسمي أو الشخصي *</label>
-                        <input type="email" name="email" class="form-control-custom" placeholder="name@example.com" required>
+                        <input type="email" name="email" value="<?php echo s($form['email']); ?>" class="form-control-custom" placeholder="name@example.com" required>
                     </div>
 
                     <div class="form-group">
                         <label>اللقب العلمي أو المؤهل الأكاديمي *</label>
                         <select name="degree" class="form-control-custom">
-                            <option value="أستاذ (Professor)">أستاذ (Professor)</option>
-                            <option value="أستاذ مساعد (Assistant Professor)">أستاذ مساعد (Assistant Professor)</option>
-                            <option value="مدرس (Lecturer)">مدرس (Lecturer)</option>
-                            <option value="مدرس مساعد (Assistant Lecturer)">مدرس مساعد (Assistant Lecturer)</option>
-                            <option value="مدرب معتمد / خبير مهني">مدرب معتمد / خبير مهني</option>
+                            <option value="أستاذ (Professor)"<?php echo $form['degree'] === 'أستاذ (Professor)' ? ' selected' : ''; ?>>أستاذ (Professor)</option>
+                            <option value="أستاذ مساعد (Assistant Professor)"<?php echo $form['degree'] === 'أستاذ مساعد (Assistant Professor)' ? ' selected' : ''; ?>>أستاذ مساعد (Assistant Professor)</option>
+                            <option value="مدرس (Lecturer)"<?php echo $form['degree'] === 'مدرس (Lecturer)' ? ' selected' : ''; ?>>مدرس (Lecturer)</option>
+                            <option value="مدرس مساعد (Assistant Lecturer)"<?php echo $form['degree'] === 'مدرس مساعد (Assistant Lecturer)' ? ' selected' : ''; ?>>مدرس مساعد (Assistant Lecturer)</option>
+                            <option value="مدرب معتمد / خبير مهني"<?php echo $form['degree'] === 'مدرب معتمد / خبير مهني' ? ' selected' : ''; ?>>مدرب معتمد / خبير مهني</option>
                         </select>
                     </div>
 
                     <div class="form-group">
                         <label>التخصص الدقيق *</label>
-                        <input type="text" name="specialty" maxlength="200" class="form-control-custom" placeholder="مثال: علوم الحاسوب، إدارة الأعمال..." required>
+                        <input type="text" name="specialty" maxlength="200" value="<?php echo s($form['specialty']); ?>" class="form-control-custom" placeholder="مثال: علوم الحاسوب، إدارة الأعمال..." required>
                     </div>
 
                     <div class="form-group">
                         <label>نبذة مختصرة والمقررات المقترح تدريسها</label>
-                        <textarea name="bio" rows="3" maxlength="2000" class="form-control-custom" placeholder="اكتب نبذة عن خبراتك والمواد التي ترغب بطرحها..."></textarea>
+                        <textarea name="bio" rows="3" maxlength="2000" class="form-control-custom" placeholder="اكتب نبذة عن خبراتك والمواد التي ترغب بطرحها..."><?php echo s($form['bio']); ?></textarea>
                     </div>
 
                     <?php if ($use_recaptcha): ?>
