@@ -5,7 +5,20 @@ $query = optional_param('q', '', PARAM_TEXT);
 $filter = optional_param('filter', 'all', PARAM_ALPHA); // all, courses, teachers, students
 
 $PAGE->set_url(new moodle_url('/global_search.php', ['q' => $query, 'filter' => $filter]));
+
+// الصفحة متاحة للمستخدمين المسجلين ولحساب الضيف (للتعرّف على المنصة فقط).
+// الزائر غير المسجّل يُدخَل تلقائياً كضيف إذا كان دخول الضيف مفعّلاً في إعدادات الموقع.
+// الضيف لا يرى روابط الملفات الشخصية ولا يستطيع البحث عن الطلاب.
+require_login(null, true);
 $PAGE->set_context(context_system::instance());
+
+// البحث عن الطلاب متاح فقط للمستخدمين المسجلين الذين يملكون صلاحية عرض بيانات المستخدمين
+// (مدير المنصة والمشرفون)، حفاظاً على خصوصية الطلاب.
+$can_search_students = isloggedin() && !isguestuser()
+    && has_capability('moodle/user:viewdetails', context_system::instance());
+if ($filter === 'students' && !$can_search_students) {
+    $filter = 'all';
+}
 $PAGE->set_pagelayout('standard');
 $PAGE->set_title('نتائج البحث في المنصة');
 $PAGE->set_heading('البحث الشامل في المنصة');
@@ -60,9 +73,9 @@ function get_search_variations($term) {
 
 /**
  * 3. محرك المطابقة الذكية التلقائية (يكتشف الأخطاء الإملائية لأي اسم تدريسي أو مقرر تلقائياً)
+ * يستقبل نصاً موحّداً مسبقاً عبر normalize_search_text() لتسريع البحث.
  */
-function smart_match($haystack, $search_variations) {
-    $clean_haystack = normalize_search_text($haystack);
+function smart_match($clean_haystack, $search_variations) {
     $haystack_words = explode(' ', $clean_haystack);
 
     foreach ($search_variations as $variant) {
@@ -86,7 +99,7 @@ function smart_match($haystack, $search_variations) {
                 // حساب نسبة التشابه بين الكلمتين
                 similar_text($v_word, $h_word, $percent);
                 // إذا كانت نسبة التشابه 75% فأكثر (مثلاً خطأ بحرف أو حرفين في اسم أستاذ أو مقرر)
-                if ($percent >= 75) {
+                if ($percent >= 90) {
                     return true;
                 }
             }
@@ -95,62 +108,136 @@ function smart_match($haystack, $search_variations) {
     return false;
 }
 
+/**
+ * 4. فهرس البحث: نصوص موحّدة جاهزة لكل مقرر / تدريسي / طالب بالشكل [id => نص].
+ * يُبنى مرة واحدة ويُحفظ في ذاكرة Moodle المؤقتة (cache) لمدة 10 دقائق،
+ * فلا تُقرأ كل السجلات من قاعدة البيانات مع كل عملية بحث.
+ */
+function get_search_index($type) {
+    global $DB;
+
+    $ttl = 600; // مدة صلاحية الفهرس بالثواني
+    $cache = cache::make_from_params(cache_store::MODE_APPLICATION, 'core', 'platform_global_search',
+        [], ['simplekeys' => true]);
+    $cached = $cache->get($type);
+    if ($cached !== false && $cached['time'] > time() - $ttl) {
+        return $cached['index'];
+    }
+
+    $index = [];
+    if ($type === 'courses') {
+        $rs = $DB->get_recordset_select('course', 'id <> :siteid AND visible = 1', ['siteid' => SITEID],
+            '', 'id, fullname, shortname, summary');
+        foreach ($rs as $c) {
+            $index[$c->id] = normalize_search_text($c->fullname . ' ' . $c->shortname . ' ' . strip_tags($c->summary));
+        }
+        $rs->close();
+    } else {
+        $roles = ($type === 'teachers') ? ['editingteacher', 'teacher'] : ['student'];
+        list($rolesql, $params) = $DB->get_in_or_equal($roles, SQL_PARAMS_NAMED);
+        $params['courselevel'] = CONTEXT_COURSE;
+        $sql = "SELECT u.id, u.firstname, u.lastname, u.firstnamephonetic, u.lastnamephonetic,
+                       u.middlename, u.alternatename, u.username, u.description
+                  FROM {user} u
+                 WHERE u.deleted = 0 AND u.suspended = 0
+                   AND u.id IN (SELECT ra.userid
+                                  FROM {role_assignments} ra
+                                  JOIN {role} r ON r.id = ra.roleid
+                                  JOIN {context} ctx ON ctx.id = ra.contextid
+                                 WHERE ctx.contextlevel = :courselevel
+                                   AND r.shortname $rolesql)";
+        $rs = $DB->get_recordset_sql($sql, $params);
+        foreach ($rs as $u) {
+            if ($type === 'teachers') {
+                // لا نبحث باسم المستخدم (username) للتدريسيين لأن البحث متاح للزوار.
+                $text = fullname($u) . ' ' . strip_tags((string)$u->description);
+            } else {
+                $text = fullname($u) . ' ' . $u->username;
+            }
+            $index[$u->id] = normalize_search_text($text);
+        }
+        $rs->close();
+    }
+
+    $cache->set($type, ['time' => time(), 'index' => $index]);
+    return $index;
+}
+
+/**
+ * 5. تطبيق البحث على فهرس وإرجاع أرقام السجلات المطابقة (بحد أقصى $limit).
+ */
+function search_index($index, $search_variations, $limit = 50) {
+    $ids = [];
+    foreach ($index as $id => $text) {
+        if (smart_match($text, $search_variations)) {
+            $ids[] = $id;
+            if (count($ids) >= $limit) {
+                break;
+            }
+        }
+    }
+    return $ids;
+}
+
 $courses = [];
 $teachers = [];
 $students = [];
 
 $search_term = trim($query);
+// حدّ أمني لطول البحث: يمنع هجوم حجب الخدمة (DoS) عبر عبارات بحث ضخمة
+// تُرهق المطابقة التقريبية. الحدّ الأدنى حرفان، والأقصى 100 حرف.
+if (mb_strlen($search_term, 'UTF-8') > 100) {
+    $search_term = mb_substr($search_term, 0, 100, 'UTF-8');
+}
+if (mb_strlen($search_term, 'UTF-8') < 2) {
+    $search_term = '';
+}
+$userfields = 'id, firstname, lastname, firstnamephonetic, lastnamephonetic, middlename, alternatename, description, descriptionformat';
+
+/**
+ * جلب المستخدمين المطابقين مع إعادة فحص الحذف والإيقاف وقت العرض،
+ * لأن فهرس البحث مخزّن 10 دقائق وقد يحوي مستخدماً حُذف أو أُوقف بعد بنائه.
+ */
+function fetch_active_users(array $ids, string $fields): array {
+    global $DB;
+    if (!$ids) {
+        return [];
+    }
+    list($insql, $params) = $DB->get_in_or_equal($ids, SQL_PARAMS_NAMED);
+    return $DB->get_records_select('user', "id $insql AND deleted = 0 AND suspended = 0", $params, 'firstname ASC', $fields);
+}
 
 if (!empty($search_term)) {
     $search_variations = get_search_variations($search_term);
 
     // 1. البحث في المقررات الدراسية
     if ($filter === 'all' || $filter === 'courses') {
-        $all_courses = $DB->get_records_select('course', 'id != 1 AND visible = 1', null, 'fullname ASC');
-        foreach ($all_courses as $course) {
-            $text_to_search = $course->fullname . ' ' . $course->shortname . ' ' . strip_tags($course->summary);
-            if (smart_match($text_to_search, $search_variations)) {
-                $courses[$course->id] = $course;
-            }
+        $ids = search_index(get_search_index('courses'), $search_variations);
+        if ($ids) {
+            list($insql, $params) = $DB->get_in_or_equal($ids, SQL_PARAMS_NAMED);
+            $courses = $DB->get_records_select('course', "id $insql AND visible = 1", $params, 'fullname ASC', 'id, fullname, summary, summaryformat');
         }
     }
 
     // 2. البحث في التدريسيين
     if ($filter === 'all' || $filter === 'teachers') {
-        $sql_teachers = "SELECT DISTINCT u.* 
-                         FROM {user} u
-                         JOIN {role_assignments} ra ON ra.userid = u.id
-                         JOIN {role} r ON r.id = ra.roleid
-                         WHERE u.deleted = 0 AND u.suspended = 0
-                         AND r.shortname IN ('editingteacher', 'teacher')
-                         ORDER BY u.firstname ASC";
-        $all_teachers = $DB->get_records_sql($sql_teachers);
-        foreach ($all_teachers as $teacher) {
-            $text_to_search = fullname($teacher) . ' ' . $teacher->username . ' ' . strip_tags($teacher->description);
-            if (smart_match($text_to_search, $search_variations)) {
-                $teachers[$teacher->id] = $teacher;
-            }
+        $ids = search_index(get_search_index('teachers'), $search_variations);
+        if ($ids) {
+            $teachers = fetch_active_users($ids, $userfields);
         }
     }
 
     // 3. البحث في الطلاب
-    if ($filter === 'all' || $filter === 'students') {
-        $sql_students = "SELECT DISTINCT u.* 
-                         FROM {user} u
-                         JOIN {role_assignments} ra ON ra.userid = u.id
-                         JOIN {role} r ON r.id = ra.roleid
-                         WHERE u.deleted = 0 AND u.suspended = 0
-                         AND r.shortname = 'student'
-                         ORDER BY u.firstname ASC";
-        $all_students = $DB->get_records_sql($sql_students);
-        foreach ($all_students as $student) {
-            $text_to_search = fullname($student) . ' ' . $student->username;
-            if (smart_match($text_to_search, $search_variations)) {
-                $students[$student->id] = $student;
-            }
+    if ($can_search_students && ($filter === 'all' || $filter === 'students')) {
+        $ids = search_index(get_search_index('students'), $search_variations);
+        if ($ids) {
+            $students = fetch_active_users($ids, $userfields);
         }
     }
 }
+
+// رابط الملف الشخصي يظهر فقط للمستخدمين المسجلين، لأن Moodle يحوّل الزوار إلى صفحة الدخول.
+$show_profile_links = isloggedin() && !isguestuser();
 
 echo $OUTPUT->header();
 ?>
@@ -243,10 +330,12 @@ echo $OUTPUT->header();
         <form action="" method="get" class="gsearch-form-page">
             <input type="text" name="q" value="<?php echo s($query); ?>" placeholder="اكتب كلمة البحث (مثال: اكسل، IoT، اسم تدريسي...)" required>
             <select name="filter">
-                <option value="all" <?php echo ($filter === 'all') ? 'selected' : ''; ?>>الكل (مقررات، أساتذة، طلاب)</option>
+                <option value="all" <?php echo ($filter === 'all') ? 'selected' : ''; ?>><?php echo $can_search_students ? 'الكل (مقررات، أساتذة، طلاب)' : 'الكل (مقررات وأساتذة)'; ?></option>
                 <option value="courses" <?php echo ($filter === 'courses') ? 'selected' : ''; ?>>المقررات الدراسية فقط</option>
                 <option value="teachers" <?php echo ($filter === 'teachers') ? 'selected' : ''; ?>>التدريسيين فقط</option>
+                <?php if ($can_search_students): ?>
                 <option value="students" <?php echo ($filter === 'students') ? 'selected' : ''; ?>>الطلاب فقط</option>
+                <?php endif; ?>
             </select>
             <button type="submit">بحث</button>
         </form>
@@ -266,7 +355,7 @@ echo $OUTPUT->header();
                     <div class="res-card">
                         <div>
                             <div class="res-title"><?php echo format_string($course->fullname); ?></div>
-                            <div class="res-meta"><?php echo shorten_text(strip_tags($course->summary), 100); ?></div>
+                            <div class="res-meta"><?php echo shorten_text(format_text($course->summary, $course->summaryformat, ['context' => context_course::instance($course->id)]), 100); ?></div>
                         </div>
                         <a href="<?php echo $curl; ?>" class="res-btn">دخول المقرر</a>
                     </div>
@@ -282,10 +371,12 @@ echo $OUTPUT->header();
                 ?>
                     <div class="res-card">
                         <div>
-                            <div class="res-title"><?php echo fullname($teacher); ?></div>
-                            <div class="res-meta"><?php echo !empty($teacher->description) ? shorten_text(strip_tags($teacher->description), 90) : 'عضو هيئة تدريس في المنصة'; ?></div>
+                            <div class="res-title"><?php echo s(fullname($teacher)); ?></div>
+                            <div class="res-meta"><?php echo !empty($teacher->description) ? shorten_text(format_text($teacher->description, $teacher->descriptionformat, ['context' => context_user::instance($teacher->id)]), 90) : 'عضو هيئة تدريس في المنصة'; ?></div>
                         </div>
+                        <?php if ($show_profile_links): ?>
                         <a href="<?php echo $purl; ?>" class="res-btn">الملف الشخصي</a>
+                        <?php endif; ?>
                     </div>
                 <?php endforeach; ?>
             </div>
@@ -299,10 +390,12 @@ echo $OUTPUT->header();
                 ?>
                     <div class="res-card">
                         <div>
-                            <div class="res-title"><?php echo fullname($student); ?></div>
+                            <div class="res-title"><?php echo s(fullname($student)); ?></div>
                             <div class="res-meta">طالب مسجل في المنصة</div>
                         </div>
+                        <?php if ($show_profile_links): ?>
                         <a href="<?php echo $surl; ?>" class="res-btn">عرض الملف</a>
+                        <?php endif; ?>
                     </div>
                 <?php endforeach; ?>
             </div>

@@ -1,12 +1,6 @@
 <?php
 require_once(__DIR__ . '/config.php');
 
-// تفعيل إظهار الأخطاء لمعرفة السبب فوراً في حال حدوث أي مشكلة
-@error_reporting(E_ALL | E_STRICT);
-@ini_set('display_errors', '1');
-$CFG->debug = (E_ALL | E_STRICT);
-$CFG->debugdisplay = 1;
-
 $PAGE->set_url(new moodle_url('/certificates_catalog.php'));
 $PAGE->set_context(context_system::instance());
 $PAGE->set_pagelayout('standard');
@@ -102,7 +96,7 @@ echo $OUTPUT->header();
 
 <div class="cert-container">
     <div class="cert-intro">
-        شهادات موثقة تعكس حجم التحصيل العلمي والمهاري، وتضيف قيمة حقيقية لسيرتك الذاتية أمام جهات التوظيف[cite: 2]. اشترك في المقررات أدناه وأتمّ متطلباتها للحصول على شهادتك المعتمدة تلقائياً.
+        شهادات موثقة تعكس حجم التحصيل العلمي والمهاري، وتضيف قيمة حقيقية لسيرتك الذاتية أمام جهات التوظيف. اشترك في المقررات أدناه وأتمّ متطلباتها للحصول على شهادتك المعتمدة تلقائياً.
     </div>
 
     <?php if (empty($certificates)): ?>
@@ -111,7 +105,7 @@ echo $OUTPUT->header();
         <div class="cert-grid">
             <?php foreach ($certificates as $cert): 
                 $courseurl = new moodle_url('/course/view.php', ['id' => $cert->courseid]);
-                $intro = format_text($cert->intro, $cert->introformat);
+                $intro = format_text($cert->intro, $cert->introformat, ['context' => context_module::instance($cert->cmid)]);
             ?>
                 <div class="cert-card">
                     <div>
@@ -119,7 +113,7 @@ echo $OUTPUT->header();
                         <div class="cert-title"><?php echo format_string($cert->certname); ?></div>
                         <div class="cert-course">المقرر: <?php echo format_string($cert->coursename); ?></div>
                         <div class="cert-desc">
-                            <?php echo !empty(strip_tags($intro)) ? strip_tags($intro) : 'تُمنح هذه الشهادة للطالب تلقائياً عند إتمام كافة متطلبات واجتياز اختبارات هذا المقرر بنجاح.'; ?>
+                            <?php echo trim(strip_tags($intro)) !== '' ? $intro : 'تُمنح هذه الشهادة للطالب تلقائياً عند إتمام كافة متطلبات واجتياز اختبارات هذا المقرر بنجاح.'; ?>
                         </div>
                     </div>
                     <div>

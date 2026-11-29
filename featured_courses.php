@@ -2,6 +2,11 @@
 require_once(__DIR__ . '/config.php');
 
 $PAGE->set_url(new moodle_url('/featured_courses.php'));
+
+// الصفحة متاحة للمستخدمين المسجلين ولحساب الضيف (للتعرّف على المنصة فقط).
+// الزائر غير المسجّل يُدخَل تلقائياً كضيف إذا كان دخول الضيف مفعّلاً في إعدادات الموقع.
+// الضيف لا يرى روابط الملفات الشخصية ولا يستطيع البحث عن الطلاب.
+require_login(null, true);
 $PAGE->set_context(context_system::instance());
 $PAGE->set_pagelayout('standard');
 $PAGE->set_title('مجالات متجددة تواكب العصر');
@@ -14,6 +19,13 @@ $courses = [];
 if (!empty($selected_course_ids)) {
     list($insql, $inparams) = $DB->get_in_or_equal($selected_course_ids);
     $courses = $DB->get_records_select('course', "id $insql AND visible = 1", $inparams, 'fullname ASC');
+}
+
+// إذا لم يُعثر على أي من المقررات المحددة أعلاه (مثلاً أرقام غير موجودة أو مقررات مخفية)،
+// تُعرض أحدث المقررات الظاهرة تلقائياً بدلاً من صفحة فارغة.
+if (empty($courses)) {
+    $courses = $DB->get_records_select('course', 'id <> :siteid AND visible = 1', ['siteid' => SITEID],
+        'timecreated DESC', '*', 0, 8);
 }
 
 echo $OUTPUT->header();
@@ -129,7 +141,7 @@ echo $OUTPUT->header();
                             <div>
                                 <div class="course-title"><?php echo format_string($course->fullname); ?></div>
                                 <div class="course-desc">
-                                    <?php echo !empty($summary) ? strip_tags($summary) : 'منهج أكاديمي متجدد يغطي أحدث المهارات والمعارف التقنية المطلوبة في سوق العمل الحديث.'; ?>
+                                    <?php echo trim(strip_tags($summary)) !== '' ? $summary : 'منهج أكاديمي متجدد يغطي أحدث المهارات والمعارف التقنية المطلوبة في سوق العمل الحديث.'; ?>
                                 </div>
                             </div>
                         </div>
