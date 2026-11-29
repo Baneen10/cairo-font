@@ -89,6 +89,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_application'])
         }
         $html .= '</ul>';
 
+        // نسجّل آخر رقم إشعار قبل الإرسال، حتى نتأكد بعده أن الإشعار انحفظ فعلاً.
+        // ملاحظة: Moodle يحفظ الإشعار أولاً ثم يرسل البريد؛ إذا فشل البريد (لا يوجد SMTP)
+        // ترجع message_send() بفشل رغم أن الإشعار محفوظ وظاهر للمدير. لذلك نعتمد على الحفظ.
+        $lastid = (int)$DB->get_field_sql('SELECT COALESCE(MAX(id), 0) FROM {notifications}');
         $sent = 0;
         foreach (get_admins() as $admin) {
             $message = new \core\message\message();
@@ -110,7 +114,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_application'])
             }
         }
 
-        if ($sent > 0) {
+        $stored = $DB->record_exists_select('notifications', 'id > ? AND subject = ?', [$lastid, $subject]);
+
+        if ($sent > 0 || $stored) {
             $attempts[] = time();
             $ratecache->set($ipkey, array_values($attempts));
             unset($SESSION->join_teacher_formtime);
