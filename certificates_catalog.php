@@ -105,7 +105,7 @@ echo $OUTPUT->header();
         <div class="cert-grid">
             <?php foreach ($certificates as $cert): 
                 $courseurl = new moodle_url('/course/view.php', ['id' => $cert->courseid]);
-                $intro = format_text($cert->intro, $cert->introformat);
+                $intro = format_text($cert->intro, $cert->introformat, ['context' => context_module::instance($cert->cmid)]);
             ?>
                 <div class="cert-card">
                     <div>
@@ -113,7 +113,7 @@ echo $OUTPUT->header();
                         <div class="cert-title"><?php echo format_string($cert->certname); ?></div>
                         <div class="cert-course">المقرر: <?php echo format_string($cert->coursename); ?></div>
                         <div class="cert-desc">
-                            <?php echo !empty(strip_tags($intro)) ? strip_tags($intro) : 'تُمنح هذه الشهادة للطالب تلقائياً عند إتمام كافة متطلبات واجتياز اختبارات هذا المقرر بنجاح.'; ?>
+                            <?php echo trim(strip_tags($intro)) !== '' ? $intro : 'تُمنح هذه الشهادة للطالب تلقائياً عند إتمام كافة متطلبات واجتياز اختبارات هذا المقرر بنجاح.'; ?>
                         </div>
                     </div>
                     <div>

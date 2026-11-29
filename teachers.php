@@ -157,7 +157,7 @@ echo $OUTPUT->header();
                 $courses = $taught_courses[$teacher->id] ?? [];
                 $profileurl = new moodle_url('/user/profile.php', array('id' => $teacher->id));
                 $fullname = fullname($teacher);
-                $bio = format_text($teacher->description, $teacher->descriptionformat);
+                $bio = format_text($teacher->description, $teacher->descriptionformat, ['context' => context_user::instance($teacher->id)]);
             ?>
                 <div class="teacher-card">
                     <div>
@@ -172,8 +172,8 @@ echo $OUTPUT->header();
                             </div>
                         <?php endif; ?>
 
-                        <?php if (!empty($bio)): ?>
-                            <div class="teacher-bio"><?php echo strip_tags($bio); ?></div>
+                        <?php if (trim(strip_tags($bio)) !== ''): ?>
+                            <div class="teacher-bio"><?php echo $bio; ?></div>
                         <?php endif; ?>
 
                         <?php if (!empty($courses)): ?>

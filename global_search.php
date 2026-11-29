@@ -99,7 +99,7 @@ function smart_match($clean_haystack, $search_variations) {
                 // حساب نسبة التشابه بين الكلمتين
                 similar_text($v_word, $h_word, $percent);
                 // إذا كانت نسبة التشابه 75% فأكثر (مثلاً خطأ بحرف أو حرفين في اسم أستاذ أو مقرر)
-                if ($percent >= 75) {
+                if ($percent >= 90) {
                     return true;
                 }
             }
@@ -192,7 +192,20 @@ if (mb_strlen($search_term, 'UTF-8') > 100) {
 if (mb_strlen($search_term, 'UTF-8') < 2) {
     $search_term = '';
 }
-$userfields = 'id, firstname, lastname, firstnamephonetic, lastnamephonetic, middlename, alternatename, description';
+$userfields = 'id, firstname, lastname, firstnamephonetic, lastnamephonetic, middlename, alternatename, description, descriptionformat';
+
+/**
+ * جلب المستخدمين المطابقين مع إعادة فحص الحذف والإيقاف وقت العرض،
+ * لأن فهرس البحث مخزّن 10 دقائق وقد يحوي مستخدماً حُذف أو أُوقف بعد بنائه.
+ */
+function fetch_active_users(array $ids, string $fields): array {
+    global $DB;
+    if (!$ids) {
+        return [];
+    }
+    list($insql, $params) = $DB->get_in_or_equal($ids, SQL_PARAMS_NAMED);
+    return $DB->get_records_select('user', "id $insql AND deleted = 0 AND suspended = 0", $params, 'firstname ASC', $fields);
+}
 
 if (!empty($search_term)) {
     $search_variations = get_search_variations($search_term);
@@ -201,7 +214,8 @@ if (!empty($search_term)) {
     if ($filter === 'all' || $filter === 'courses') {
         $ids = search_index(get_search_index('courses'), $search_variations);
         if ($ids) {
-            $courses = $DB->get_records_list('course', 'id', $ids, 'fullname ASC', 'id, fullname, summary');
+            list($insql, $params) = $DB->get_in_or_equal($ids, SQL_PARAMS_NAMED);
+            $courses = $DB->get_records_select('course', "id $insql AND visible = 1", $params, 'fullname ASC', 'id, fullname, summary, summaryformat');
         }
     }
 
@@ -209,7 +223,7 @@ if (!empty($search_term)) {
     if ($filter === 'all' || $filter === 'teachers') {
         $ids = search_index(get_search_index('teachers'), $search_variations);
         if ($ids) {
-            $teachers = $DB->get_records_list('user', 'id', $ids, 'firstname ASC', $userfields);
+            $teachers = fetch_active_users($ids, $userfields);
         }
     }
 
@@ -217,7 +231,7 @@ if (!empty($search_term)) {
     if ($can_search_students && ($filter === 'all' || $filter === 'students')) {
         $ids = search_index(get_search_index('students'), $search_variations);
         if ($ids) {
-            $students = $DB->get_records_list('user', 'id', $ids, 'firstname ASC', $userfields);
+            $students = fetch_active_users($ids, $userfields);
         }
     }
 }
@@ -341,7 +355,7 @@ echo $OUTPUT->header();
                     <div class="res-card">
                         <div>
                             <div class="res-title"><?php echo format_string($course->fullname); ?></div>
-                            <div class="res-meta"><?php echo shorten_text(strip_tags($course->summary), 100); ?></div>
+                            <div class="res-meta"><?php echo shorten_text(format_text($course->summary, $course->summaryformat, ['context' => context_course::instance($course->id)]), 100); ?></div>
                         </div>
                         <a href="<?php echo $curl; ?>" class="res-btn">دخول المقرر</a>
                     </div>
@@ -358,7 +372,7 @@ echo $OUTPUT->header();
                     <div class="res-card">
                         <div>
                             <div class="res-title"><?php echo s(fullname($teacher)); ?></div>
-                            <div class="res-meta"><?php echo !empty($teacher->description) ? shorten_text(strip_tags($teacher->description), 90) : 'عضو هيئة تدريس في المنصة'; ?></div>
+                            <div class="res-meta"><?php echo !empty($teacher->description) ? shorten_text(format_text($teacher->description, $teacher->descriptionformat, ['context' => context_user::instance($teacher->id)]), 90) : 'عضو هيئة تدريس في المنصة'; ?></div>
                         </div>
                         <?php if ($show_profile_links): ?>
                         <a href="<?php echo $purl; ?>" class="res-btn">الملف الشخصي</a>

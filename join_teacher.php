@@ -19,6 +19,13 @@ $ratecache = cache::make_from_params(cache_store::MODE_APPLICATION, 'core', 'pla
     [], ['simplekeys' => true]);
 $ipkey = md5(getremoteaddr());
 
+// reCAPTCHA: يُفعَّل تلقائياً متى ضُبط مفتاحاه في
+// إدارة الموقع ← الإضافات ← المصادقة ← إعدادات المصادقة العامة (recaptchapublickey / recaptchaprivatekey).
+$use_recaptcha = !empty($CFG->recaptchapublickey) && !empty($CFG->recaptchaprivatekey);
+if ($use_recaptcha) {
+    require_once($CFG->libdir . '/recaptchalib_v2.php');
+}
+
 // معالجة نموذج طلب الانضمام
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_application'])) {
     require_sesskey(); // حماية أمنية مدمجة في Moodle
@@ -35,9 +42,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_application'])
     $attempts = array_filter($attempts, fn($t) => $t > time() - $window);
     $formtime = $SESSION->join_teacher_formtime ?? 0;
 
-    if ($honeypot !== '' || !$formtime || time() - $formtime < $min_fill_seconds) {
-        // روبوت على الأغلب: نتجاهل الطلب بصمت ونعرض رسالة النجاح حتى لا يعرف أنه كُشف
+    // التحقق من reCAPTCHA إذا كان مفعّلاً في إعدادات الموقع
+    $recaptcha_ok = true;
+    if ($use_recaptcha) {
+        $check = recaptcha_check_response(RECAPTCHA_VERIFY_URL, $CFG->recaptchaprivatekey, getremoteaddr(),
+            optional_param('g-recaptcha-response', '', PARAM_RAW));
+        $recaptcha_ok = !empty($check['isvalid']);
+    }
+
+    if ($honeypot !== '') {
+        // الحقل المخفي مملوء: روبوت مؤكد. نتجاهل الطلب بصمت حتى لا يعرف أنه كُشف.
         $submitted = true;
+    } else if (!$formtime || time() - $formtime < $min_fill_seconds) {
+        // إرسال سريع جداً (قد يكون ملئاً تلقائياً من المتصفح): لا نرمي الطلب بصمت، بل نطلب إعادة المحاولة.
+        $error_msg = 'تم إرسال النموذج بسرعة كبيرة. يرجى مراجعة البيانات والضغط على «إرسال» مرة أخرى.';
+    } else if ($use_recaptcha && !$recaptcha_ok) {
+        $error_msg = 'يرجى إكمال التحقق (أنا لست روبوتاً) ثم الإرسال.';
     } else if (count($attempts) >= $max_per_ip) {
         $error_msg = 'تم استلام عدة طلبات من جهازك مؤخراً. يرجى المحاولة مرة أخرى بعد ساعة.';
     } else if ($fullname === '' || $email === '' || $specialty === '' || !validate_email($email)) {
@@ -260,6 +280,10 @@ echo $OUTPUT->header();
                         <label>نبذة مختصرة والمقررات المقترح تدريسها</label>
                         <textarea name="bio" rows="3" maxlength="2000" class="form-control-custom" placeholder="اكتب نبذة عن خبراتك والمواد التي ترغب بطرحها..."></textarea>
                     </div>
+
+                    <?php if ($use_recaptcha): ?>
+                        <div class="form-group"><?php echo recaptcha_get_challenge_html(RECAPTCHA_API_URL, $CFG->recaptchapublickey); ?></div>
+                    <?php endif; ?>
 
                     <button type="submit" name="submit_application" class="btn-primary-custom">إرسال طلب الانضمام</button>
                 </form>

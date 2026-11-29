@@ -141,7 +141,7 @@ echo $OUTPUT->header();
                             <div>
                                 <div class="course-title"><?php echo format_string($course->fullname); ?></div>
                                 <div class="course-desc">
-                                    <?php echo !empty($summary) ? strip_tags($summary) : 'منهج أكاديمي متجدد يغطي أحدث المهارات والمعارف التقنية المطلوبة في سوق العمل الحديث.'; ?>
+                                    <?php echo trim(strip_tags($summary)) !== '' ? $summary : 'منهج أكاديمي متجدد يغطي أحدث المهارات والمعارف التقنية المطلوبة في سوق العمل الحديث.'; ?>
                                 </div>
                             </div>
                         </div>
