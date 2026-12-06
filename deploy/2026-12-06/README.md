@@ -37,6 +37,11 @@ before every change, an apply / `rollback` CLI script for every change. `../.hta
 - AI Tools certificate in the last section, open only with ≥ 80% in «اختبار المستوى الاول» (`ai_cert_condition.php`).
 - Preview PDFs are not in git (they hold a real user's name).
 
+### Login page button «تصفّح الدورات مجاناً» (`login_guest_2026-12-06`)
+- It was Moodle's guest-login button and always landed on the front page. A login-page-only script in
+  Additional HTML now opens `/course/index.php` directly (visitors see it without logging in; no course allows guests).
+- `guest_button_old_value.json` contains the signup-form script, so it has field names like `id_password`; no secrets.
+
 ### Course intro videos (`course_video_2026-12-06`)
 - 10-second motion videos (no sound) made with Windows built-in tools: `branding/course_videos/make_course_video.ps1`.
 - Shown on `/course/info.php` only: at the side and sticky on desktop, above the text on mobile.
