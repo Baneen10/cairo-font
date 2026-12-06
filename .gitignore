@@ -1,1 +1,10 @@
 /config.php
+
+*.cnf
+*.env
+*.ini
+*.sql
+backups/db/
+backup_log.txt
+backup_db.bat
+moodledata/
