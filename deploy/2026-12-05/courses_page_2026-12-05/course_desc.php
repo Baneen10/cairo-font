@@ -50,7 +50,7 @@ $li
 <li>يُفعَّل اشتراكك في المقرر بعد التحقق من الوصل.</li>
 </ol>
 <p class="mc-actions"><a class="mc-btn" href="https://forms.gle/9pVJnkLeEL6fHKMT8" target="_blank" rel="noopener">أرسل وصل الدفع</a></p>
-<p class="mc-help">للاستفسار: 07779359402</p>
+<p class="mc-help">للاستفسار: 07779359404</p>
 </div>
 </div>
 HTML;
