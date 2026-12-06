@@ -26,7 +26,7 @@ foreach ($cert_tables as $modname => $table) {
                 JOIN {course} c ON c.id = cert.course
                 JOIN {course_modules} cm ON cm.instance = cert.id
                 JOIN {modules} m ON m.id = cm.module AND m.name = :modname
-                WHERE c.visible = 1 AND cm.visible = 1
+                WHERE c.visible = 1 AND cm.visible = 1 AND cm.deletioninprogress = 0
                 ORDER BY c.fullname ASC";
         
         $records = $DB->get_records_sql($sql, ['modname' => $modname]);

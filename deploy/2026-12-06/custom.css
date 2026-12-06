@@ -1,0 +1,424 @@
+/* Academi Custom CSS (theme_academi/customcss) - exported 2026-12-06 11:20 */
+/* ==========================================
+   1. خط Cairo (الرابط موجود في HTML إضافي ← الترويسة)
+   ========================================== */
+body, p, h1, h2, h3, h4, h5, h6, a, span, button, input, select, textarea {
+    font-family: 'Cairo', sans-serif !important;
+}
+
+/* استثناء الأيقونات */
+.fa, .fas, .far, .fal, .fab, .fa-solid, .fa-regular, .fa-brands,
+.icon, [class^="icon-"], [class*=" icon-"], [class^="fa-"], [class*=" fa-"] {
+    font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands", "Font Awesome 5 Free", "Font Awesome 5 Brands", "FontAwesome" !important;
+}
+
+/* ==========================================
+   2. مسافات التذييل
+   ========================================== */
+#page-footer, footer {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+    min-height: auto !important;
+}
+#page-footer .footer-popover-container,
+#page-footer .container,
+#page-footer .row,
+#page-footer p {
+    margin-top: 2px !important;
+    margin-bottom: 2px !important;
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
+}
+
+/* ==========================================
+   3. الكورسات المميزة - إخفاء الطبقة فوق الصور
+   ========================================== */
+#promoted-courses .course-box .thumb::after,
+#promoted-courses .course-box .thumb::before,
+#promoted-courses .course-box .info,
+.promoted-courses .course-box .info {
+    background: transparent !important;
+    background-color: transparent !important;
+    opacity: 0 !important;
+}
+
+/* ==========================================
+   4. ألوان التذييل - هوية مشكاة الأسباط
+   ========================================== */
+#page-footer, #footer, .footer-main, footer {
+    background-color: #1C1C1C !important;
+    color: #FAF9F6 !important;
+}
+.footer-bottom, .copyright {
+    background-color: #141414 !important;
+    color: #A5C6A5 !important;
+    border-top: 1px solid rgba(165, 198, 165, 0.3) !important;
+}
+#page-footer h1, #page-footer h2, #page-footer h3, #page-footer h4,
+#footer h1, #footer h2, #footer h3, #footer h4,
+.footer-main h1, .footer-main h2, .footer-main h3, .footer-main h4,
+#page-footer p, #footer p, .footer-main p {
+    color: #FAF9F6 !important;
+}
+#page-footer a, #footer a, .footer-main a, .footer-bottom a {
+    color: #A37E2C !important;
+}
+#page-footer a:hover, #footer a:hover, .footer-main a:hover, .footer-bottom a:hover {
+    color: #A5C6A5 !important;
+}
+
+/* ==========================================
+   5. صفحة الدخول
+   ========================================== */
+#page-login-index .btn-secondary {
+    background-color: #A5C6A5 !important;
+    border-color: #A5C6A5 !important;
+    color: #006039 !important;
+    font-weight: bold;
+}
+#page-login-index .btn-secondary:hover {
+    background-color: #8FB78F !important;
+    border-color: #8FB78F !important;
+}
+#page-login-index #loginbtn {
+    width: 100%;
+}
+#page-login-index button[data-modal="alert"] {
+    display: none !important;
+}
+/* إخفاء مؤقت: نسيت كلمة السر (لحد ربط SMTP) */
+#page-login-index a[href*="forgot_password"] {
+    display: none !important;
+}
+
+/* ===== MISHKAT HERO VIDEO - START ===== */
+#page-wrapper { overflow-x: clip; }
+.pagelayout-frontpage .course-content:has(.mishkat-hero) { display: block; max-width: none; }
+.pagelayout-frontpage .course-content:has(.mishkat-hero) li.section { margin: 0; padding: 0; border: 0; }
+.pagelayout-frontpage .course-content:has(.mishkat-hero) .section-item { padding: 0; border: 0; background: transparent; box-shadow: none; }
+.pagelayout-frontpage .course-content:has(.mishkat-hero) .course-section-header { display: none !important; }
+.pagelayout-frontpage .course-content:has(.mishkat-hero) [data-for="sectioninfo"] { margin: 0 !important; }
+.pagelayout-frontpage .no-overflow:has(> .mishkat-hero) { overflow: visible; }
+/* All front page wrappers are already edge-to-edge (no padding), so the hero just fills its container.
+   No 100vw (it includes the scrollbar and shifts the video in RTL). */
+#page-site-index .mishkat-hero {
+    width: auto; max-width: 100%;
+    margin: 0 0 1.5rem 0;
+    line-height: 0; background: #f8f5ee;
+    /* exact box + clip: hides the thin dark hairlines Chrome draws at a video's edges at fractional sizes (125% scaling) */
+    aspect-ratio: 1920 / 700; overflow: hidden; position: relative;
+}
+/* Header logo hidden on the front page only (the name is in the video). Menu and search stay. */
+#page-site-index .navbar .navbar-brand.has-logo { display: none !important; }
+#page-site-index .mishkat-hero video {
+    display: block; width: 100%; height: 100%; max-width: none; margin: 0; object-fit: cover;
+    /* zoom in 1.5% so the video overflows the box on every side; the box clips it,
+       so no edge line (top/bottom/left/right) can show. No vw, no horizontal scroll. */
+    transform: scale(1.015); transform-origin: center;
+}
+/* ===== MISHKAT HERO VIDEO - END ===== */
+/* ===== MISHKAT HEADER LOGO - START ===== */
+/* Name-only logo, about 64px high, never cropped. Selectors match the theme rule
+   ".header-main .navbar.navbar-light .navbar-brand.has-logo" (max-width:200px) so ours wins. */
+.header-main .navbar.navbar-light .navbar-brand.has-logo { max-width: none; height: auto; display: flex; align-items: center; padding-top: 0; padding-bottom: 0; flex-shrink: 0; }
+.header-main .navbar.navbar-light .navbar-brand.has-logo .logo { display: flex; align-items: center; height: auto; overflow: visible; }
+.header-main .navbar.navbar-light .navbar-brand.has-logo .logo img { height: 64px; max-height: 64px; width: auto; max-width: none; object-fit: contain; }
+@media (max-width: 575.98px) {
+    .header-main .navbar.navbar-light .navbar-brand.has-logo .logo img { height: 40px; max-height: 40px; }
+}
+/* ===== MISHKAT HEADER LOGO - END ===== */
+
+/* ===== MISHKAT MOBILE SEARCH - START ===== */
+/* Below 992px the search drops to its own full-width row under the logo and menu (it was pushed off-screen). */
+@media (max-width: 991.98px) {
+    .header-main nav.navbar { flex-wrap: wrap; }
+    .header-main nav.navbar .yt-search-wrapper {
+        order: 10; flex: 1 1 100%; width: auto; min-width: 0; max-width: 100%;
+        margin: 6px 0 8px;
+    }
+    .header-main nav.navbar .yt-search-form { width: 100%; max-width: 100%; }
+    .header-main nav.navbar .yt-search-input { min-width: 0; }
+    /* Logo and menu share the first row: the menu takes the remaining width
+       (Moodle's "More" menu folds items into "المزيد" if it gets too narrow). */
+    .header-main nav.navbar .navbar-brand { flex: 0 0 auto; }
+    /* basis 120px (not 0) so the full-width search always wraps to its own row, even when the logo is hidden */
+    .header-main nav.navbar .primary-navigation { flex: 1 1 120px; min-width: 0; }
+}
+/* ===== MISHKAT MOBILE SEARCH - END ===== */
+
+/* ===== MISHKAT HEADER LAYOUT - START ===== */
+/* Logo + menu titles on the RIGHT (titles right after the logo; on the front page, where the logo is hidden,
+   they start at the right edge), search on the LEFT.
+   Moodle runs rtlcss on theme CSS (left/right get swapped), so LOGICAL margins are used:
+   in RTL, margin-inline-start = right side. */
+/* ".navbar-light" added so this beats the theme rule ".header-main .navbar.navbar-light .primary-navigation { margin-right:auto }" */
+.header-main nav.navbar.navbar-light .primary-navigation { margin-inline-start: 0; margin-inline-end: 0; }
+.header-main nav.navbar.navbar-light .yt-search-wrapper { margin-inline-start: auto; margin-inline-end: 0; }
+.header-main nav.navbar.navbar-light .primary-navigation nav.moremenu,
+.header-main nav.navbar.navbar-light .primary-navigation .moremenu .more-nav { justify-content: flex-start; }
+@media (max-width: 991.98px) {
+    /* phones/tablets: search keeps its own full-width row */
+    .header-main nav.navbar .yt-search-wrapper { margin: 6px 0 8px; }
+}
+/* ===== MISHKAT HEADER LAYOUT - END ===== */
+
+/* ===== MISHKAT SCROLLBAR - START ===== */
+/* Standard (Chrome 121+, Edge, Firefox) */
+html { scrollbar-width: thin; scrollbar-color: #556b2f #f8f5ee; }
+/* Older Chrome / Safari */
+html::-webkit-scrollbar { width: 8px; height: 8px; }
+html::-webkit-scrollbar-track { background: #f8f5ee; }
+html::-webkit-scrollbar-thumb { background: #556b2f; border-radius: 8px; border: 2px solid #f8f5ee; }
+html::-webkit-scrollbar-thumb:hover { background: #3f5022; }
+/* ===== MISHKAT SCROLLBAR - END ===== */
+
+/* ===== MISHKAT PROMOTED CLICK - START ===== */
+.promoted-courses .course-box .thumb::before,
+.promoted-courses .course-box .thumb::after,
+/* the course title box is invisible (opacity 0 in older Custom CSS) but sits over the top of the image */
+.promoted-courses .course-box .info { pointer-events: none; }
+.promoted-courses .course-box .thumb a { cursor: pointer; }
+/* ===== MISHKAT PROMOTED CLICK - END ===== */
+
+/* ===== MISHKAT PHASE1 - START ===== */
+/* Visitors on the front page: no orange block-drawer tab and no "?" footer button (scroll-to-top stays). */
+body#page-site-index.notloggedin .drawer-toggler.drawer-right-toggle,
+body#page-site-index.notloggedin .btn-footer-popover,
+body#page-site-index.notloggedin [data-action="footer-popover"] { display: none !important; }
+/* Everywhere else the drawer tab uses the platform green instead of orange. */
+.drawer-toggler.drawer-right-toggle .btn,
+.drawer-toggler.drawer-right-toggle .btn:hover,
+.drawer-toggler.drawer-right-toggle .btn:focus { background-color: #556b2f !important; border-color: #556b2f !important; color: #fff !important; }
+/* ===== MISHKAT PHASE1 - END ===== */
+/* ===== MISHKAT PHASE3 - START ===== */
+/* ---------- 9. Identity section ---------- */
+/* (21:07) plain white, no wrapper behind the cards (beige removed, inline #f7f9f6 box of the content made transparent) */
+#page-site-index #marketingspot { background: #fff !important; }
+#page-site-index #marketingspot div[style*="#f7f9f6"] { background: transparent !important; }
+#page-site-index #marketingspot::before { display: none !important; }
+#page-site-index #marketingspot div[style*="border-top"] { border-top-color: #0f5132 !important; }
+
+/* ---------- (21:20) Package + "ما تقدّمه" headings centred like "هويتنا", package cards centred ---------- */
+#page-site-index #promoted-courses .titlebar,
+#page-site-index .sitefeature-block-title { text-align: center !important; }
+#page-site-index #promoted-courses .titlebar h2::after,
+#page-site-index .sitefeature-block-title h2::after { margin-inline: auto; }
+/* slick track is only as wide as its cards; auto margins put it in the middle (no effect once it scrolls) */
+#page-site-index .promatedcourse-slider .slick-track { margin-left: auto !important; margin-right: auto !important; }
+
+/* ---------- 12-14. Phones ---------- */
+@media (max-width: 575.98px) {
+    /* 12. top bar: phone only, on one line next to the login button */
+    .address-head span:has(.fa-envelope-o) { display: none !important; }
+    .address-head span { white-space: nowrap; font-size: 13px; }
+    /* 13. hero a bit taller */
+    #page-site-index .mishkat-hero { aspect-ratio: 16 / 7; }
+    /* 14. smaller section headings */
+    #page-site-index #promoted-courses .titlebar h2,
+    #page-site-index .sitefeature-block-title h2,
+    #page-site-index #marketingspot h2 { font-size: 24px !important; line-height: 1.4; }
+}
+/* ===== MISHKAT PHASE3 - END ===== */
+
+/* ===== MISHKAT FOOTER - START ===== */
+#footer .row > [class*="col-"] { text-align: center !important; align-self: flex-start; }
+#footer .infoarea, #footer .contact-info, #footer .social-media { margin-top: 0 !important; padding-top: 0 !important; }
+/* logo column */
+/* same specificity as the theme rules (max-width 200px box, img max-height 150px) + !important */
+#footer .footer-main .infoarea .footer-logo { text-align: center; margin: 0 auto 14px !important; }
+#footer .footer-main .infoarea .footer-logo a img { width: auto !important; height: auto !important; max-height: 130px !important; max-width: 100%; margin: 0 auto; }
+#footer .infoarea p { max-width: 380px; margin-inline: auto; line-height: 1.9; }
+/* headings: centred + short gold line like the page headings */
+#footer .contact-info h2, #footer .social-media h2 { text-align: center !important; margin-bottom: 18px; }
+#footer .contact-info h2::after, #footer .social-media h2::after {
+    content: ""; display: block; width: 48px; height: 3px; border-radius: 3px;
+    background: #c39237; margin: 10px auto 0;
+}
+#footer .contact-info p { text-align: center !important; margin-bottom: 8px; }
+/* social icons centred */
+#footer .social-media ul { display: flex !important; justify-content: center; flex-wrap: wrap; gap: 14px; padding: 0 !important; margin: 0 !important; }
+#footer .social-media ul li { float: none !important; margin: 0 !important; }
+/* (21:40) desktop/tablet: logo area and heading area get the SAME fixed height,
+   so the description, the contact lines and the social icons all start on one line */
+@media (min-width: 768px) {
+    #footer .footer-main .infoarea .footer-logo {
+        height: 136px; margin: 0 auto 16px !important; overflow: hidden;
+        display: flex; align-items: flex-start; justify-content: center;
+    }
+    #footer .contact-info h2, #footer .social-media h2 {
+        height: 136px; margin: 0 0 16px !important; padding: 0 !important; box-sizing: border-box;
+        /* heading + gold line sit in the vertical middle of the area = level with the middle of the logo */
+        display: flex; flex-direction: column; justify-content: center; align-items: center;
+    }
+    #footer .infoarea p, #footer .contact-info p:first-of-type, #footer .social-media ul { margin-top: 0 !important; }
+}
+/* phones: one column under the other */
+@media (max-width: 767.98px) {
+    #footer .row > [class*="col-"] { margin-bottom: 28px; }
+}
+/* ===== MISHKAT FOOTER - END ===== */
+
+/* ===== MISHKAT PHASE2 - START ===== */
+/* ---------- 5. Header calls-to-action (all pages) instead of buttons on the video ---------- */
+/* "تسجيل الدخول" in the green top bar -> white pill button */
+.usermenu .login a {
+    display: inline-block; white-space: nowrap;
+    background: #fff; color: #0f5132 !important; font-weight: 700; font-size: 15px; line-height: 1.4;
+    padding: 5px 20px; border-radius: 999px; text-decoration: none !important;
+    transition: background-color .15s ease, color .15s ease;
+}
+.usermenu .login a:hover, .usermenu .login a:focus { background: #c39237; color: #fff !important; }
+/* (20:52) menu items are NOT styled as buttons - all menu items keep the same look, on request */
+@media (max-width: 575.98px) {
+    .usermenu .login a { font-size: 13px; padding: 4px 14px; }
+}
+
+/* ---------- 6. Course package cards ---------- */
+#page-site-index .promoted-courses .course-box {
+    background: #fff; border-radius: 14px; overflow: hidden;
+    height: auto !important; /* theme fixes it at 280px (image only), which hid the title */
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .08); border: 1px solid #ece7db;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+#page-site-index .promoted-courses .course-box:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(0, 0, 0, .12); }
+#page-site-index .promoted-courses .course-box .thumb img { border-radius: 0; }
+/* title box: was invisible and floating over the image -> now a normal card footer */
+#page-site-index #promoted-courses.promoted-courses .course-box .info {
+    position: static !important; opacity: 1 !important; background: #fff !important;
+    pointer-events: auto; padding: 12px 14px 16px; text-align: center; height: auto;
+}
+#page-site-index .promoted-courses .course-box .info h5 { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.5; }
+#page-site-index .promoted-courses .course-box .info h5 a { color: #0f5132 !important; text-decoration: none; display: block; }
+/* "ابدأ الآن" button is part of the title link, so it is clickable */
+#page-site-index .promoted-courses .course-box .info h5 a::after {
+    content: "ابدأ الآن"; display: block; width: fit-content; margin: 10px auto 0;
+    padding: 6px 26px; border-radius: 999px; background: #0f5132; color: #fff;
+    font-size: 14px; font-weight: 700;
+}
+#page-site-index .promoted-courses .course-box:hover .info h5 a::after { background: #c39237; }
+/* (21:44) the WHOLE card is one link: the image link is stretched over the card, so image, title,
+   "ابدأ الآن" and empty space all open the course (same URL). */
+#page-site-index .promoted-courses .course-box { position: relative; }
+#page-site-index #promoted-courses .promatedcourse-slider .slider-item .course-box .thumb { position: static !important; }
+#page-site-index .promoted-courses .course-box .thumb a::after {
+    content: ""; position: absolute; inset: 0; z-index: 3; border-radius: 14px;
+}
+
+/* ---------- 8. Section headings ---------- */
+#page-site-index #promoted-courses .titlebar h2,
+#page-site-index .sitefeature-block-title h2,
+#page-site-index #marketingspot h2 { color: #0f5132 !important; font-weight: 800; }
+#page-site-index #promoted-courses .titlebar h2::after,
+#page-site-index .sitefeature-block-title h2::after,
+#page-site-index #marketingspot h2::after {
+    content: ""; display: block; width: 64px; height: 3px; border-radius: 3px;
+    background: #c39237; margin-top: 12px;
+}
+#page-site-index #marketingspot h2::after { margin-inline: auto; }
+/* ===== MISHKAT PHASE2 - END ===== */
+
+/* ===== MISHKAT COURSES - START ===== */
+/* Courses page (/course/ and category pages): brand colours, white category cards */
+body.path-course-index #page-header h1 { color: #0f5132 !important; font-weight: 800; }
+body.path-course-index #page-header h1::after {
+    content: ""; display: block; width: 64px; height: 3px; border-radius: 3px; background: #c39237; margin-top: 10px;
+}
+/* (22:10, on request) main all-courses page only (/course/ = system context-1): no site-name heading + gold line.
+   Category pages (context of the category) still show their name. */
+body.path-course-index.context-1 #page-header .page-context-header { display: none !important; }
+/* category menu + search */
+body.path-course-index #action_bar .custom-select {
+    min-height: 42px; border: 1px solid #ddd5c4; border-radius: 10px; color: #0f5132; font-weight: 600;
+}
+body.path-course-index #action_bar .simplesearchform .form-control { min-height: 42px; border-color: #ddd5c4; }
+body.path-course-index #action_bar .simplesearchform .btn-primary.search-icon {
+    background: #0f5132 !important; border-color: #0f5132 !important; color: #fff;
+}
+body.path-course-index #action_bar .simplesearchform .btn-primary.search-icon:hover { background: #c39237 !important; border-color: #c39237 !important; }
+body.path-course-index .course_category_tree .collapsible-actions a { color: #0f5132; font-weight: 600; }
+/* category bars -> white cards with a green edge (gold on hover) */
+body.path-course-index .course_category_tree .category > .info {
+    background: #fff !important; border: 1px solid #e6e0d3 !important; border-inline-start: 5px solid #0f5132 !important;
+    border-radius: 12px !important; box-shadow: 0 3px 10px rgba(0, 0, 0, .05) !important; margin: 0 0 12px !important;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+body.path-course-index .course_category_tree .category > .info:hover {
+    border-inline-start-color: #c39237 !important; box-shadow: 0 6px 16px rgba(0, 0, 0, .08) !important;
+}
+/* empty / collapsed categories: theme 20px bottom margin made the gaps uneven */
+body.path-course-index .course_category_tree .category.notloaded > .content,
+body.path-course-index .course_category_tree .category.collapsed > .content { margin-bottom: 0 !important; }
+body.path-course-index .course_category_tree .category > .info > .categoryname { margin: 0 !important; padding: 12px 18px !important; }
+body.path-course-index .course_category_tree .category > .info > .categoryname.aabtn a {
+    color: #0f5132 !important; font-size: 18px !important; font-weight: 700 !important; line-height: 26px !important;
+}
+body.path-course-index .course_category_tree .category > .info > .categoryname.aabtn::before {
+    color: #c39237 !important; line-height: 26px !important; margin-inline-end: 10px;
+}
+/* courses inside a category -> cards */
+body.path-course-index .course_category_tree .coursebox {
+    background: #fff; border: 1px solid #e6e0d3; border-radius: 14px; box-shadow: 0 4px 14px rgba(0, 0, 0, .06);
+    padding: 16px 18px; margin: 0 0 16px;
+}
+body.path-course-index .course_category_tree .coursebox .coursename a { color: #0f5132 !important; font-size: 19px; font-weight: 800; }
+body.path-course-index .course_category_tree .coursebox .content .courseimage { border: 0; padding: 0; border-radius: 10px; overflow: hidden; }
+@media (max-width: 575.98px) {
+    body.path-course-index .course_category_tree .coursebox .content .d-flex { flex-direction: column; }
+    body.path-course-index .course_category_tree .coursebox .content .courseimage { height: auto; margin-bottom: 10px; }
+    body.path-course-index .course_category_tree .coursebox .content .courseimage img { max-width: 100%; width: 100%; height: auto; }
+    body.path-course-index .course_category_tree .category > .info > .categoryname.aabtn a { font-size: 16px !important; }
+}
+/* ===== MISHKAT COURSES - END ===== */
+
+/* ===== MISHKAT COURSE DESC - START ===== */
+/* Course description template (class mishkat-course) - all pages */
+.mishkat-course { line-height: 1.9; color: #333; }
+.mishkat-course .mc-intro { font-size: 16px; margin: 0 0 12px; }
+.mishkat-course .mc-h { color: #0f5132; font-size: 18px; font-weight: 800; margin: 20px 0 8px; }
+.mishkat-course .mc-learn, .mishkat-course .mc-steps { padding-inline-start: 22px; margin: 0; }
+.mishkat-course .mc-learn li::marker, .mishkat-course .mc-steps li::marker { color: #c39237; font-weight: 700; }
+.mishkat-course .mc-meta { list-style: none; padding: 0; margin: 16px 0 6px; display: flex; flex-wrap: wrap; gap: 8px; }
+.mishkat-course .mc-meta li { background: #f8f5ee; border: 1px solid #ece4d2; border-radius: 999px; padding: 3px 14px; font-size: 14px; }
+.mishkat-course .mc-meta strong { color: #0f5132; }
+.mishkat-course .mc-price { font-size: 18px; font-weight: 700; color: #0f5132; margin: 14px 0 0; }
+.mishkat-course .mc-price strong { color: #c39237; font-size: 24px; }
+.mishkat-course .mc-actions { margin: 14px 0 6px; }
+.mc-btn, .mishkat-more a {
+    display: inline-block; background: #0f5132; color: #fff !important; padding: 7px 24px; border-radius: 999px;
+    font-weight: 700; font-size: 15px; text-decoration: none !important; transition: background-color .15s ease;
+}
+.mc-btn:hover, .mc-btn:focus, .mishkat-more a:hover, .mishkat-more a:focus { background: #c39237; }
+.mishkat-course .mc-help { color: #666; font-size: 14px; margin: 0; }
+/* category pages: intro only + "التفاصيل والاشتراك" button (full text on the course info page) */
+body.path-course-index .coursebox .mishkat-course .mc-details { display: none; }
+body.path-course-index .coursebox .mishkat-course .mc-intro { margin: 0; }
+.mishkat-more { margin: 12px 0 0; }
+/* course info page (/course/info.php): no "معلومات المساق" heading, course name big */
+body#page-course-info #page-header .page-context-header { display: none !important; }
+body#page-course-info .coursebox .coursename { font-size: 30px !important; font-weight: 800; line-height: 1.4; margin: 0 0 14px; }
+body#page-course-info .coursebox .coursename a { color: #0f5132 !important; text-decoration: none; }
+@media (max-width: 575.98px) { body#page-course-info .coursebox .coursename { font-size: 24px !important; } }
+/* ===== MISHKAT COURSE DESC - END ===== */
+
+/* ===== MISHKAT COURSE VIDEO - START ===== */
+.mc-video { display: none; }
+body#page-course-info .mc-video { display: block; margin: 0 0 18px; }
+body#page-course-info .mc-video .mediaplugin,
+body#page-course-info .mc-video .mediaplugin > div { max-width: 100% !important; margin: 0 !important; }
+body#page-course-info .mc-video .video-js,
+body#page-course-info .mc-video video { width: 100%; border-radius: 14px; overflow: hidden; background: #0f5132;
+    box-shadow: 0 8px 24px rgba(15, 81, 50, .18); border: 3px solid #c39237; }
+body#page-course-info .coursebox:has(.mc-video) .courseimage { display: none !important; }
+/* Moodle wraps descriptions in .no-overflow (overflow:auto), which stops "sticky"; this description has no wide content. */
+body#page-course-info .no-overflow:has(.mc-video) { overflow: visible; }
+@media (min-width: 992px) {
+    body#page-course-info .mishkat-course:has(> .mc-video) {
+        display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 40%); column-gap: 32px; align-items: start;
+    }
+    body#page-course-info .mishkat-course:has(> .mc-video) > :not(.mc-video) { grid-column: 1; }
+    body#page-course-info .mishkat-course > .mc-video {
+        grid-column: 2; grid-row: 1 / span 40; position: sticky; top: 90px; margin: 0;
+    }
+}
+/* ===== MISHKAT COURSE VIDEO - END ===== */
+

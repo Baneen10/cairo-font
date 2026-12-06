@@ -17,8 +17,20 @@
     Require all denied
 </FilesMatch>
 
-# منع الوصول لملفات Git والملفات الحساسة
-RedirectMatch 404 /\.git
+# منع الوصول للملفات الحساسة
 <FilesMatch "\.(env|ini|log|sql|bak|old)$">
     Require all denied
 </FilesMatch>
+
+# إخفاء المسارات الداخلية لـ Moodle (نفس قائمة فحص "المسارات العمومية/الخاصة"
+# في تقرير فحوصات الأمان). كلها ملفات تطوير واختبار لا يحتاجها الزائر.
+# الملفات والمجلدات المخفية (.git و .github ...) مع استثناء .well-known
+# اللازم لإصدار شهادات HTTPS مستقبلاً.
+RedirectMatch 404 "/\.(?!well-known/)"
+RedirectMatch 404 "/(vendor|node_modules|fixtures|behat)/"
+RedirectMatch 404 "/composer\.(json|lock)$"
+RedirectMatch 404 "/environment\.xml$"
+RedirectMatch 404 "/db/install\.xml$"
+RedirectMatch 404 "(?i)/readme[^/]*$"
+RedirectMatch 404 "/(upgrade\.txt|UPGRADING\.md|UPGRADING-CURRENT\.md)$"
+RedirectMatch 404 "/phpunit\.xml"
