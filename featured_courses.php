@@ -1,156 +1,123 @@
 <?php
 require_once(__DIR__ . '/config.php');
+require_once($CFG->libdir . '/filelib.php');
 
 $PAGE->set_url(new moodle_url('/featured_courses.php'));
 
 // الصفحة متاحة للمستخدمين المسجلين ولحساب الضيف (للتعرّف على المنصة فقط).
 // الزائر غير المسجّل يُدخَل تلقائياً كضيف إذا كان دخول الضيف مفعّلاً في إعدادات الموقع.
-// الضيف لا يرى روابط الملفات الشخصية ولا يستطيع البحث عن الطلاب.
 require_login(null, true);
 $PAGE->set_context(context_system::instance());
 $PAGE->set_pagelayout('standard');
 $PAGE->set_title('مجالات متجددة تواكب العصر');
 $PAGE->set_heading('برامج ومناهج أكاديمية تحدث دورياً');
 
-// ضع هنا أرقام (IDs) المقررات التي تريد عرضها يدوياً
-$selected_course_ids = array(2, 5, 8, 12); 
+// كل المقررات الظاهرة، بترتيبها في إدارة المقررات (المقرر الجديد يظهر تلقائياً).
+$courses = $DB->get_records_select('course', 'id <> :siteid AND visible = 1', ['siteid' => SITEID], 'sortorder ASC');
 
-$courses = [];
-if (!empty($selected_course_ids)) {
-    list($insql, $inparams) = $DB->get_in_or_equal($selected_course_ids);
-    $courses = $DB->get_records_select('course', "id $insql AND visible = 1", $inparams, 'fullname ASC');
-}
-
-// إذا لم يُعثر على أي من المقررات المحددة أعلاه (مثلاً أرقام غير موجودة أو مقررات مخفية)،
-// تُعرض أحدث المقررات الظاهرة تلقائياً بدلاً من صفحة فارغة.
-if (empty($courses)) {
-    $courses = $DB->get_records_select('course', 'id <> :siteid AND visible = 1', ['siteid' => SITEID],
-        'timecreated DESC', '*', 0, 8);
+/**
+ * النبذة فقط من وصف المقرر: فقرة mc-intro من القالب الموحّد، وإلا أول نص في الوصف.
+ */
+function mishkat_course_intro(stdClass $course): string {
+    $context = context_course::instance($course->id);
+    $summary = file_rewrite_pluginfile_urls($course->summary, 'pluginfile.php', $context->id, 'course', 'summary', null);
+    if (preg_match('~<p[^>]*class="[^"]*mc-intro[^"]*"[^>]*>(.*?)</p>~su', $summary, $m)) {
+        $summary = $m[1];
+    }
+    $text = trim(preg_replace('~\s+~u', ' ', html_to_text(format_text($summary, $course->summaryformat,
+        ['context' => $context]), 0, false)));
+    return $text !== '' ? $text : 'منهج أكاديمي متجدد يغطي أحدث المهارات والمعارف المطلوبة في سوق العمل.';
 }
 
 echo $OUTPUT->header();
 ?>
 
 <style>
-    .courses-container { 
-        font-family: 'Cairo', sans-serif; 
-        padding: 20px 0; 
+    .mfc { padding: 8px 0 24px; }
+    .mfc-sub { color: #5b6470; font-size: 1rem; margin: -6px 0 22px; }
+    .mfc-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+        gap: 24px;
     }
-    .courses-grid { 
-        display: grid; 
-        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
-        gap: 24px; 
-        margin-top: 20px; 
+    .mfc-card {
+        display: flex; flex-direction: column;
+        background: #fff; border: 1px solid #ece7dc; border-radius: 16px; overflow: hidden;
+        box-shadow: 0 2px 10px rgba(15, 81, 50, .06);
+        transition: transform .2s ease, box-shadow .2s ease;
     }
-    .course-card { 
-        background: #fff; 
-        border: 1px solid #e5e7eb; 
-        border-top: 4px solid #347C2C; 
-        border-radius: 12px; 
-        overflow: hidden;
-        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); 
-        display: flex; 
-        flex-direction: column; 
-        justify-content: space-between; 
-        transition: transform 0.2s, box-shadow 0.2s; 
+    .mfc-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(15, 81, 50, .12); }
+    .mfc-img { aspect-ratio: 16 / 9; background: #f3f1ec; overflow: hidden; }
+    .mfc-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .mfc-body { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px 20px; flex: 1; }
+    .mfc-cat {
+        align-self: flex-start; background: #f6efe0; color: #8a6a22; font-size: .8rem; font-weight: 700;
+        padding: 3px 12px; border-radius: 999px;
     }
-    .course-card:hover { 
-        transform: translateY(-5px); 
-        box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); 
+    .mfc-title { margin: 0; font-size: 1.15rem; font-weight: 700; line-height: 1.5; color: #1f2937; }
+    .mfc-title a { color: inherit; text-decoration: none; }
+    .mfc-title a:hover { color: #0f5132; }
+    .mfc-intro {
+        margin: 0; color: #4b5563; font-size: .92rem; line-height: 1.8;
+        display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
     }
-    .course-image-container {
-        width: 100%;
-        height: 160px;
-        background-color: #f3f4f6;
-        overflow: hidden;
+    .mfc-teacher { color: #6b7280; font-size: .85rem; margin-top: auto; padding-top: 6px; border-top: 1px solid #f0ece3; }
+    .mfc-teacher strong { color: #0f5132; font-weight: 600; }
+    .mfc-btn {
+        display: block; text-align: center; background: #0f5132; color: #fff !important; border-radius: 10px;
+        padding: 10px 16px; font-weight: 700; text-decoration: none !important; transition: background-color .2s ease;
     }
-    .course-image-container img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-    .course-content {
-        padding: 20px;
-        display: flex;
-        flex-direction: column;
-        flex-grow: 1;
-        justify-content: space-between;
-    }
-    .course-title { 
-        font-size: 1.2rem; 
-        font-weight: 700; 
-        color: #1f2937; 
-        margin-bottom: 10px; 
-    }
-    .course-desc { 
-        font-size: 0.9rem; 
-        color: #4b5563; 
-        line-height: 1.6; 
-        margin-bottom: 20px; 
-    }
-    .course-btn { 
-        display: inline-block; 
-        background-color: #347C2C; 
-        color: #fff !important; 
-        padding: 8px 18px; 
-        border-radius: 6px; 
-        text-decoration: none; 
-        font-size: 0.9rem; 
-        font-weight: 600; 
-        text-align: center; 
-        transition: background-color 0.2s;
-    }
-    .course-btn:hover { 
-        background-color: #556B2F; 
-    }
+    .mfc-btn:hover { background: #c39237; }
+    .mfc-btn.is-enrolled { background: #fff; color: #0f5132 !important; border: 2px solid #0f5132; }
+    .mfc-btn.is-enrolled:hover { background: #0f5132; color: #fff !important; }
+    @media (max-width: 576px) { .mfc-grid { grid-template-columns: 1fr; } .mfc-body { padding: 16px; } }
 </style>
 
-<div class="courses-container">
+<div class="mfc">
+    <p class="mfc-sub">مقررات مختارة بعناية، تُحدَّث محتوياتها باستمرار لتواكب سوق العمل.</p>
     <?php if (empty($courses)): ?>
-        <div class="alert alert-info">لا توجد مقررات محددة للعرض حالياً.</div>
+        <div class="alert alert-info">سيتم الإعلان عن المقررات قريباً.</div>
     <?php else: ?>
-        <div class="courses-grid">
-            <?php foreach ($courses as $course): 
-                $courseurl = new moodle_url('/course/view.php', array('id' => $course->id));
-                $summary = format_text($course->summary, $course->summaryformat, array('context' => context_course::instance($course->id)));
-                
-                // جلب صورة المقرر (Course Overview Image) المعتمدة في Moodle
-                $courseimage = '';
+        <div class="mfc-grid">
+            <?php foreach ($courses as $course):
                 $context = context_course::instance($course->id);
-                $fs = get_file_storage();
-                $files = $fs->get_area_files($context->id, 'course', 'overviewfiles', 0, 'timemodified DESC', false);
-                foreach ($files as $file) {
-                    if ($file->is_valid_image()) {
-                        $courseimage = moodle_url::make_pluginfile_url($file->get_contextid(), $file->get_component(), $file->get_filearea(), $file->get_itemid(), $file->get_filepath(), $file->get_filename())->out(false);
-                        break;
-                    }
-                }
-                // صورة افتراضية في حال لم يقم المشرف برفع صورة للمقرر
-                if (empty($courseimage)) {
-                    $courseimage = $CFG->wwwroot . '/theme/image.php?theme=boost&component=course&image=f/default-2nd'; // أو رابط صورة افتراضية عامة
-                }
-            ?>
-                <div class="course-card">
-                    <div>
-                        <!-- عرض صورة المقرر -->
-                        <div class="course-image-container">
-                            <img src="<?php echo $courseimage; ?>" alt="<?php echo s($course->fullname); ?>">
-                        </div>
-                        
-                        <div class="course-content">
-                            <div>
-                                <div class="course-title"><?php echo format_string($course->fullname); ?></div>
-                                <div class="course-desc">
-                                    <?php echo trim(strip_tags($summary)) !== '' ? $summary : 'منهج أكاديمي متجدد يغطي أحدث المهارات والمعارف التقنية المطلوبة في سوق العمل الحديث.'; ?>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                $name = format_string($course->fullname, true, ['context' => $context]);
 
-                    <div style="padding: 0 20px 20px 20px;">
-                        <a href="<?php echo $courseurl; ?>" class="course-btn" style="display: block;">دخول المقرّر</a>
+                // صورة المقرر بالدالة الرسمية، وإلا صورة Moodle التلقائية المزخرفة.
+                $image = \core_course\external\course_summary_exporter::get_course_image($course)
+                    ?: $OUTPUT->get_generated_image_for_id($course->id);
+
+                $category = core_course_category::get($course->category, IGNORE_MISSING, true);
+                $catname = $category ? $category->get_formatted_name() : '';
+
+                // اسم المحاضر (جهات اتصال المقرر في إعدادات الموقع).
+                $teachers = [];
+                foreach ((new core_course_list_element($course))->get_course_contacts() as $contact) {
+                    $teachers[] = $contact['username'];
+                }
+
+                // المشترك (أو من يدير المقرر) يدخل مباشرة، والباقي يرى التفاصيل والاشتراك.
+                $enrolled = isloggedin() && !isguestuser()
+                    && (is_enrolled($context, null, '', true) || has_capability('moodle/course:update', $context));
+                $url = $enrolled ? new moodle_url('/course/view.php', ['id' => $course->id])
+                    : new moodle_url('/course/info.php', ['id' => $course->id]);
+            ?>
+                <article class="mfc-card">
+                    <a class="mfc-img" href="<?php echo $url; ?>" tabindex="-1" aria-hidden="true">
+                        <img src="<?php echo s($image); ?>" alt="" loading="lazy">
+                    </a>
+                    <div class="mfc-body">
+                        <?php if ($catname !== ''): ?><span class="mfc-cat"><?php echo $catname; ?></span><?php endif; ?>
+                        <h3 class="mfc-title"><a href="<?php echo $url; ?>"><?php echo $name; ?></a></h3>
+                        <p class="mfc-intro"><?php echo s(mishkat_course_intro($course)); ?></p>
+                        <?php if ($teachers): ?>
+                            <div class="mfc-teacher">المحاضر: <strong><?php echo implode('، ', $teachers); ?></strong></div>
+                        <?php endif; ?>
+                        <a class="mfc-btn<?php echo $enrolled ? ' is-enrolled' : ''; ?>" href="<?php echo $url; ?>">
+                            <?php echo $enrolled ? 'دخول المقرّر' : 'التفاصيل والاشتراك'; ?>
+                        </a>
                     </div>
-                </div>
+                </article>
             <?php endforeach; ?>
         </div>
     <?php endif; ?>
