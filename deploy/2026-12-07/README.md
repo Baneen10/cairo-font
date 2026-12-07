@@ -13,5 +13,10 @@ before every change, an apply / `rollback` CLI script for every change. `../.hta
 - `MISHKAT COURSE-VIDEO-EVERYWHERE` block in Additional HTML. `course_video_everywhere_old_value.json` contains the
   signup-form script, so it has field names like `id_password`; no secrets.
 
+### Eye button on the signup page (`signup_eye_2026-12-07`)
+- «حساب مشترك جديد» (`/login/signup.php`): an eye inside «كلمة المرور» and «تأكيد كلمة المرور» to show / hide the password.
+- Display only; the form is sent as before. `MISHKAT SIGNUP-EYE` block in Additional HTML.
+- `signup_eye_old_value.json` contains the signup-form script (field names like `id_password`); no secrets.
+
 ### Back button fix
 - See `../2026-12-06/back_button_2026-12-06/README.txt` (pages opened in a new tab now go to the home page).
