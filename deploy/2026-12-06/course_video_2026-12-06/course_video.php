@@ -82,7 +82,7 @@ body#page-course-info .no-overflow:has(.mc-video) { overflow: visible; }
     }
     body#page-course-info .mishkat-course:has(> .mc-video) > :not(.mc-video) { grid-column: 1; }
     body#page-course-info .mishkat-course > .mc-video {
-        grid-column: 2; grid-row: 1 / span 40; position: sticky; top: 90px; margin: 0;
+        grid-column: 2; grid-row: 1 / span 40; position: sticky; top: calc(var(--mishkat-head, 74px) + 16px); margin: 0;
     }
 }
 

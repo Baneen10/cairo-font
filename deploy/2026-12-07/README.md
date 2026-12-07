@@ -1,0 +1,17 @@
+# مِشكاة الأسباط — work of 2026-12-07
+
+Same rules as `deploy/2026-12-05`: official Moodle tools only, core and theme files untouched, a database backup
+before every change, an apply / `rollback` CLI script for every change. `../.htaccess` blocks this folder from the browser.
+
+## What was done
+
+### Course intro videos on more pages (`course_video_everywhere_2026-12-07`)
+- Builds on `../2026-12-06/course_video_2026-12-06` (videos inside the course descriptions, shown on `/course/info.php`).
+- Enrolment page (`/enrol/index.php`): the video above the description.
+- Inside the course (`/course/view.php`): the video at the top of the page.
+- Not on course cards, course images, course lists or search (the owner's choice).
+- `MISHKAT COURSE-VIDEO-EVERYWHERE` block in Additional HTML. `course_video_everywhere_old_value.json` contains the
+  signup-form script, so it has field names like `id_password`; no secrets.
+
+### Back button fix
+- See `../2026-12-06/back_button_2026-12-06/README.txt` (pages opened in a new tab now go to the home page).

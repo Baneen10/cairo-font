@@ -45,3 +45,13 @@ before every change, an apply / `rollback` CLI script for every change. `../.hta
 ### Course intro videos (`course_video_2026-12-06`)
 - 10-second motion videos (no sound) made with Windows built-in tools: `branding/course_videos/make_course_video.ps1`.
 - Shown on `/course/info.php` only: at the side and sticky on desktop, above the text on mobile.
+- Later: the sticky offset follows the header height (`--mishkat-head`) instead of a fixed 90px.
+
+### One-bar header (`header_onebar_2026-12-06`)
+- Logo, menu, search and the user menu in one bar (`MISHKAT HEADER-ONEBAR` block in Additional HTML + Custom CSS).
+
+### Back button «رجوع» (`back_button_2026-12-06`)
+- A «→ رجوع» button above the page title on every page except the front page (`MISHKAT BACK-BUTTON` block in Additional HTML).
+- Previous page in the same tab -> browser back; page opened in a new tab, after the login page or with no earlier page
+  -> platform home. (Fixed 2026-12-07: «مجالات متجددة تواكب العصر» opens `/featured_courses.php` in a new tab.)
+- `*_old_value.json` files contain the signup-form script, so they have field names like `id_password`; no secrets.
