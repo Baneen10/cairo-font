@@ -18,5 +18,10 @@ before every change, an apply / `rollback` CLI script for every change. `../.hta
 - Display only; the form is sent as before. `MISHKAT SIGNUP-EYE` block in Additional HTML.
 - `signup_eye_old_value.json` contains the signup-form script (field names like `id_password`); no secrets.
 
+### Front page feature boxes open in the same tab (`features_same_tab_2026-12-07`)
+- «ما تقدّمه مِشكاة الأسباط»: the four box titles no longer open a new tab. The Academi template hard-codes
+  `target='_blank'`, so a front-page-only script in Additional HTML removes it for links to this site.
+- `features_same_tab_old_value.json` contains the signup-form script (field names like `id_password`); no secrets.
+
 ### Back button fix
 - See `../2026-12-06/back_button_2026-12-06/README.txt` (pages opened in a new tab now go to the home page).
