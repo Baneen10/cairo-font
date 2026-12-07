@@ -65,6 +65,14 @@ before every change, an apply / `rollback` CLI script for every change. `../.hta
   limits it to 830px on tool_lp pages and beats the Academi full-width rule. A `MISHKAT LP-NAV` block in Academi
   Custom CSS keeps it in the same place as on the other course pages (course pages only, not the admin pages).
 
+### Preferences page: Blogs and Content bank for the admin only (`prefs_admin_only_2026-12-07`)
+- Lock: every `moodle/blog:*` capability is Prohibit for the Authenticated user and Guest roles (blog pages closed
+  even by typed address). Site admins ignore permissions, so the admin keeps blogs as a reminder of the feature.
+  Blogs stay enabled in Site administration; nothing deleted.
+- Hide: `MISHKAT PREFS-ADMIN-ONLY` block hides «المدونات», «تفضيلات بنك المحتوى», «تفضيلات المحرر» and
+  «إعدادات حقيبة الظهر» (badges backpack; no badges yet) on «التفضيلات» for non-admins. These are hidden only:
+  content bank and editor are tied to profile editing, and the backpack switch is site-wide.
+
 ### Notes inside Additional HTML (`html_comments_2026-12-07`)
 - All our blocks live in «Before BODY is closed» (`additionalhtmlfooter`). Under each `MISHKAT ... START` line
   `html_comments.php` adds an Arabic `MISHKAT-NOTE` comment: purpose, date, owner script (folder name only, since
