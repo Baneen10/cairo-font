@@ -1,0 +1,107 @@
+/* «مِشكاة الأسباط» student Dashboard. Everything is scoped to #page-my-index (Dashboard only). */
+#page-my-index #block-region-content {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+}
+#page-my-index #block-region-content,
+#page-my-index #block-region-content .card-title {
+    font-family: "Cairo", system-ui, sans-serif;
+}
+#page-my-index #block-region-content > .block.card {
+    border: 1px solid #e6efe0;
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(15, 81, 50, .07);
+    margin-bottom: 16px;
+    overflow: hidden;
+}
+#page-my-index #block-region-content > .block.card .card-title {
+    color: #0f5132;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* Welcome card. */
+#page-my-index .block_mishkatwelcome.mishkat-card-welcome {
+    background: #eaf3de;
+    border-color: #b5d99c;
+}
+#page-my-index .mishkat-card-welcome .mw-hello {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #0f5132;
+}
+#page-my-index .mishkat-card-welcome .mw-due {
+    margin-top: 4px;
+    font-size: 1.02rem;
+    color: #27500a;
+}
+#page-my-index .mishkat-card-welcome .mw-links {
+    margin-top: 10px;
+}
+#page-my-index .mishkat-card-welcome .mw-support {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid #b5d99c;
+    color: #0f5132;
+    font-weight: 600;
+    text-decoration: none;
+}
+#page-my-index .mishkat-card-welcome .mw-support:hover,
+#page-my-index .mishkat-card-welcome .mw-support:focus-visible {
+    background: #c39237;
+    border-color: #c39237;
+    color: #fff;
+}
+
+/* Certificates card. */
+#page-my-index .mishkat-card-certificates .mw-certs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+#page-my-index .mishkat-card-certificates .mw-certs li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 0;
+    border-top: 1px solid #eef2ea;
+}
+#page-my-index .mishkat-card-certificates .mw-certs li:first-child {
+    border-top: 0;
+}
+#page-my-index .mishkat-card-certificates .mw-cert-view,
+#page-my-index .mishkat-card-certificates .mw-all {
+    color: #0f5132;
+    font-weight: 600;
+}
+#page-my-index .mishkat-card-certificates .mw-cert-view:hover,
+#page-my-index .mishkat-card-certificates .mw-all:hover {
+    color: #c39237;
+}
+#page-my-index .mishkat-card-certificates .mw-all {
+    display: inline-block;
+    margin-top: 8px;
+}
+#page-my-index .mishkat-card-certificates .mw-empty {
+    color: #5b6470;
+}
+
+/* Course progress bars in platform green. */
+#page-my-index .block_myoverview .progress-bar {
+    background-color: #0f5132;
+}
+
+@media (max-width: 575px) {
+    #page-my-index #block-region-content > .block.card {
+        border-radius: 14px;
+    }
+    #page-my-index .mishkat-card-welcome .mw-hello {
+        font-size: 1.2rem;
+    }
+}

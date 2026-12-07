@@ -30,5 +30,11 @@ before every change, an apply / `rollback` CLI script for every change. `../.hta
   «دورات تأسيسية تناسب كل من يرغب بالتعلّم، من المبتدئ إلى المتقدّم».
 - Academi settings `promotedtitle` and `promotedcoursedesc`.
 
+### Student Dashboard (`dashboard_2026-12-07`, plugin `blocks/mishkatwelcome`)
+- One column, four cards: welcome (tasks due this week + «الدعم»), Timeline «المطلوب منك», Course overview «مقرراتي»,
+  certificates «شهاداتي». Calendar and Recently accessed items hidden (not deleted). CSS scoped to `#page-my-index`.
+- Applied to the default Dashboard page; only `student1`'s own Dashboard was reset (for testing). Other users keep
+  their old Dashboard until `dashboard.php reset_user <id>` / `reset_all` is run with the owner's approval.
+
 ### Back button fix
 - See `../2026-12-06/back_button_2026-12-06/README.txt` (pages opened in a new tab now go to the home page).
