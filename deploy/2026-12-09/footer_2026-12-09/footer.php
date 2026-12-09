@@ -6,7 +6,7 @@
 //  2. A marked block in core additionalhtmlfooter (styles + template + script) puts the new layout in the footer
 //     and hides the theme's old three columns. Contact and social values are read from the Academi settings when the
 //     script runs (re-run it after changing them). Core and theme files untouched.
-// Links still waiting for their pages: التطبيق، الشروط والأحكام
+// Link still waiting for its page: التطبيق (when the server is online)
 // (set in LINKS below, then re-run).
 //   php footer.php            -> save old values (first run only) + apply (safe to re-run)
 //   php footer.php rollback   -> old logo back + block removed
@@ -20,7 +20,7 @@ const NEWLOGO = 'C:/Moodle/branding/03-vertical-band-noband.png';
 const DESC = 'نُضيء طريقك نحو المعرفة، بمقررات علمية متخصصة تُقدَّم بأسلوب واضح ومنهجية رصينة.';
 // Page addresses relative to the site root ('faq.php'); pages not written yet: '#' for now.
 const LINKS = [
-    'about' => 'about.php', 'apps' => '#', 'faq' => 'faq.php', 'privacy' => 'privacy.php', 'terms' => '#',
+    'about' => 'about.php', 'apps' => '#', 'faq' => 'faq.php', 'privacy' => 'privacy.php', 'terms' => 'terms.php',
 ];
 $oldfile = __DIR__ . '/footer_old_values.json';
 $fs = get_file_storage();

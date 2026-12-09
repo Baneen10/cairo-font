@@ -21,7 +21,7 @@ before every change, an apply / `rollback` CLI script for every change. `../.hta
 - The layout is a marked block `MISHKAT FOOTER` in Additional HTML (`additionalhtmlfooter`): styles, a template and
   a short script that puts it in the footer and hides the theme's old three columns.
 - Contact and social values are read from the Academi settings when the script runs: after changing them, run it again.
-- «الأسئلة الشائعة» opens `faq.php`, «عن المنصّة» `about.php`, «سياسة الخصوصيّة» `privacy.php`. Still waiting (`#` for now): التطبيق، الشروط والأحكام.
+- «الأسئلة الشائعة» opens `faq.php`, «عن المنصّة» `about.php`, «سياسة الخصوصيّة» `privacy.php`, «الشروط والأحكام» `terms.php`. Still `#`: «التطبيق» (until the server is online).
   Put their addresses (relative to the site root, e.g. `faq.php`) in `LINKS` at the top of `footer.php` and run it again.
 - `rollback` puts the old logo back and removes the block.
 
@@ -66,3 +66,11 @@ before every change, an apply / `rollback` CLI script for every change. `../.hta
 - No mention of Moodle. «الاتصال مشفّر» is NOT claimed: add it when the site runs on HTTPS.
 - Linked from «سياسة الخصوصيّة» in the footer (`LINKS['privacy']` in `footer.php`).
 - Roll back: set `'privacy' => '#'` in `footer.php` and run it again (the page file can stay).
+
+### «الشروط والأحكام» page (`terms.php`)
+- New page in the site root, open to everyone (same rule as `privacy.php`), with the site header and footer.
+- Eleven sections: account, enrolment (by the platform admins), content rights (no recording, downloading or sharing
+  lectures), conduct, academic integrity, certificates, account suspension (only AFTER notifying the account owner),
+  availability, privacy (links to `privacy.php`), changes, governing law (Republic of Iraq).
+- Linked from «الشروط والأحكام» in the footer (`LINKS['terms']` in `footer.php`).
+- Roll back: set `'terms' => '#'` in `footer.php` and run it again (the page file can stay).
