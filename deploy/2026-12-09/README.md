@@ -100,3 +100,18 @@ before every change, an apply / `rollback` CLI script for every change. `../.hta
 - One row instead of a grid: the cards sit side by side; 3 show on a computer (2 on a tablet, 1 and a bit on a
   phone). Drag with the mouse, swipe on a phone, or click the dots under the row to see the rest.
   Script: `api::SCRIPT` (inline, no build step); styles: `.mtst-cards` / `.mtst-dots` in `styles.css`.
+
+### «الإعدادات» page (`local/mishkatsettings`)
+- New local plugin `local_mishkatsettings`, installed with `php admin/cli/upgrade.php --non-interactive`.
+- «الإعدادات» added to the user menu (picture menu) after «الملفات الخاصة» by `settings_2026-12-09/menu.php`
+  (core setting «User menu items» / `customusermenuitems`; the old value is saved next to the script on the server).
+- The page (`/local/mishkatsettings/index.php`, logged-in users only) has three cards:
+  - Language: العربية / English (the installed language packs); saved in the account. Texts we wrote ourselves
+    (front page, footer, about, FAQ...) stay Arabic.
+  - Appearance: فاتح / داكن / حسب جهازي, kept as the user preference `local_mishkatsettings_mode`.
+  - Profile: links to edit details and picture, change password, notification preferences.
+- Dark mode: a script in `<head>` sets `data-mtheme="dark"` on `<html>`; the colours are in the plugin's `styles.css`
+  (page #121a14, cards #1a241d, gold headings). Covered: header, front page, course list, featured courses, teachers,
+  about, FAQ, privacy, terms, login, cards, forms, tables, menus, alerts. Site administration pages stay light.
+- Roll back: `php menu.php rollback` puts the old user menu back; untick «تشغيل صفحة الإعدادات والوضع الداكن»
+  (`local_mishkatsettings/enabled` = 0) and everyone sees the light mode. Nothing is deleted.

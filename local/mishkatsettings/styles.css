@@ -1,0 +1,119 @@
+/* ===== local_mishkatsettings: «الإعدادات» page ===== */
+html body .msett { max-width: 760px; margin: 0 auto; padding: 0 0 30px; }
+html body .msett .msett-sub { color: #6b7566; margin: 0 0 16px; }
+html body .msett .msett-card { background: #fbfcfa; border: 1px solid #e3e9dd; border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; }
+html body .msett .msett-card h2 { color: #0f5132 !important; font-size: 1.05rem !important; font-weight: 700; margin: 0 0 4px; display: flex; align-items: center; gap: 8px; }
+html body .msett .msett-card h2 .fa { color: #c39237; }
+html body .msett .msett-card p { color: #6b7566; font-size: .88rem; margin: 0 0 12px; }
+html body .msett .msett-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+html body .msett .msett-radio { position: absolute; opacity: 0; pointer-events: none; }
+html body .msett .msett-pills label { border: 1px solid #cfd8c8; background: #fff; color: #26361d; border-radius: 999px; padding: 7px 18px; font-size: .92rem; cursor: pointer; margin: 0; }
+html body .msett .msett-radio:checked + label { background: #0f5132; border-color: #0f5132; color: #fff; }
+html body .msett .msett-radio:focus-visible + label { outline: 2px solid #c39237; outline-offset: 2px; }
+html body .msett .msett-links a { display: flex; justify-content: space-between; align-items: center; padding: 10px 4px; color: #26361d; text-decoration: none; border-bottom: 1px solid #eef1ea; }
+html body .msett .msett-links a:last-child { border-bottom: 0; }
+html body .msett .msett-links a b { color: #c39237; }
+html body .msett .msett-links a:hover span { text-decoration: underline; }
+html body .msett .msett-save { background: #0f5132; color: #fff; border: 0; border-radius: 999px; padding: 9px 28px; font-weight: 700; }
+
+/* ===== Dark mode (html[data-mtheme="dark"], set per user from «الإعدادات») =====
+   Colours: page #121a14, surfaces #1a241d / #16201a, borders #2a382e, text #e3e9df, muted #9aa79c,
+   headings and accents gold #e6c76a / #c39237, links light green #a9d49b. */
+html[data-mtheme="dark"] { color-scheme: dark; }
+html[data-mtheme="dark"] body,
+html[data-mtheme="dark"] body #page-wrapper,
+html[data-mtheme="dark"] body #page,
+html[data-mtheme="dark"] body #topofscroll,
+html[data-mtheme="dark"] body .main-inner,
+html[data-mtheme="dark"] body #region-main,
+html[data-mtheme="dark"] body #region-main-box,
+html[data-mtheme="dark"] body #page-content,
+html[data-mtheme="dark"] body .course-content,
+html[data-mtheme="dark"] body .bg-white,
+html[data-mtheme="dark"] body .bg-light { background-color: #121a14 !important; color: #e3e9df; }
+
+/* Headings, text, links */
+html[data-mtheme="dark"] body #page-wrapper #page #topofscroll :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6),
+html[data-mtheme="dark"] body #page-wrapper #page #topofscroll :is(h1, h2, h3, h4, h5, h6) a { color: #e6c76a !important; }
+html[data-mtheme="dark"] body #page-wrapper #page #topofscroll :is(p, li, td, th, dd, dt, label, legend, blockquote, figcaption, .card-text, .content, .summary, .no-overflow) { color: #d5ddd2 !important; }
+html[data-mtheme="dark"] body #page-wrapper #page #topofscroll :is(.text-muted, .dimmed_text, small, .small, .form-text) { color: #9aa79c !important; }
+html[data-mtheme="dark"] body #page-wrapper #page #topofscroll a:not(.btn):not([class*="btn-"]):not(.nav-link):not(.dropdown-item):not(.list-group-item):not(.mtst-btn) { color: #a9d49b; }
+
+/* Header bar, menus, drawers */
+html[data-mtheme="dark"] body :is(.header-main, .navbar, nav.navbar, .primary-navigation, .moremenu, #yt-custom-search-form) { background-color: #16201a !important; border-color: #2a382e !important; }
+html[data-mtheme="dark"] body :is(.header-main, .navbar) :is(.nav-link, a, .navbar-brand, .usertext, .icon) { color: #e3e9df !important; }
+html[data-mtheme="dark"] body :is(.header-main, .navbar) .nav-link.active,
+html[data-mtheme="dark"] body :is(.header-main, .navbar) .nav-link:hover { color: #e6c76a !important; }
+html[data-mtheme="dark"] body :is(.dropdown-menu, .popover, .popover-body, .modal-content, .toast, .drawer, .popover-region-container) { background-color: #1a241d !important; border-color: #2a382e !important; color: #e3e9df !important; }
+html[data-mtheme="dark"] body .dropdown-item,
+html[data-mtheme="dark"] body .dropdown-menu a { color: #e3e9df !important; }
+html[data-mtheme="dark"] body .dropdown-item:is(:hover, :focus, .active) { background-color: #26332a !important; color: #e6c76a !important; }
+html[data-mtheme="dark"] body .dropdown-divider { border-color: #2a382e !important; }
+
+/* Cards, blocks, lists, tables */
+html[data-mtheme="dark"] body #page-wrapper #page #topofscroll :is(.card, .block, .list-group-item, .course-section, .activity-item, .section-item, .courseindex, .breadcrumb, .page-header-headings, .alert-light) { background-color: #1a241d !important; border-color: #2a382e !important; color: #e3e9df; }
+html[data-mtheme="dark"] body #page-wrapper #page #topofscroll .list-group-item.active { background-color: #26332a !important; color: #e6c76a !important; }
+html[data-mtheme="dark"] body #page-wrapper #page #topofscroll :is(.table, .generaltable, table) { color: #e3e9df; --bs-table-bg: transparent; }
+html[data-mtheme="dark"] body #page-wrapper #page #topofscroll :is(.table, .generaltable) :is(th, td) { border-color: #2a382e !important; background-color: transparent !important; }
+html[data-mtheme="dark"] body #page-wrapper #page #topofscroll :is(.table, .generaltable) thead th { background-color: #1a241d !important; color: #e6c76a !important; }
+html[data-mtheme="dark"] body #page-wrapper #page #topofscroll .table-striped tbody tr:nth-of-type(odd),
+html[data-mtheme="dark"] body #page-wrapper #page #topofscroll .generaltable tbody tr:nth-of-type(odd) { background-color: #16201a !important; }
+html[data-mtheme="dark"] body #page-wrapper #page #topofscroll hr { border-color: #2a382e; }
+
+/* Forms */
+html[data-mtheme="dark"] body :is(.form-control, .custom-select, .form-select, select, textarea, input[type="text"], input[type="email"], input[type="password"], input[type="search"], input[type="number"], input[type="url"], .input-group-text, .yt-search-filter) { background-color: #16201a !important; color: #e3e9df !important; border-color: #34443a !important; }
+html[data-mtheme="dark"] body :is(.form-control, input, textarea)::placeholder { color: #7f8c81 !important; }
+html[data-mtheme="dark"] body .btn-secondary,
+html[data-mtheme="dark"] body .btn-light,
+html[data-mtheme="dark"] body .btn-outline-secondary,
+html[data-mtheme="dark"] body .yt-search-btn { background-color: #26332a !important; border-color: #34443a !important; color: #e3e9df !important; }
+html[data-mtheme="dark"] body .btn-link { color: #a9d49b !important; }
+
+/* Our pages: settings, about, FAQ, privacy, terms, featured courses, testimonials */
+html[data-mtheme="dark"] body .msett :is(.msett-card) { background: #1a241d; border-color: #2a382e; }
+html[data-mtheme="dark"] body .msett .msett-card h2 { color: #e6c76a !important; }
+html[data-mtheme="dark"] body .msett :is(.msett-sub, .msett-card p) { color: #9aa79c !important; }
+html[data-mtheme="dark"] body .msett .msett-pills label { background: #16201a; border-color: #34443a; color: #e3e9df !important; }
+html[data-mtheme="dark"] body .msett .msett-radio:checked + label { background: #c39237; border-color: #c39237; color: #121a14 !important; }
+html[data-mtheme="dark"] body .msett .msett-links a { color: #e3e9df !important; border-color: #26332a; }
+html[data-mtheme="dark"] body .msett .msett-links a b { color: #e6c76a; }
+html[data-mtheme="dark"] body .msett .msett-save { background: #c39237; color: #121a14; }
+html[data-mtheme="dark"] body :is(.mabout, .mfaq, .mpriv, .mterms, .mfc) :is(.sec, .intro, .box, .card, details, .grp, .item, .q) { background-color: #1a241d !important; border-color: #2a382e !important; }
+html[data-mtheme="dark"] body .mtst .mtst-card { background: #1a241d; border-color: #2a382e; }
+html[data-mtheme="dark"] body .mtst .mtst-q { color: #4a4330; }
+html[data-mtheme="dark"] body .mtst :is(.mtst-who b) { color: #e6c76a !important; }
+html[data-mtheme="dark"] body .mtst :is(.mtst-who small) { color: #c9a95a !important; }
+html[data-mtheme="dark"] body .mtst .mtst-card blockquote { color: #d5ddd2 !important; }
+html[data-mtheme="dark"] body .mtst .mtst-ttl p { color: #9aa79c !important; }
+html[data-mtheme="dark"] body .mtst .mtst-dots button { background: #34443a; }
+html[data-mtheme="dark"] body .mtst .mtst-dots button.on { background: #c39237; }
+html[data-mtheme="dark"] body .mtst-stars i { color: #3a473e !important; }
+
+/* Front page: boxes with white inline backgrounds (vision / mission / goals), promoted courses, search */
+html[data-mtheme="dark"] body #page-wrapper :is([style*="background: #fff"], [style*="background:#fff"], [style*="background-color: #fff"], [style*="background-color:#fff"], [style*="background: white"], [style*="background:white"]) { background: #1a241d !important; }
+html[data-mtheme="dark"] body #page-wrapper #page #topofscroll :is(.course-box, .course-box .info) { background-color: #1a241d !important; border-color: #2a382e !important; }
+html[data-mtheme="dark"] body #page-wrapper :is(.yt-search-btn, .yt-search-filter) { background-color: #26332a !important; color: #e3e9df !important; border-color: #34443a !important; }
+html[data-mtheme="dark"] body #page-wrapper #page #topofscroll #marketingspot { background-color: transparent !important; }
+
+/* Search box, back button, select menus */
+html[data-mtheme="dark"] body #page-wrapper #yt-custom-search-form :is(.yt-search-btn, .yt-search-filter, input) { background-color: #26332a !important; color: #e3e9df !important; border-color: #34443a !important; }
+html[data-mtheme="dark"] body #page-wrapper .mishkat-back { background-color: #1a241d !important; color: #e6c76a !important; border-color: #c39237 !important; }
+html[data-mtheme="dark"] body #page-wrapper #page #topofscroll :is(.custom-select, select) { background-color: #16201a !important; color: #e3e9df !important; border-color: #34443a !important; }
+
+/* Course list (/course/index.php) and featured courses page */
+html[data-mtheme="dark"] body #page-wrapper #page #topofscroll :is(.info, .coursebox, .category, .mfc-card, .mfc-img) { background-color: #1a241d !important; border-color: #2a382e !important; }
+html[data-mtheme="dark"] body #page-wrapper #page #topofscroll :is(.info, .coursebox, .category, .mfc-card) :is(h1, h2, h3, h4, h5, h6) a { color: #e6c76a !important; }
+html[data-mtheme="dark"] body #page-wrapper #page #topofscroll .mfc-cat { background-color: #26332a !important; color: #e6c76a !important; }
+
+/* About, FAQ, privacy, terms */
+html[data-mtheme="dark"] body #page-wrapper #page #topofscroll :is(.mabout, .mfaq, .mpriv, .mterms) :is(.intro, .who, .cta, .qonly, details, summary, .sec, .box) { background-color: #1a241d !important; border-color: #2a382e !important; color: #d5ddd2 !important; }
+html[data-mtheme="dark"] body #page-wrapper #page #topofscroll .mfaq :is(summary, .qonly) { color: #e3e9df !important; }
+html[data-mtheme="dark"] body #page-wrapper #page #topofscroll .mfaq .a { color: #c3ccbf !important; }
+html[data-mtheme="dark"] body #page-wrapper #page #topofscroll .mabout a.btn.sec { background-color: transparent !important; color: #e6c76a !important; border-color: #c39237 !important; }
+
+/* Login page and notices */
+html[data-mtheme="dark"] body #page-wrapper :is(.login-container, .loginform, .login-wrapper .card) { background-color: #1a241d !important; border-color: #2a382e !important; }
+html[data-mtheme="dark"] body #page-wrapper #page #topofscroll :is(.alert-info, .alert-secondary) { background-color: #1d2a2c !important; border-color: #2c4245 !important; color: #cfe3e5 !important; }
+html[data-mtheme="dark"] body #page-wrapper #page #topofscroll :is(.alert-success) { background-color: #1b2c1f !important; border-color: #2f4a33 !important; color: #cfe8d2 !important; }
+html[data-mtheme="dark"] body #page-wrapper #page #topofscroll :is(.alert-warning) { background-color: #2c2616 !important; border-color: #4a3f20 !important; color: #f0e0b0 !important; }
+html[data-mtheme="dark"] body #page-wrapper #page #topofscroll :is(.alert-danger) { background-color: #2e1a1a !important; border-color: #4d2a2a !important; color: #f0c9c9 !important; }
