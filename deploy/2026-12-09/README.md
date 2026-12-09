@@ -21,7 +21,7 @@ before every change, an apply / `rollback` CLI script for every change. `../.hta
 - The layout is a marked block `MISHKAT FOOTER` in Additional HTML (`additionalhtmlfooter`): styles, a template and
   a short script that puts it in the footer and hides the theme's old three columns.
 - Contact and social values are read from the Academi settings when the script runs: after changing them, run it again.
-- «الأسئلة الشائعة» opens `faq.php`. Still waiting for their pages (`#` for now): عن المنصّة، التطبيق، سياسة الخصوصيّة، الشروط والأحكام.
+- «الأسئلة الشائعة» opens `faq.php`, «عن المنصّة» opens `about.php`. Still waiting for their pages (`#` for now): التطبيق، سياسة الخصوصيّة، الشروط والأحكام.
   Put their addresses (relative to the site root, e.g. `faq.php`) in `LINKS` at the top of `footer.php` and run it again.
 - `rollback` puts the old logo back and removes the block.
 
@@ -48,3 +48,11 @@ before every change, an apply / `rollback` CLI script for every change. `../.hta
   Its titles, texts and links stay saved; the feature pages still open from the footer column «المميزات».
 - «هويتنا الأكاديمية» moved up with the `MISHKAT FRONT-ORDER` block in Academi Custom CSS (display order only).
 - `rollback` puts the old setting back and removes the CSS block.
+
+### «عن المنصّة» page (`about.php`)
+- New page in the site root, open to everyone (same rule as `faq.php`), with the site header and footer.
+- Sections: an introduction, the meaning of the name «مِشكاة», who runs the platform (شعبة تكنولوجيا المعلومات في كلية
+  الأسباط الجامعة), and two buttons: «تصفّح المقررات» (`/course/index.php`) and «الأسئلة الشائعة» (`/faq.php`).
+  «رؤيتنا، رسالتنا، أهدافنا» are not repeated (they are on the front page).
+- Linked from «عن المنصّة» in the footer (`LINKS['about']` in `footer.php`).
+- Roll back: set `'about' => '#'` in `footer.php` and run it again (the page file can stay, nothing links to it).
