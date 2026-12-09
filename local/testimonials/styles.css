@@ -1,5 +1,5 @@
 /* local_testimonials - «آراء طلابنا» (prefix keeps theme rules from overriding the colours). */
-html body .mtst { background: #fff; border: 1px solid #dfe6d8; border-radius: 14px; padding: 30px 24px; margin: 28px 0; }
+html body .mtst { background: transparent; border: 0; padding: 30px 24px; margin: 28px 0; }
 html body .mtst .mtst-ttl { text-align: center; }
 html body .mtst .mtst-ttl h2 { color: #0f5132 !important; font-size: 1.7rem !important; font-weight: 700; margin: 0; }
 html body .mtst .mtst-bar { width: 60px; height: 3px; background: #c39237; margin: 10px auto; }
