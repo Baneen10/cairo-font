@@ -19,6 +19,10 @@ Fix 2026-12-07: on /featured_courses.php (opened through the login / guest login
  and uses navigation.canGoBack; no earlier page in this tab -> platform home page.
  Tested: front page -> course list (same tab) -> «رجوع» -> front page.
 
+Change 2026-12-07 (quiz): on every quiz page (start, questions, summary, result - body id page-mod-quiz-*) the button
+ goes to the quiz on its course page (/course/view.php?id=<course>#module-<cm>) instead of one step back, so a
+ student who finished an exam is not sent back into it. Other pages unchanged.
+
 Rollback (PowerShell):
  C:\Moodle\server\php\php.exe C:\Moodle\backups\back_button_2026-12-06\back_button.php rollback
  C:\Moodle\server\php\php.exe C:\Moodle\server\moodle\admin\cli\purge_caches.php

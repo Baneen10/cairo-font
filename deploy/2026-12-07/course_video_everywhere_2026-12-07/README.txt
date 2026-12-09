@@ -5,7 +5,8 @@ Builds on course_video_2026-12-06 (videos stored in the course descriptions, sho
 
 What changed (core additionalhtmlfooter block <!-- MISHKAT COURSE-VIDEO-EVERYWHERE START/END -->; core and theme files untouched):
  - Enrolment page (/enrol/index.php?id=..): the video above the description.
- - Inside the course (/course/view.php?id=..): the video at the top of the page.
+ - Inside the course (/course/view.php?id=..): NO video. It was added first, then removed the same day at the
+   owner's request (enrolled students do not need the intro video). Checked: the footer no longer has that code.
  - Course info page: unchanged.
  - NOT added (user's choice): course cards («باقة التأسيس والانطلاق», Dashboard, featured page), course images,
    course lists and search.

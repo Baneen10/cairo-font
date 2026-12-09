@@ -1,0 +1,13 @@
+{
+    "saved_at": "2026-12-07T21:42:40+03:00",
+    "core_course\/completion_automatic:todo": null,
+    "core_course\/completion_automatic:todo (pack)": "للقيام به:",
+    "core_course\/completion_automatic:done": null,
+    "core_course\/completion_automatic:done (pack)": "منجز:",
+    "core_course\/completion_automatic:failed": null,
+    "core_course\/completion_automatic:failed (pack)": "فشل:",
+    "core_completion\/detail_desc:receivegrade": null,
+    "core_completion\/detail_desc:receivegrade (pack)": "تلقي علامة",
+    "core_completion\/detail_desc:receivepassgrade": null,
+    "core_completion\/detail_desc:receivepassgrade (pack)": "يحرز درجة النجاح"
+}

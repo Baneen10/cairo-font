@@ -1,6 +1,7 @@
 <?php
 // "رجوع" (back) button at the top of every page except the front page, on the right (RTL), above the page title.
-// Same-site previous page -> history.back(); opened directly (no previous page on this site) -> platform home.
+// Inside a course: logical parent (activity -> course page, course page -> «مقرراتي»).
+// Elsewhere: same-site previous page -> history.back(); opened directly (no previous page on this site) -> platform home.
 // A marked block in core additionalhtmlfooter (styles + script); core and theme files untouched.
 //   php back_button.php            -> save old value (first run only) + apply (safe to re-run)
 //   php back_button.php rollback   -> block removed
@@ -50,6 +51,26 @@ $html = <<<'HTML'
     try { tabPrev = sessionStorage.getItem("mishkatPrev") || ""; sessionStorage.setItem("mishkatPrev", location.href); } catch (e) {}
     if (document.body.id === "page-site-index" || document.querySelector(".mishkat-back")) { return; }
     var home = (window.M && M.cfg && M.cfg.wwwroot) || location.origin;
+    // Go to the parent page WITHOUT adding a new history entry (2026-12-07 fix):
+    //  1. the parent is already earlier in this tab's history (Chrome / Edge Navigation API) -> jump back to it,
+    //     so the pages opened after it drop out of the "back" path;
+    //  2. otherwise open it in place of the current page (location.replace), so pages never pile up.
+    function goParent(url) {
+        try {
+            var t = new URL(url, location.href);
+            if (window.navigation && navigation.entries && navigation.currentEntry) {
+                var es = navigation.entries();
+                for (var i = navigation.currentEntry.index - 1; i >= 0; i--) {
+                    var u = new URL(es[i].url);
+                    if (u.origin === t.origin && u.pathname === t.pathname && u.searchParams.get("id") === t.searchParams.get("id")) {
+                        navigation.traverseTo(es[i].key);
+                        return;
+                    }
+                }
+            }
+        } catch (e) {}
+        location.replace(url);
+    }
     var anchor = document.getElementById("page-header");
     var parent = anchor ? anchor.parentNode : (document.getElementById("topofscroll") || document.getElementById("region-main"));
     if (!parent) { return; }
@@ -60,6 +81,19 @@ $html = <<<'HTML'
     btn.className = "mishkat-back";
     btn.innerHTML = '<span class="mishkat-back-arrow" aria-hidden="true">→</span> رجوع';
     btn.addEventListener("click", function () {
+        // "Logical parent" (2026-12-07): inside a course the button goes UP one level, not through every page visited.
+        //  - course page itself (/course/view.php)               -> «مقرراتي» (/my/courses.php)
+        //  - any other page of a course (activity, quiz, grades,
+        //    competencies, participants...)                      -> the course page (at the activity if there is one)
+        //  - course info / enrolment pages (visitor not inside yet) and pages outside courses -> previous page (below)
+        var cls = document.body.className, pid = document.body.id;
+        var course = cls.match(/(?:^|\s)course-(\d+)(?:\s|$)/), cm = cls.match(/(?:^|\s)cmid-(\d+)(?:\s|$)/);
+        var outside = pid === "page-course-info" || pid === "page-enrol-index";
+        if (course && course[1] !== "1" && !outside) {
+            if (pid.indexOf("page-course-view-") === 0) { goParent(home + "/my/courses.php"); return; }
+            goParent(home + "/course/view.php?id=" + course[1] + (cm ? "#module-" + cm[1] : ""));
+            return;
+        }
         var ref = document.referrer || "";
         var sameSite = ref.indexOf(home + "/") === 0 || ref === home;
         // Came through the login page (e.g. guest auto-login) or from this same page: "back" would loop -> home.

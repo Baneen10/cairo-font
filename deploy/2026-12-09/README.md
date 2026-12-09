@@ -1,0 +1,76 @@
+# مِشكاة الأسباط — work of 2026-12-09
+
+Same rules as `deploy/2026-12-05`: official Moodle tools only, core and theme files untouched, a database backup
+before every change, an apply / `rollback` CLI script for every change. `../.htaccess` blocks this folder from the browser.
+
+## What was done
+
+### New site footer (`footer_2026-12-09`)
+- Layout (all pages), right to left:
+  - logo, the description «نُضيء طريقك نحو المعرفة، بمقررات علمية متخصصة تُقدَّم بأسلوب واضح ومنهجية رصينة.»,
+    and round, transparent, light-gold social icons;
+  - «المميزات»: مجالات متجددة، نخبة تدريسية، شهادات موثّقة (each opens the same page as its card in «ما تقدّمه مِشكاة الأسباط»: featured_courses.php, teachers.php, certificates_catalog.php),
+    and «درّس معنا» in gold (to `/join_teacher.php`);
+  - «المنصّة»: عن المنصّة، التطبيق، الأسئلة الشائعة;
+  - «تواصل معنا»: address, phone, email, each with an icon;
+  - «سياساتنا»: سياسة الخصوصيّة، الشروط والأحكام.
+- The copyright line is unchanged. Below 992px the columns wrap to two, below 576px to one.
+- Footer logo: the Academi setting «Footer logo» (`theme_academi/footerlogo`) now holds the same logo without the gold
+  band «نورٌ يُلهم، وعطاءٌ يُثمر» (`03-vertical-band-noband.png`, cut by the script). The old file is kept as
+  `old_footerlogo.png`.
+- The layout is a marked block `MISHKAT FOOTER` in Additional HTML (`additionalhtmlfooter`): styles, a template and
+  a short script that puts it in the footer and hides the theme's old three columns.
+- Contact and social values are read from the Academi settings when the script runs: after changing them, run it again.
+- «الأسئلة الشائعة» opens `faq.php`, «عن المنصّة» `about.php`, «سياسة الخصوصيّة» `privacy.php`, «الشروط والأحكام» `terms.php`. Still `#`: «التطبيق» (until the server is online).
+  Put their addresses (relative to the site root, e.g. `faq.php`) in `LINKS` at the top of `footer.php` and run it again.
+- `rollback` puts the old logo back and removes the block.
+
+### «مجالات متجددة» open to visitors (`featured_courses.php`)
+- The page behind the footer link «مجالات متجددة» (and the front page card) no longer sends visitors who are not logged
+  in to the login page. Same rule as `teachers.php`: open to everyone unless "Force users to log in" is turned on.
+- Visitors see the visible courses (picture, intro, category, lecturer) and each opens its details / enrol page.
+- Original file: `C:\Moodle\backups\featured_open_2026-12-09\featured_courses.php.original` (copy it back to roll back).
+- Note: the web server caches PHP code for up to 10 minutes (opcache), so a changed PHP file shows after that time or
+  after Site administration > Development > Purge all caches.
+
+### «الأسئلة الشائعة» page (`faq.php`)
+- New page in the site root, open to everyone (same rule as `teachers.php`), with the site header and footer.
+- 24 questions in seven groups (the platform, account, courses, learning and quizzes, certificates, lecturers, support
+  and privacy); each opens and closes on click. Four questions are shown without an answer, as asked:
+  هل المقررات مجانية؟، كيف أعدّل بياناتي أو صورتي الشخصية؟، كيف أشترك في مقرر؟، هل للمقرر موعد بداية ونهاية؟
+- The text is in the file: to add a question copy a `<details>` block; a question with no answer is a `<div class="qonly">`.
+- Linked from «الأسئلة الشائعة» in the footer (`LINKS['faq']` in `footer.php`).
+- Roll back: set `'faq' => '#'` in `footer.php` and run it again (the page file can stay, nothing links to it).
+
+### Front page order (`front_order_2026-12-09`)
+- Order now: banner, «هويتنا الأكاديمية» (رؤيتنا، رسالتنا، أهدافنا), «ابدأ رحلة التعلّم» (courses), footer.
+- «ما تقدّمه مِشكاة الأسباط» hidden with the Academi setting «Site features» status (`theme_academi/sitefblockstatus` = 0).
+  Its titles, texts and links stay saved; the feature pages still open from the footer column «المميزات».
+- «هويتنا الأكاديمية» moved up with the `MISHKAT FRONT-ORDER` block in Academi Custom CSS (display order only).
+- `rollback` puts the old setting back and removes the CSS block.
+
+### «عن المنصّة» page (`about.php`)
+- New page in the site root, open to everyone (same rule as `faq.php`), with the site header and footer.
+- Sections: an introduction, the meaning of the name «مِشكاة», who runs the platform (شعبة تكنولوجيا المعلومات في كلية
+  الأسباط الجامعة), and two buttons: «تصفّح المقررات» (`/course/index.php`) and «الأسئلة الشائعة» (`/faq.php`).
+  «رؤيتنا، رسالتنا، أهدافنا» are not repeated (they are on the front page).
+- Linked from «عن المنصّة» in the footer (`LINKS['about']` in `footer.php`).
+- Roll back: set `'about' => '#'` in `footer.php` and run it again (the page file can stay, nothing links to it).
+
+### «سياسة الخصوصيّة» page (`privacy.php`)
+- New page in the site root, open to everyone (same rule as `about.php`), with the site header and footer.
+- Eight sections written from the platform's real settings: data collected (signup fields, learning activity,
+  certificates, activity log), how it is used, who can see it (admins, course lecturers, classmates: name, picture and
+  forum posts only), keeping data (account, records and certificates are kept after a user stops, so certificates can
+  be checked), protection, cookies (login only, no advertising), user rights, changes.
+- No mention of Moodle. «الاتصال مشفّر» is NOT claimed: add it when the site runs on HTTPS.
+- Linked from «سياسة الخصوصيّة» in the footer (`LINKS['privacy']` in `footer.php`).
+- Roll back: set `'privacy' => '#'` in `footer.php` and run it again (the page file can stay).
+
+### «الشروط والأحكام» page (`terms.php`)
+- New page in the site root, open to everyone (same rule as `privacy.php`), with the site header and footer.
+- Eleven sections: account, enrolment (by the platform admins), content rights (no recording, downloading or sharing
+  lectures), conduct, academic integrity, certificates, account suspension (only AFTER notifying the account owner),
+  availability, privacy (links to `privacy.php`), changes, governing law (Republic of Iraq).
+- Linked from «الشروط والأحكام» in the footer (`LINKS['terms']` in `footer.php`).
+- Roll back: set `'terms' => '#'` in `footer.php` and run it again (the page file can stay).

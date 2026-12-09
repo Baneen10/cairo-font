@@ -2,7 +2,7 @@
 // Course intro videos on more pages (builds on course_video_2026-12-06, which put the videos into the course
 // descriptions and shows them on /course/info.php).
 //  - Enrolment page (/enrol/index.php): the video above the description.
-//  - Inside the course (/course/view.php): the video at the top of the page.
+//  - Inside the course (/course/view.php): no video (removed 2026-12-07 at the owner's request).
 // Not on course cards, course images or course lists (user's choice).
 // A marked block in core additionalhtmlfooter (styles + script); core and theme files untouched.
 // The video list is the same as in course_video.php: add a course there and here, then re-run both.
@@ -58,31 +58,9 @@ $html = <<<'HTML'
     box-shadow: 0 8px 24px rgba(15, 81, 50, .18);
 }
 #page-enrol-index .no-overflow:has(.mc-video) { overflow: visible; }
-/* Inside the course: video at the top. */
-.mishkat-cv-top { max-width: 760px; margin: 6px auto 22px; }
-.mishkat-cv-top video { display: block; width: 100%; border-radius: 14px; background: #0f5132; border: 3px solid #c39237;
-    box-shadow: 0 8px 24px rgba(15, 81, 50, .18); }
-@media print { .mishkat-cv-top { display: none !important; } }
+/* Inside the course (/course/view.php): NO video - removed 2026-12-07 at the owner's request
+   (enrolled students already joined; the intro video is for people deciding to join). */
 </style>
-<script>
-(function () {
-    var VIDEOS = @@MAP@@;
-    var body = document.body;
-    if (body.id.indexOf("page-course-view-") !== 0 || document.querySelector(".mishkat-cv-top")) { return; }
-    var m = body.className.match(/(?:^|\s)course-(\d+)(?:\s|$)/);
-    var v = m && VIDEOS[m[1]];
-    var main = document.querySelector("#region-main [role=main]") || document.getElementById("region-main");
-    if (!v || !main) { return; }
-    var home = (window.M && M.cfg && M.cfg.wwwroot) || location.origin;
-    var el = document.createElement("video");
-    el.controls = true; el.preload = "metadata"; el.setAttribute("playsinline", "");
-    el.poster = home + v.poster; el.src = home + v.mp4;
-    var top = document.createElement("div");
-    top.className = "mishkat-cv-top";
-    top.appendChild(el);
-    main.insertBefore(top, main.firstChild);
-})();
-</script>
 HTML;
 $html = str_replace('@@MAP@@', $mapjson, $html);
 $block = B_START . "\n" . $html . "\n" . B_END;

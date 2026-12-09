@@ -4,9 +4,13 @@ require_once($CFG->libdir . '/filelib.php');
 
 $PAGE->set_url(new moodle_url('/featured_courses.php'));
 
-// الصفحة متاحة للمستخدمين المسجلين ولحساب الضيف (للتعرّف على المنصة فقط).
-// الزائر غير المسجّل يُدخَل تلقائياً كضيف إذا كان دخول الضيف مفعّلاً في إعدادات الموقع.
-require_login(null, true);
+// (2026-12-09) الصفحة متاحة للجميع حتى الزائر غير المسجّل (رابط «مجالات متجددة» في التذييل وبطاقة الصفحة الرئيسية)،
+// مثل teachers.php. إذا فُعّل "إجبار تسجيل الدخول" في إعدادات الموقع تبقى الصفحة للمسجّلين فقط.
+// الزائر يرى صفحة التفاصيل والاشتراك لكل مقرر، لا محتوى المقرر.
+// النسخة الأصلية: C:\Moodle\backups\featured_open_2026-12-09\featured_courses.php.original
+if (!empty($CFG->forcelogin)) {
+    require_login(null, true);
+}
 $PAGE->set_context(context_system::instance());
 $PAGE->set_pagelayout('standard');
 $PAGE->set_title('مجالات متجددة تواكب العصر');

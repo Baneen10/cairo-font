@@ -1,0 +1,25 @@
+{
+    "saved_at": "2026-12-07T14:09:49+03:00",
+    "default_page_id": "2",
+    "instances": [
+        {
+            "id": "3",
+            "blockname": "timeline",
+            "defaultregion": "content",
+            "defaultweight": "0"
+        },
+        {
+            "id": "4",
+            "blockname": "calendar_month",
+            "defaultregion": "content",
+            "defaultweight": "1"
+        },
+        {
+            "id": "2",
+            "blockname": "recentlyaccesseditems",
+            "defaultregion": "side-post",
+            "defaultweight": "0"
+        }
+    ],
+    "positions": []
+}
