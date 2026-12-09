@@ -21,7 +21,7 @@ before every change, an apply / `rollback` CLI script for every change. `../.hta
 - The layout is a marked block `MISHKAT FOOTER` in Additional HTML (`additionalhtmlfooter`): styles, a template and
   a short script that puts it in the footer and hides the theme's old three columns.
 - Contact and social values are read from the Academi settings when the script runs: after changing them, run it again.
-- «الأسئلة الشائعة» opens `faq.php`, «عن المنصّة» opens `about.php`. Still waiting for their pages (`#` for now): التطبيق، سياسة الخصوصيّة، الشروط والأحكام.
+- «الأسئلة الشائعة» opens `faq.php`, «عن المنصّة» `about.php`, «سياسة الخصوصيّة» `privacy.php`. Still waiting (`#` for now): التطبيق، الشروط والأحكام.
   Put their addresses (relative to the site root, e.g. `faq.php`) in `LINKS` at the top of `footer.php` and run it again.
 - `rollback` puts the old logo back and removes the block.
 
@@ -56,3 +56,13 @@ before every change, an apply / `rollback` CLI script for every change. `../.hta
   «رؤيتنا، رسالتنا، أهدافنا» are not repeated (they are on the front page).
 - Linked from «عن المنصّة» in the footer (`LINKS['about']` in `footer.php`).
 - Roll back: set `'about' => '#'` in `footer.php` and run it again (the page file can stay, nothing links to it).
+
+### «سياسة الخصوصيّة» page (`privacy.php`)
+- New page in the site root, open to everyone (same rule as `about.php`), with the site header and footer.
+- Eight sections written from the platform's real settings: data collected (signup fields, learning activity,
+  certificates, activity log), how it is used, who can see it (admins, course lecturers, classmates: name, picture and
+  forum posts only), keeping data (account, records and certificates are kept after a user stops, so certificates can
+  be checked), protection, cookies (login only, no advertising), user rights, changes.
+- No mention of Moodle. «الاتصال مشفّر» is NOT claimed: add it when the site runs on HTTPS.
+- Linked from «سياسة الخصوصيّة» in the footer (`LINKS['privacy']` in `footer.php`).
+- Roll back: set `'privacy' => '#'` in `footer.php` and run it again (the page file can stay).
