@@ -6,7 +6,7 @@
 //  2. A marked block in core additionalhtmlfooter (styles + template + script) puts the new layout in the footer
 //     and hides the theme's old three columns. Contact and social values are read from the Academi settings when the
 //     script runs (re-run it after changing them). Core and theme files untouched.
-// Links still waiting for their pages: عن المنصّة، التطبيقات، الأسئلة الشائعة، سياسة الخصوصيّة، الشروط والأحكام
+// Links still waiting for their pages: عن المنصّة، التطبيق، سياسة الخصوصيّة، الشروط والأحكام
 // (set in LINKS below, then re-run).
 //   php footer.php            -> save old values (first run only) + apply (safe to re-run)
 //   php footer.php rollback   -> old logo back + block removed
@@ -18,9 +18,9 @@ const B_END = '<!-- MISHKAT FOOTER END -->';
 const ORIGLOGO_NAME = '03-vertical-band.png';
 const NEWLOGO = 'C:/Moodle/branding/03-vertical-band-noband.png';
 const DESC = 'نُضيء طريقك نحو المعرفة، بمقررات علمية متخصصة تُقدَّم بأسلوب واضح ومنهجية رصينة.';
-// Pages not written yet: '#' for now.
+// Page addresses relative to the site root ('faq.php'); pages not written yet: '#' for now.
 const LINKS = [
-    'about' => '#', 'apps' => '#', 'faq' => '#', 'privacy' => '#', 'terms' => '#',
+    'about' => '#', 'apps' => '#', 'faq' => 'faq.php', 'privacy' => '#', 'terms' => '#',
 ];
 $oldfile = __DIR__ . '/footer_old_values.json';
 $fs = get_file_storage();
@@ -99,7 +99,7 @@ $phoneshow = preg_match('/^\d{11}$/', $phone) ? substr($phone, 0, 4) . ' ' . sub
 $addr = array_map('trim', explode('-', (string)($cfg->address ?? ''), 2));
 $mail = (string)($cfg->emailid ?? '');
 $home = $CFG->wwwroot;
-$L = LINKS;
+$L = array_map(fn($v) => $v === '#' ? '#' : $home . '/' . $v, LINKS);
 
 $html = B_START . "\n" . '<!-- MISHKAT-NOTE التذييل الجديد: الشعار والوصف والوسائط، وأعمدة المميزات والمنصّة وتواصل معنا وسياساتنا | 2026-12-09 | footer_2026-12-09 / footer.php -->' . "\n" . <<<HTML
 <style>
@@ -132,7 +132,7 @@ html body footer#page-footer .mishkat-ft .mishkat-ft-ci small{color:#9fb096 !imp
     <div class="mishkat-ft-social">{$social}</div>
   </div>
   <div><h4>المميزات</h4><a href="{$home}/featured_courses.php">مجالات متجددة</a><a href="{$home}/teachers.php">نخبة تدريسية</a><a href="{$home}/certificates_catalog.php">شهادات موثّقة</a><a class="mishkat-ft-gold" href="{$home}/join_teacher.php">درّس معنا</a></div>
-  <div><h4>المنصّة</h4><a href="{$L['about']}">عن المنصّة</a><a href="{$L['apps']}">التطبيقات</a><a href="{$L['faq']}">الأسئلة الشائعة</a></div>
+  <div><h4>المنصّة</h4><a href="{$L['about']}">عن المنصّة</a><a href="{$L['apps']}">التطبيق</a><a href="{$L['faq']}">الأسئلة الشائعة</a></div>
   <div><h4>تواصل معنا</h4>
     <div class="mishkat-ft-ci"><i class="fa fa-map-marker" aria-hidden="true"></i><span>{$e($addr[0])}<br><small>{$e($addr[1] ?? '')}</small></span></div>
     <div class="mishkat-ft-ci"><i class="fa fa-phone" aria-hidden="true"></i><a href="tel:{$e($phone)}" dir="ltr">{$e($phoneshow)}</a></div>

@@ -11,7 +11,7 @@ before every change, an apply / `rollback` CLI script for every change. `../.hta
     and round, transparent, light-gold social icons;
   - «المميزات»: مجالات متجددة، نخبة تدريسية، شهادات موثّقة (each opens the same page as its card in «ما تقدّمه مِشكاة الأسباط»: featured_courses.php, teachers.php, certificates_catalog.php),
     and «درّس معنا» in gold (to `/join_teacher.php`);
-  - «المنصّة»: عن المنصّة، التطبيقات، الأسئلة الشائعة;
+  - «المنصّة»: عن المنصّة، التطبيق، الأسئلة الشائعة;
   - «تواصل معنا»: address, phone, email, each with an icon;
   - «سياساتنا»: سياسة الخصوصيّة، الشروط والأحكام.
 - The copyright line is unchanged. Below 992px the columns wrap to two, below 576px to one.
@@ -21,8 +21,8 @@ before every change, an apply / `rollback` CLI script for every change. `../.hta
 - The layout is a marked block `MISHKAT FOOTER` in Additional HTML (`additionalhtmlfooter`): styles, a template and
   a short script that puts it in the footer and hides the theme's old three columns.
 - Contact and social values are read from the Academi settings when the script runs: after changing them, run it again.
-- Still waiting for their pages (`#` for now): عن المنصّة، التطبيقات، الأسئلة الشائعة، سياسة الخصوصيّة، الشروط والأحكام.
-  Put their addresses in `LINKS` at the top of `footer.php` and run it again.
+- «الأسئلة الشائعة» opens `faq.php`. Still waiting for their pages (`#` for now): عن المنصّة، التطبيق، سياسة الخصوصيّة، الشروط والأحكام.
+  Put their addresses (relative to the site root, e.g. `faq.php`) in `LINKS` at the top of `footer.php` and run it again.
 - `rollback` puts the old logo back and removes the block.
 
 ### «مجالات متجددة» open to visitors (`featured_courses.php`)
@@ -32,3 +32,12 @@ before every change, an apply / `rollback` CLI script for every change. `../.hta
 - Original file: `C:\Moodle\backups\featured_open_2026-12-09\featured_courses.php.original` (copy it back to roll back).
 - Note: the web server caches PHP code for up to 10 minutes (opcache), so a changed PHP file shows after that time or
   after Site administration > Development > Purge all caches.
+
+### «الأسئلة الشائعة» page (`faq.php`)
+- New page in the site root, open to everyone (same rule as `teachers.php`), with the site header and footer.
+- 24 questions in seven groups (the platform, account, courses, learning and quizzes, certificates, lecturers, support
+  and privacy); each opens and closes on click. Four questions are shown without an answer, as asked:
+  هل المقررات مجانية؟، كيف أعدّل بياناتي أو صورتي الشخصية؟، كيف أشترك في مقرر؟، هل للمقرر موعد بداية ونهاية؟
+- The text is in the file: to add a question copy a `<details>` block; a question with no answer is a `<div class="qonly">`.
+- Linked from «الأسئلة الشائعة» in the footer (`LINKS['faq']` in `footer.php`).
+- Roll back: set `'faq' => '#'` in `footer.php` and run it again (the page file can stay, nothing links to it).
