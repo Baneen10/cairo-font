@@ -18,5 +18,12 @@ if ($hassiteconfig) {
         get_string('enabled_desc', 'local_testimonials'),
         1
     ));
+    $settings->add(new admin_setting_configselect(
+        'local_testimonials/frontcount',
+        get_string('frontcount', 'local_testimonials'),
+        get_string('frontcount_desc', 'local_testimonials'),
+        \local_testimonials\api::FRONTCOUNT,
+        [3 => 3, 6 => 6, 9 => 9, 12 => 12]
+    ));
     $ADMIN->add('localplugins', $settings);
 }

@@ -120,6 +120,6 @@ if (!$rows) {
     }
     echo html_writer::table($table);
 }
-echo html_writer::tag('p', get_string('managenote', $p), ['class' => 'mtst-hint']);
+echo html_writer::tag('p', get_string('managenote', $p, api::frontcount()), ['class' => 'mtst-hint']);
 echo html_writer::end_div();
 echo $OUTPUT->footer();

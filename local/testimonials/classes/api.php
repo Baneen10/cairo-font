@@ -17,8 +17,14 @@ class api {
     const MINLEN = 20;
     /** Maximum message length (characters). */
     const MAXLEN = 400;
-    /** How many testimonials the front page shows. */
-    const FRONTCOUNT = 3;
+    /** Default number of testimonials on the front page (setting local_testimonials/frontcount). */
+    const FRONTCOUNT = 6;
+
+    /** How many testimonials the front page shows (plugin setting). */
+    public static function frontcount(): int {
+        $n = (int) get_config('local_testimonials', 'frontcount');
+        return $n > 0 ? $n : self::FRONTCOUNT;
+    }
 
     /** Is the feature switched on in the plugin settings? */
     public static function enabled(): bool {
@@ -56,8 +62,9 @@ class api {
      * @param int $limit
      * @return array
      */
-    public static function published(int $limit = self::FRONTCOUNT): array {
+    public static function published(int $limit = 0): array {
         global $DB;
+        $limit = $limit > 0 ? $limit : self::frontcount();
         $ufields = \core_user\fields::for_userpic()->get_sql('u', false, 'u_', '', false)->selects;
         $sql = "SELECT t.id, t.rating, t.message, t.pinned, t.timemodified, t.courseid,
                        c.fullname AS coursename, $ufields

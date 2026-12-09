@@ -82,7 +82,7 @@ before every change, an apply / `rollback` CLI script for every change. `../.hta
   1-5 stars, 20-400 characters. One opinion per student per course. It waits for review.
 - Admins review it at Site administration › Plugins › Local plugins › «مراجعة آراء الطلاب»
   (`/local/testimonials/manage.php`): publish, reject, hide, pin on the front page. The student's text is never edited.
-- The front page shows the last 3 published opinions (pinned first) right after «ابدأ رحلة التعلّم», with the
+- The front page shows the newest published opinions (pinned first; how many is the setting below) right after «ابدأ رحلة التعلّم», with the
   student's first name, profile picture (or first letter), course and stars. Visitors see the cards only;
   the «شاركنا رأيك» button shows for logged-in users. With nothing published, visitors see nothing.
 - Arabic strings are in `local/testimonials/lang/ar`.
@@ -92,3 +92,6 @@ before every change, an apply / `rollback` CLI script for every change. `../.hta
   (`local/testimonials:manage`) and every site admin gets a bell notification «رأي جديد بانتظار المراجعة» that opens
   the «بانتظار المراجعة» tab. Email is allowed but off by default (no SMTP yet); each admin can switch it on in
   their notification preferences. To stop it: turn off «إرسال طالب رأياً جديداً» in the notification settings.
+- How many show on the front page (plugin version 2026120902): setting «عدد الآراء في الصفحة الرئيسية»
+  (`local_testimonials/frontcount`): 3, 6 (default), 9 or 12; three cards per row on a computer, one per row on a phone.
+- The section has no grey frame (only the cards have frames).
