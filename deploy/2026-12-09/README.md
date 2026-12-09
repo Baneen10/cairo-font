@@ -74,3 +74,17 @@ before every change, an apply / `rollback` CLI script for every change. `../.hta
   availability, privacy (links to `privacy.php`), changes, governing law (Republic of Iraq).
 - Linked from «الشروط والأحكام» in the footer (`LINKS['terms']` in `footer.php`).
 - Roll back: set `'terms' => '#'` in `footer.php` and run it again (the page file can stay).
+
+### «آراء طلابنا» plugin (`local/testimonials`)
+- New local plugin `local_testimonials`, installed with `php admin/cli/upgrade.php --non-interactive`
+  (creates the table `local_testimonials` and two capabilities). The old `testimonials.php` is not used or changed.
+- Students (logged in) open «شاركنا رأيك» (`/local/testimonials/submit.php`): a course they are enrolled in,
+  1-5 stars, 20-400 characters. One opinion per student per course. It waits for review.
+- Admins review it at Site administration › Plugins › Local plugins › «مراجعة آراء الطلاب»
+  (`/local/testimonials/manage.php`): publish, reject, hide, pin on the front page. The student's text is never edited.
+- The front page shows the last 3 published opinions (pinned first) right after «ابدأ رحلة التعلّم», with the
+  student's first name, profile picture (or first letter), course and stars. Visitors see the cards only;
+  the «شاركنا رأيك» button shows for logged-in users. With nothing published, visitors see nothing.
+- Arabic strings are in `local/testimonials/lang/ar`.
+- Roll back: untick «إظهار آراء الطلاب في الصفحة الرئيسية» in the plugin settings
+  (`local_testimonials/enabled` = 0). The section and the form disappear; nothing is deleted.

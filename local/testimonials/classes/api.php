@@ -1,0 +1,134 @@
+<?php
+namespace local_testimonials;
+
+defined('MOODLE_INTERNAL') || die();
+
+/**
+ * Small helper for reading and rendering testimonials.
+ */
+class api {
+    /** Waiting for admin review. */
+    const STATUS_PENDING = 0;
+    /** Shown on the front page. */
+    const STATUS_PUBLISHED = 1;
+    /** Rejected, or hidden after being published. */
+    const STATUS_REJECTED = 2;
+    /** Minimum message length (characters). */
+    const MINLEN = 20;
+    /** Maximum message length (characters). */
+    const MAXLEN = 400;
+    /** How many testimonials the front page shows. */
+    const FRONTCOUNT = 3;
+
+    /** Is the feature switched on in the plugin settings? */
+    public static function enabled(): bool {
+        return (bool) get_config('local_testimonials', 'enabled');
+    }
+
+    /** Can the current user write a testimonial? */
+    public static function can_submit(): bool {
+        return isloggedin() && !isguestuser()
+            && has_capability('local/testimonials:submit', \context_system::instance());
+    }
+
+    /**
+     * Courses the user is enrolled in and has not written about yet.
+     *
+     * @param int $userid
+     * @return array courseid => course name
+     */
+    public static function available_courses(int $userid): array {
+        global $DB;
+        $done = $DB->get_fieldset_select('local_testimonials', 'courseid', 'userid = ?', [$userid]);
+        $list = [];
+        foreach (enrol_get_users_courses($userid, true, 'id, fullname') as $course) {
+            if ($course->id == SITEID || in_array($course->id, $done)) {
+                continue;
+            }
+            $list[$course->id] = format_string($course->fullname, true, ['context' => \context_course::instance($course->id)]);
+        }
+        return $list;
+    }
+
+    /**
+     * Published testimonials for the front page: pinned first, then newest.
+     *
+     * @param int $limit
+     * @return array
+     */
+    public static function published(int $limit = self::FRONTCOUNT): array {
+        global $DB;
+        $ufields = \core_user\fields::for_userpic()->get_sql('u', false, 'u_', '', false)->selects;
+        $sql = "SELECT t.id, t.rating, t.message, t.pinned, t.timemodified, t.courseid,
+                       c.fullname AS coursename, $ufields
+                  FROM {local_testimonials} t
+                  JOIN {user} u ON u.id = t.userid AND u.deleted = 0 AND u.suspended = 0
+                  JOIN {course} c ON c.id = t.courseid
+                 WHERE t.status = :status
+              ORDER BY t.pinned DESC, t.timemodified DESC, t.id DESC";
+        return array_values($DB->get_records_sql($sql, ['status' => self::STATUS_PUBLISHED], 0, $limit));
+    }
+
+    /** Stars as HTML: gold filled ones, grey empty ones. */
+    public static function stars(int $rating): string {
+        $rating = max(1, min(5, $rating));
+        return '<span class="mtst-stars" role="img" aria-label="' . $rating . '/5">'
+            . str_repeat('★', $rating) . '<i>' . str_repeat('★', 5 - $rating) . '</i></span>';
+    }
+
+    /**
+     * Profile picture, or the first letter of the first name when there is none
+     * (or when the visitor is not allowed to see profile pictures).
+     */
+    public static function avatar(\stdClass $row): string {
+        global $PAGE;
+        $user = \user_picture::unalias($row, null, 'u_id', 'u_');
+        $first = trim((string) $user->firstname);
+        if (!empty($user->picture) && \core\output\user_picture::allow_view((int) $user->id)) {
+            $pic = new \user_picture($user);
+            $pic->size = 100;
+            $url = $pic->get_url($PAGE);
+            return '<span class="mtst-av"><img src="' . s($url->out(false)) . '" alt="" loading="lazy"></span>';
+        }
+        $letter = $first === '' ? '؟' : \core_text::substr($first, 0, 1);
+        return '<span class="mtst-av mtst-av-ph" aria-hidden="true">' . s($letter) . '</span>';
+    }
+
+    /** The whole front page section (empty string when there is nothing to show). */
+    public static function render_section(): string {
+        $rows = self::published();
+        $cansubmit = self::can_submit();
+        if (!$rows && !$cansubmit) {
+            return '';
+        }
+        $h = '<section id="mishkat-testimonials" class="mtst" dir="rtl" hidden>';
+        $h .= '<div class="mtst-ttl"><h2>' . s(get_string('sectiontitle', 'local_testimonials')) . '</h2>'
+            . '<div class="mtst-bar"></div><p>' . s(get_string('sectionsub', 'local_testimonials')) . '</p></div>';
+        if ($rows) {
+            $h .= '<div class="mtst-cards">';
+            foreach ($rows as $row) {
+                $first = format_string($row->u_firstname);
+                $course = format_string($row->coursename, true, ['context' => \context_course::instance($row->courseid)]);
+                $h .= '<figure class="mtst-card"><span class="mtst-q" aria-hidden="true">”</span>'
+                    . '<figcaption class="mtst-who">' . self::avatar($row)
+                    . '<span><b>' . $first . '</b><small>' . $course . '</small></span></figcaption>'
+                    . self::stars((int) $row->rating)
+                    . '<blockquote>' . s($row->message) . '</blockquote></figure>';
+            }
+            $h .= '</div>';
+        } else {
+            $h .= '<p class="mtst-empty">' . s(get_string('emptysection', 'local_testimonials')) . '</p>';
+        }
+        if ($cansubmit) {
+            $url = new \moodle_url('/local/testimonials/submit.php');
+            $h .= '<div class="mtst-cta"><a class="mtst-btn" href="' . $url->out() . '">'
+                . s(get_string('sharebtn', 'local_testimonials')) . '</a></div>';
+        }
+        $h .= '</section>';
+        // Put the section right after «ابدأ رحلة التعلّم» (#promoted-courses), then show it.
+        $h .= '<script>(function(){var s=document.getElementById("mishkat-testimonials");if(!s){return;}'
+            . 'var a=document.getElementById("promoted-courses")||document.getElementById("marketingspot");'
+            . 'if(a&&a.parentNode){a.parentNode.insertBefore(s,a.nextSibling);}s.hidden=false;})();</script>';
+        return $h;
+    }
+}

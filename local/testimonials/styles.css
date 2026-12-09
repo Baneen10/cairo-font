@@ -1,0 +1,41 @@
+/* local_testimonials - «آراء طلابنا» (prefix keeps theme rules from overriding the colours). */
+html body .mtst { background: #fff; border: 1px solid #dfe6d8; border-radius: 14px; padding: 30px 24px; margin: 28px 0; }
+html body .mtst .mtst-ttl { text-align: center; }
+html body .mtst .mtst-ttl h2 { color: #0f5132 !important; font-size: 1.7rem !important; font-weight: 700; margin: 0; }
+html body .mtst .mtst-bar { width: 60px; height: 3px; background: #c39237; margin: 10px auto; }
+html body .mtst .mtst-ttl p { color: #5b6470 !important; margin: 0 0 24px; font-size: 1rem; }
+html body .mtst .mtst-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 360px)); justify-content: center; gap: 18px; }
+html body .mtst .mtst-card { background: #fbfcfa; border: 1px solid #e3e9dd; border-radius: 14px; padding: 20px; margin: 0; position: relative; }
+html body .mtst .mtst-q { position: absolute; top: 10px; left: 16px; font-size: 46px; line-height: 1; color: #e9dcb8; font-family: Georgia, serif; }
+html body .mtst .mtst-who { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+html body .mtst .mtst-av { width: 52px; height: 52px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #0f5132; color: #fff !important; font-size: 20px; font-weight: 700; }
+html body .mtst .mtst-av img { width: 100%; height: 100%; object-fit: cover; }
+html body .mtst .mtst-av-ph { background: linear-gradient(135deg, #8BB381, #556b2f); }
+html body .mtst .mtst-who b { display: block; font-size: 1rem; color: #0f5132 !important; }
+html body .mtst .mtst-who small { font-size: .85rem; color: #8a6d2f !important; }
+html body .mtst-stars { color: #c39237 !important; font-size: 17px; letter-spacing: 2px; display: block; margin-bottom: 8px; }
+html body .mtst-stars i { color: #d9dcd4 !important; font-style: normal; }
+html body .mtst .mtst-card blockquote { margin: 0; padding: 0; border: 0; font-size: .95rem; line-height: 1.9; color: #3b4636 !important; overflow-wrap: anywhere; }
+html body .mtst .mtst-empty { text-align: center; color: #5b6470; margin: 0; }
+html body .mtst .mtst-cta { text-align: center; margin-top: 22px; }
+html body .mtst a.mtst-btn { display: inline-block; background: #0f5132 !important; color: #fff !important; border-radius: 999px; padding: 9px 24px; font-weight: 700; text-decoration: none; }
+html body .mtst a.mtst-btn:hover, html body .mtst a.mtst-btn:focus { background: #0b3d26 !important; }
+@media (max-width: 575px) { html body .mtst { padding: 22px 14px; } html body .mtst .mtst-cards { grid-template-columns: 1fr; } }
+
+/* Submit form */
+html body .mtst-form { max-width: 760px; margin: 0 auto; }
+html body .mtst-form .mtst-ratingselect { color: #c39237; font-size: 1.15rem; letter-spacing: 2px; }
+html body .mtst-note { background: #eef4e8; border: 1px solid #cfe0c4; border-radius: 8px; padding: 10px 14px; font-size: .9rem; color: #26361d; margin: 10px 0 16px; }
+
+/* Admin review page */
+html body .mtst-manage .mtst-table td { vertical-align: top; }
+html body .mtst-manage .mtst-st { display: inline-block; border-radius: 12px; padding: 2px 10px; font-size: .8rem; margin: 1px 0; }
+html body .mtst-manage .mtst-st-p { background: #fff3cd; color: #8a6100; }
+html body .mtst-manage .mtst-st-a { background: #d8efdf; color: #0f5132; }
+html body .mtst-manage .mtst-st-r { background: #f6d9d8; color: #6e211e; }
+html body .mtst-manage .mtst-st-pin { background: #f5ecd5; color: #8a6d2f; }
+html body .mtst-manage a.mtst-act { display: inline-block; border-radius: 6px; padding: 4px 10px; font-size: .8rem; margin: 2px; text-decoration: none; white-space: nowrap; }
+html body .mtst-manage a.mtst-act.ok { background: #0f5132; color: #fff; }
+html body .mtst-manage a.mtst-act.no { background: #fff; color: #a12; border: 1px solid #e3b5b5; }
+html body .mtst-manage a.mtst-act.pin { background: #fff; color: #8a6d2f; border: 1px solid #e3d3a8; }
+html body .mtst-manage .mtst-hint { font-size: .85rem; color: #6b7566; margin-top: 10px; }
