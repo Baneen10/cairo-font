@@ -4,7 +4,18 @@ html body .mtst .mtst-ttl { text-align: center; }
 html body .mtst .mtst-ttl h2 { color: #0f5132 !important; font-size: 1.7rem !important; font-weight: 700; margin: 0; }
 html body .mtst .mtst-bar { width: 60px; height: 3px; background: #c39237; margin: 10px auto; }
 html body .mtst .mtst-ttl p { color: #5b6470 !important; margin: 0 0 24px; font-size: 1rem; }
-html body .mtst .mtst-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 360px)); justify-content: center; gap: 18px; }
+/* One row of cards: drag with the mouse / swipe; extra cards wait off to the side. */
+html body .mtst .mtst-cards { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 2px 2px 8px; }
+html body .mtst .mtst-cards::-webkit-scrollbar { display: none; }
+html body .mtst .mtst-cards > .mtst-card { flex: 0 0 calc((100% - 36px) / 3); scroll-snap-align: start; }
+html body .mtst .mtst-cards > .mtst-card:first-child { margin-inline-start: auto; }
+html body .mtst .mtst-cards > .mtst-card:last-child { margin-inline-end: auto; }
+html body .mtst.mtst-scroll .mtst-cards { cursor: grab; }
+html body .mtst .mtst-cards.mtst-drag { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+html body .mtst .mtst-cards img { -webkit-user-drag: none; pointer-events: none; }
+html body .mtst .mtst-dots { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+html body .mtst .mtst-dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: #d3dccb; cursor: pointer; transition: width .2s; }
+html body .mtst .mtst-dots button.on { width: 24px; border-radius: 6px; background: #c39237; }
 html body .mtst .mtst-card { background: #fbfcfa; border: 1px solid #e3e9dd; border-radius: 14px; padding: 20px; margin: 0; position: relative; }
 html body .mtst .mtst-q { position: absolute; top: 10px; left: 16px; font-size: 46px; line-height: 1; color: #e9dcb8; font-family: Georgia, serif; }
 html body .mtst .mtst-who { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
@@ -20,7 +31,8 @@ html body .mtst .mtst-empty { text-align: center; color: #5b6470; margin: 0; }
 html body .mtst .mtst-cta { text-align: center; margin-top: 22px; }
 html body .mtst a.mtst-btn { display: inline-block; background: #0f5132 !important; color: #fff !important; border-radius: 999px; padding: 9px 24px; font-weight: 700; text-decoration: none; }
 html body .mtst a.mtst-btn:hover, html body .mtst a.mtst-btn:focus { background: #0b3d26 !important; }
-@media (max-width: 575px) { html body .mtst { padding: 22px 14px; } html body .mtst .mtst-cards { grid-template-columns: 1fr; } }
+@media (max-width: 991px) { html body .mtst .mtst-cards > .mtst-card { flex-basis: calc((100% - 18px) / 2); } }
+@media (max-width: 575px) { html body .mtst { padding: 22px 14px; } html body .mtst .mtst-cards > .mtst-card { flex-basis: 86%; } }
 
 /* Submit form */
 html body .mtst-form { max-width: 760px; margin: 0 auto; }

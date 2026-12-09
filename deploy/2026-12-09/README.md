@@ -97,3 +97,6 @@ before every change, an apply / `rollback` CLI script for every change. `../.hta
 - The section has no grey frame (only the cards have frames).
 - Wording (plugin version 2026120903): the Arabic strings say «مشترك / المشتركين», never «طالب / الطلاب»;
   the section title is «آراء مشتركينا». Footer, FAQ and teachers.php were left as they are (her choice).
+- One row instead of a grid: the cards sit side by side; 3 show on a computer (2 on a tablet, 1 and a bit on a
+  phone). Drag with the mouse, swipe on a phone, or click the dots under the row to see the rest.
+  Script: `api::SCRIPT` (inline, no build step); styles: `.mtst-cards` / `.mtst-dots` in `styles.css`.

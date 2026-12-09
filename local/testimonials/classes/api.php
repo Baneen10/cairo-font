@@ -17,6 +17,76 @@ class api {
     const MINLEN = 20;
     /** Maximum message length (characters). */
     const MAXLEN = 400;
+    /** Front page script: moves the section into place and makes the cards one draggable row. */
+    const SCRIPT = <<<'JS'
+(function () {
+    var s = document.getElementById("mishkat-testimonials");
+    if (!s) { return; }
+    // Put the section right after «ابدأ رحلة التعلّم» (#promoted-courses), then show it.
+    var a = document.getElementById("promoted-courses") || document.getElementById("marketingspot");
+    if (a && a.parentNode) { a.parentNode.insertBefore(s, a.nextSibling); }
+    s.hidden = false;
+
+    // One row of cards: drag with the mouse, swipe on a phone, or use the dots.
+    var row = s.querySelector(".mtst-cards"), dots = s.querySelector(".mtst-dots");
+    if (!row) { return; }
+    var cards = [].slice.call(row.children), rtl = getComputedStyle(row).direction === "rtl";
+    var down = false, sx = 0, sl = 0;
+    function start(el) { var r = el.getBoundingClientRect(); return rtl ? r.right : r.left; }
+    function perView() {
+        var w = cards[0] ? cards[0].getBoundingClientRect().width + 18 : row.clientWidth;
+        return Math.max(1, Math.round((row.clientWidth + 18) / w));
+    }
+    function current() {
+        var e = start(row), best = 0, bd = 1e9;
+        cards.forEach(function (c, i) { var d = Math.abs(start(c) - e); if (d < bd) { bd = d; best = i; } });
+        return best;
+    }
+    function go(i) {
+        var c = cards[Math.max(0, Math.min(cards.length - 1, i))];
+        var target = row.scrollLeft + (start(c) - start(row));
+        row.scrollTo({left: target, behavior: "smooth"});
+        // Where smooth scrolling cannot run, jump straight there.
+        setTimeout(function () { if (!down && Math.abs(row.scrollLeft - target) > 4) { row.scrollLeft = target; draw(); } }, 700);
+    }
+    function atEnd() { return Math.abs(row.scrollLeft) + row.clientWidth >= row.scrollWidth - 2; }
+    function draw() {
+        if (!dots) { return; }
+        var pv = perView(), pages = Math.ceil(cards.length / pv);
+        s.classList.toggle("mtst-scroll", pages > 1);
+        if (dots.childElementCount !== (pages > 1 ? pages : 0)) {
+            dots.innerHTML = "";
+            for (var p = 0; pages > 1 && p < pages; p++) {
+                var b = document.createElement("button");
+                b.type = "button";
+                b.setAttribute("aria-label", String(p + 1));
+                b.addEventListener("click", (function (k) { return function () { go(k * perView()); }; })(p));
+                dots.appendChild(b);
+            }
+        }
+        var act = atEnd() ? pages - 1 : Math.round(current() / pv);
+        [].forEach.call(dots.children, function (d, k) { d.classList.toggle("on", k === act); });
+    }
+    row.addEventListener("mousedown", function (e) {
+        if (e.button !== 0 || !s.classList.contains("mtst-scroll")) { return; }
+        down = true; sx = e.pageX; sl = row.scrollLeft;
+        row.classList.add("mtst-drag");
+        e.preventDefault();
+    });
+    window.addEventListener("mousemove", function (e) { if (down) { row.scrollLeft = sl - (e.pageX - sx); } });
+    window.addEventListener("mouseup", function () {
+        if (!down) { return; }
+        down = false;
+        row.classList.remove("mtst-drag");
+        go(current());
+    });
+    var t;
+    row.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(draw, 60); }, {passive: true});
+    window.addEventListener("resize", draw);
+    draw();
+})();
+JS;
+
     /** Default number of testimonials on the front page (setting local_testimonials/frontcount). */
     const FRONTCOUNT = 6;
 
@@ -122,7 +192,7 @@ class api {
                     . self::stars((int) $row->rating)
                     . '<blockquote>' . s($row->message) . '</blockquote></figure>';
             }
-            $h .= '</div>';
+            $h .= '</div><div class="mtst-dots"></div>';
         } else {
             $h .= '<p class="mtst-empty">' . s(get_string('emptysection', 'local_testimonials')) . '</p>';
         }
@@ -132,10 +202,8 @@ class api {
                 . s(get_string('sharebtn', 'local_testimonials')) . '</a></div>';
         }
         $h .= '</section>';
-        // Put the section right after «ابدأ رحلة التعلّم» (#promoted-courses), then show it.
-        $h .= '<script>(function(){var s=document.getElementById("mishkat-testimonials");if(!s){return;}'
-            . 'var a=document.getElementById("promoted-courses")||document.getElementById("marketingspot");'
-            . 'if(a&&a.parentNode){a.parentNode.insertBefore(s,a.nextSibling);}s.hidden=false;})();</script>';
+        // Placement after «ابدأ رحلة التعلّم» + the draggable row of cards (see SCRIPT).
+        $h .= '<script>' . self::SCRIPT . '</script>';
         return $h;
     }
     /**
