@@ -1,12 +1,12 @@
 <?php
 defined('MOODLE_INTERNAL') || die();
 
-$string['pluginname'] = 'آراء طلابنا';
-$string['enabled'] = 'إظهار آراء الطلاب في الصفحة الرئيسية';
-$string['enabled_desc'] = 'عند إلغاء التحديد يختفي قسم «آراء طلابنا» واستمارة المشاركة، ولا يُحذف أي شيء.';
+$string['pluginname'] = 'آراء مشتركينا';
+$string['enabled'] = 'إظهار آراء المشتركين في الصفحة الرئيسية';
+$string['enabled_desc'] = 'عند إلغاء التحديد يختفي قسم «آراء مشتركينا» واستمارة المشاركة، ولا يُحذف أي شيء.';
 $string['testimonials:submit'] = 'كتابة رأي عن مقرر';
-$string['testimonials:manage'] = 'مراجعة آراء الطلاب';
-$string['sectiontitle'] = 'آراء طلابنا';
+$string['testimonials:manage'] = 'مراجعة آراء المشتركين';
+$string['sectiontitle'] = 'آراء مشتركينا';
 $string['sectionsub'] = 'تجارب حقيقية من متعلّمين أكملوا مقرراتنا';
 $string['emptysection'] = 'كن أول من يشاركنا تجربته مع مقرراتنا.';
 $string['sharebtn'] = 'شاركنا رأيك';
@@ -23,12 +23,12 @@ $string['reviewnote'] = 'سيظهر رأيك في المنصة بعد مراجع
 $string['send'] = 'إرسال';
 $string['thanks'] = 'شكراً لك! وصل رأيك وسيظهر بعد المراجعة.';
 $string['nocourses'] = 'لا توجد لديك مقررات للكتابة عنها حالياً، أو أنك شاركت رأيك في جميع مقرراتك.';
-$string['disabled'] = 'آراء الطلاب متوقفة حالياً.';
-$string['managetitle'] = 'مراجعة آراء الطلاب';
+$string['disabled'] = 'آراء المشتركين متوقفة حالياً.';
+$string['managetitle'] = 'مراجعة آراء المشتركين';
 $string['tabpending'] = 'بانتظار المراجعة ({$a})';
 $string['tabpublished'] = 'المنشورة ({$a})';
 $string['tabrejected'] = 'المرفوضة والمخفية ({$a})';
-$string['colstudent'] = 'الطالب';
+$string['colstudent'] = 'المشترك';
 $string['coldate'] = 'التاريخ';
 $string['colstatus'] = 'الحالة';
 $string['colaction'] = 'الإجراء';
@@ -42,18 +42,18 @@ $string['acthide'] = 'إخفاء';
 $string['actpin'] = 'تثبيت بالرئيسية';
 $string['actunpin'] = 'إلغاء التثبيت';
 $string['nothinghere'] = 'لا يوجد شيء هنا.';
-$string['managenote'] = 'تعرض الصفحة الرئيسية أحدث الآراء المنشورة (حتى {$a})، والمثبّتة أولاً، بثلاث بطاقات في كل صف. لا يمكن تعديل نص الطالب.';
+$string['managenote'] = 'تعرض الصفحة الرئيسية أحدث الآراء المنشورة (حتى {$a})، والمثبّتة أولاً، بثلاث بطاقات في كل صف. لا يمكن تعديل نص المشترك.';
 $string['frontcount'] = 'عدد الآراء في الصفحة الرئيسية';
 $string['frontcount_desc'] = 'كم رأياً منشوراً يظهر في الصفحة الرئيسية (ثلاث بطاقات في كل صف على الحاسبة). المثبّتة تظهر أولاً.';
 $string['done'] = 'تم.';
-$string['privacy:metadata:local_testimonials'] = 'الآراء التي يكتبها الطلاب عن مقرراتهم.';
-$string['privacy:metadata:local_testimonials:userid'] = 'الطالب الذي كتب الرأي.';
+$string['privacy:metadata:local_testimonials'] = 'الآراء التي يكتبها المشتركون عن مقرراتهم.';
+$string['privacy:metadata:local_testimonials:userid'] = 'المشترك الذي كتب الرأي.';
 $string['privacy:metadata:local_testimonials:courseid'] = 'المقرر الذي يخصّه الرأي.';
 $string['privacy:metadata:local_testimonials:rating'] = 'التقييم بالنجوم (1-5).';
 $string['privacy:metadata:local_testimonials:message'] = 'نص الرأي.';
 $string['privacy:metadata:local_testimonials:status'] = 'حالة الرأي: بانتظار أو منشور أو مرفوض.';
 $string['privacy:metadata:local_testimonials:timecreated'] = 'وقت كتابة الرأي.';
-$string['messageprovider:newtestimonial'] = 'إرسال طالب رأياً جديداً';
+$string['messageprovider:newtestimonial'] = 'إرسال مشترك رأياً جديداً';
 $string['notifysubject'] = 'رأي جديد بانتظار المراجعة: {$a->student} — {$a->course} {$a->stars}';
 $string['notifybody'] = 'كتب {$a->student} عن «{$a->course}» ({$a->stars}):
 "{$a->excerpt}"

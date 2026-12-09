@@ -75,7 +75,7 @@ before every change, an apply / `rollback` CLI script for every change. `../.hta
 - Linked from «الشروط والأحكام» in the footer (`LINKS['terms']` in `footer.php`).
 - Roll back: set `'terms' => '#'` in `footer.php` and run it again (the page file can stay).
 
-### «آراء طلابنا» plugin (`local/testimonials`)
+### «آراء مشتركينا» plugin (`local/testimonials`) - first named «آراء طلابنا»
 - New local plugin `local_testimonials`, installed with `php admin/cli/upgrade.php --non-interactive`
   (creates the table `local_testimonials` and two capabilities). The old `testimonials.php` is not used or changed.
 - Students (logged in) open «شاركنا رأيك» (`/local/testimonials/submit.php`): a course they are enrolled in,
@@ -95,3 +95,5 @@ before every change, an apply / `rollback` CLI script for every change. `../.hta
 - How many show on the front page (plugin version 2026120902): setting «عدد الآراء في الصفحة الرئيسية»
   (`local_testimonials/frontcount`): 3, 6 (default), 9 or 12; three cards per row on a computer, one per row on a phone.
 - The section has no grey frame (only the cards have frames).
+- Wording (plugin version 2026120903): the Arabic strings say «مشترك / المشتركين», never «طالب / الطلاب»;
+  the section title is «آراء مشتركينا». Footer, FAQ and teachers.php were left as they are (her choice).
