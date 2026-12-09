@@ -51,3 +51,10 @@ $string['privacy:metadata:local_testimonials:rating'] = 'التقييم بالن
 $string['privacy:metadata:local_testimonials:message'] = 'نص الرأي.';
 $string['privacy:metadata:local_testimonials:status'] = 'حالة الرأي: بانتظار أو منشور أو مرفوض.';
 $string['privacy:metadata:local_testimonials:timecreated'] = 'وقت كتابة الرأي.';
+$string['messageprovider:newtestimonial'] = 'إرسال طالب رأياً جديداً';
+$string['notifysubject'] = 'رأي جديد بانتظار المراجعة: {$a->student} — {$a->course} {$a->stars}';
+$string['notifybody'] = 'كتب {$a->student} عن «{$a->course}» ({$a->stars}):
+"{$a->excerpt}"
+
+للمراجعة: {$a->url}';
+$string['notifylink'] = 'مراجعة الآراء';

@@ -51,3 +51,10 @@ $string['privacy:metadata:local_testimonials:rating'] = 'The star rating (1-5).'
 $string['privacy:metadata:local_testimonials:message'] = 'The testimonial text.';
 $string['privacy:metadata:local_testimonials:status'] = 'Whether it is pending, published or rejected.';
 $string['privacy:metadata:local_testimonials:timecreated'] = 'When it was written.';
+$string['messageprovider:newtestimonial'] = 'A student sent a new testimonial';
+$string['notifysubject'] = 'New testimonial awaiting review: {$a->student} — {$a->course} {$a->stars}';
+$string['notifybody'] = '{$a->student} wrote about «{$a->course}» ({$a->stars}):
+"{$a->excerpt}"
+
+Review it: {$a->url}';
+$string['notifylink'] = 'Review testimonials';

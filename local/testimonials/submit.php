@@ -32,7 +32,7 @@ if ($form->is_cancelled()) {
 }
 if ($courses && ($data = $form->get_data())) {
     $now = time();
-    $DB->insert_record('local_testimonials', (object) [
+    $rec = (object) [
         'userid' => $USER->id,
         'courseid' => (int) $data->courseid,
         'rating' => max(1, min(5, (int) $data->rating)),
@@ -41,7 +41,10 @@ if ($courses && ($data = $form->get_data())) {
         'pinned' => 0,
         'timecreated' => $now,
         'timemodified' => $now,
-    ]);
+    ];
+    $rec->id = $DB->insert_record('local_testimonials', $rec);
+    // Bell notification to the admins / reviewers.
+    api::notify_reviewers($rec);
     redirect($home, get_string('thanks', 'local_testimonials'), null, \core\output\notification::NOTIFY_SUCCESS);
 }
 

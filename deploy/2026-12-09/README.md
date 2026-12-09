@@ -88,3 +88,7 @@ before every change, an apply / `rollback` CLI script for every change. `../.hta
 - Arabic strings are in `local/testimonials/lang/ar`.
 - Roll back: untick «إظهار آراء الطلاب في الصفحة الرئيسية» in the plugin settings
   (`local_testimonials/enabled` = 0). The section and the form disappear; nothing is deleted.
+- Admin notification (plugin version 2026120901): when a student sends an opinion, every reviewer
+  (`local/testimonials:manage`) and every site admin gets a bell notification «رأي جديد بانتظار المراجعة» that opens
+  the «بانتظار المراجعة» tab. Email is allowed but off by default (no SMTP yet); each admin can switch it on in
+  their notification preferences. To stop it: turn off «إرسال طالب رأياً جديداً» in the notification settings.

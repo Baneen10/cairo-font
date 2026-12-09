@@ -131,4 +131,62 @@ class api {
             . 'if(a&&a.parentNode){a.parentNode.insertBefore(s,a.nextSibling);}s.hidden=false;})();</script>';
         return $h;
     }
+    /**
+     * Tell everyone who can review testimonials (and the site admins) that a new one is waiting.
+     * Errors are logged, never shown to the student.
+     *
+     * @param \stdClass $rec the saved local_testimonials record
+     * @return int how many people were notified
+     */
+    public static function notify_reviewers(\stdClass $rec): int {
+        global $DB;
+        $context = \context_system::instance();
+        $reviewers = get_users_by_capability($context, 'local/testimonials:manage', 'u.*');
+        foreach (get_admins() as $admin) {
+            $reviewers[$admin->id] = $admin;
+        }
+        $student = $DB->get_record('user', ['id' => $rec->userid]);
+        $course = $DB->get_field('course', 'fullname', ['id' => $rec->courseid]);
+        $url = new \moodle_url('/local/testimonials/manage.php', ['tab' => 'pending']);
+        $rating = max(1, min(5, (int) $rec->rating));
+        $a = (object) [
+            'student' => $student ? fullname($student) : '-',
+            'course' => format_string((string) $course, true, ['context' => $context]),
+            'stars' => str_repeat('★', $rating) . str_repeat('☆', 5 - $rating),
+            'excerpt' => shorten_text($rec->message, 120),
+            'url' => $url->out(false),
+        ];
+        $sm = get_string_manager();
+        $sent = 0;
+        foreach ($reviewers as $userto) {
+            if (!empty($userto->deleted) || !empty($userto->suspended) || $userto->id == $rec->userid) {
+                continue;
+            }
+            $lang = !empty($userto->lang) && $sm->translation_exists($userto->lang) ? $userto->lang : null;
+            $subject = $sm->get_string('notifysubject', 'local_testimonials', $a, $lang);
+            $body = $sm->get_string('notifybody', 'local_testimonials', $a, $lang);
+            $msg = new \core\message\message();
+            $msg->component = 'local_testimonials';
+            $msg->name = 'newtestimonial';
+            $msg->userfrom = \core_user::get_noreply_user();
+            $msg->userto = $userto;
+            $msg->subject = $subject;
+            $msg->fullmessage = $body;
+            $msg->fullmessageformat = FORMAT_PLAIN;
+            $msg->fullmessagehtml = nl2br(s($body));
+            $msg->smallmessage = $subject;
+            $msg->notification = 1;
+            $msg->contexturl = $url->out(false);
+            $msg->contexturlname = $sm->get_string('notifylink', 'local_testimonials', null, $lang);
+            $msg->courseid = SITEID;
+            try {
+                if (message_send($msg)) {
+                    $sent++;
+                }
+            } catch (\Throwable $e) {
+                debugging('local_testimonials: notification failed: ' . $e->getMessage(), DEBUG_DEVELOPER);
+            }
+        }
+        return $sent;
+    }
 }
