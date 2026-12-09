@@ -41,3 +41,10 @@ before every change, an apply / `rollback` CLI script for every change. `../.hta
 - The text is in the file: to add a question copy a `<details>` block; a question with no answer is a `<div class="qonly">`.
 - Linked from «الأسئلة الشائعة» in the footer (`LINKS['faq']` in `footer.php`).
 - Roll back: set `'faq' => '#'` in `footer.php` and run it again (the page file can stay, nothing links to it).
+
+### Front page order (`front_order_2026-12-09`)
+- Order now: banner, «هويتنا الأكاديمية» (رؤيتنا، رسالتنا، أهدافنا), «ابدأ رحلة التعلّم» (courses), footer.
+- «ما تقدّمه مِشكاة الأسباط» hidden with the Academi setting «Site features» status (`theme_academi/sitefblockstatus` = 0).
+  Its titles, texts and links stay saved; the feature pages still open from the footer column «المميزات».
+- «هويتنا الأكاديمية» moved up with the `MISHKAT FRONT-ORDER` block in Academi Custom CSS (display order only).
+- `rollback` puts the old setting back and removes the CSS block.
