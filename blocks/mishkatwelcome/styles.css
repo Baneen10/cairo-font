@@ -330,3 +330,21 @@ html[data-mtheme="dark"].mishkat-member body#page-my-index .mishkat-card-welcome
     color: #e6c76a;
     border-color: #1a241d;
 }
+
+/* 2026-12-12: certificates list shows the course name, then «certificate name · date» underneath. */
+#page-my-index .mishkat-card-certificates .mw-cert-name {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+#page-my-index .mishkat-card-certificates .mw-cert-course {
+    color: #0f5132;
+    font-weight: 700;
+}
+#page-my-index .mishkat-card-certificates .mw-cert-meta {
+    color: #6c7a63;
+    font-size: .8rem;
+}
+html[data-mtheme="dark"] body#page-my-index .mishkat-card-certificates .mw-cert-course { color: #e6c76a; }
+html[data-mtheme="dark"] body#page-my-index .mishkat-card-certificates .mw-cert-meta { color: #a9b5a0; }

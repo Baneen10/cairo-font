@@ -146,3 +146,8 @@ DB backup before the changes: `C:\Moodle\backups\db\moodle_db_2026-12-12_08-37.s
 - Same head-hook style for non-admins: `#page-user-edit #fitem_id_description_editor` hidden. No account had a
   description (only the built-in guest), so nothing is lost; HTML there was already cleaned (trusttext off).
   Admin unchanged. Roll back: revert this commit.
+
+### «شهاداتي» card shows the course name
+- DB backup 11:44 (OK). `block_mishkatwelcome` 2026121205 (1.6): each certificate line shows the course name
+  (bold), then «certificate name · date» in small text. For everyone, admin included (her choice).
+- Roll back: revert this commit, then purge caches.

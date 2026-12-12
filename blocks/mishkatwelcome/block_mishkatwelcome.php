@@ -324,9 +324,10 @@ class block_mishkatwelcome extends block_base {
         global $DB;
         $rows = [];
         if ($DB->get_manager()->table_exists('customcert_issues')) {
-            $sql = "SELECT ci.id, ci.timecreated, c.name, c.course, cm.id AS cmid
+            $sql = "SELECT ci.id, ci.timecreated, c.name, c.course, cm.id AS cmid, co.fullname AS coursename
                       FROM {customcert_issues} ci
                       JOIN {customcert} c ON c.id = ci.customcertid
+                      JOIN {course} co ON co.id = c.course
                       JOIN {modules} m ON m.name = 'customcert'
                       JOIN {course_modules} cm ON cm.instance = c.id AND cm.module = m.id
                      WHERE ci.userid = :userid AND cm.deletioninprogress = 0
@@ -345,7 +346,12 @@ class block_mishkatwelcome extends block_base {
             $name = format_string($r->name, true, ['context' => $context]);
             $view = html_writer::link(new moodle_url('/mod/customcert/view.php', ['id' => $r->cmid, 'downloadown' => 1]),
                 get_string('certificate_view', 'block_mishkatwelcome'), ['class' => 'mw-cert-view']);
-            $items .= html_writer::tag('li', html_writer::span($name, 'mw-cert-name') . $view);
+            // 2026-12-12: the course name first (the certificate name is the same in every course), then name · date.
+            $course = format_string($r->coursename, true, ['context' => $context]);
+            $meta = $name . ' · ' . userdate($r->timecreated, get_string('strftimedatefullshort', 'langconfig'));
+            $items .= html_writer::tag('li', html_writer::span(
+                html_writer::tag('strong', $course, ['class' => 'mw-cert-course'])
+                . html_writer::tag('small', $meta, ['class' => 'mw-cert-meta']), 'mw-cert-name') . $view);
         }
         $html = html_writer::tag('ul', $items, ['class' => 'mw-certs']);
         $html .= html_writer::link(new moodle_url('/mod/customcert/my_certificates.php', ['userid' => $userid]),
