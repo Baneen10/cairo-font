@@ -38,3 +38,11 @@ DB backup before the changes: `C:\Moodle\backups\db\moodle_db_2026-12-12_08-37.s
   - the «خطط التعلم / ليست هناك خطة تعلم…» part under each competency on the course competencies page.
 - The page itself still opens if someone types its address; nothing is turned off or deleted.
 - Roll back: `php hide_lp.php rollback`.
+
+### Profile «التقارير»: the front-page «التقديرات» link hidden
+- DB backup: `moodle_db_2026-12-12_09-01.sql` (OK).
+- The link `/course/user.php?mode=grade&id=1&user=…` opens grades for the front page (course id 1), which has no
+  activities, so it is always empty. Only admins see it. «جلسات المستعرض» and «نظرة عامة على التقديرات» stay.
+- `hide_sitegrades_2026-12-12/hide_sitegrades.php` appends a marked block to the Academi Custom CSS, profile page only
+  (`#page-user-profile`); links to real courses (id=3, id=11…) are not matched. Old value saved next to the script.
+- Roll back: `php hide_sitegrades.php rollback`.
