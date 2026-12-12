@@ -180,10 +180,7 @@ class block_mishkatwelcome extends block_base {
         $uid = (int)$USER->id;
         $sys = context_system::instance();
         $links = [];
-        if (core_component::get_component_directory('mod_customcert')) {
-            $links[] = [new moodle_url('/mod/customcert/my_certificates.php', ['userid' => $uid]), 'fa-certificate',
-                get_string('link_certificates', $p)];
-        }
+        // 2026-12-12: no «شهاداتي» link here (her request); the «شهاداتي» card already lists them with «عرض جميع الشهادات».
         $links[] = [new moodle_url('/grade/report/overview/index.php'), 'fa-chart-column', get_string('link_grades', $p)];
         // 2026-12-12: moved here from the picture menu (hidden there for members).
         if (has_capability('moodle/user:manageownfiles', context_user::instance($uid))) {

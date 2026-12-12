@@ -172,3 +172,7 @@ DB backup before the changes: `C:\Moodle\backups\db\moodle_db_2026-12-12_08-37.s
 ### «الإعدادات» removed from the picture menu
 - Non-admins: user-menu item `/local/mishkatsettings/index.php` hidden (same CSS as التقديرات / الملفات / التفضيلات).
   The «الإعدادات» button on «الملف الشخصي» stays. Admin unchanged. Roll back: revert this commit.
+
+### «شهاداتي» removed from «روابط سريعة»
+- `block_mishkatwelcome`: the certificates link is no longer in the quick links (the «شهاداتي» card has
+  «عرض جميع الشهادات»). Quick links are members-only, so the admin is unchanged. Roll back: revert this commit.
