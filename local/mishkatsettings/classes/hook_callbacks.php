@@ -19,7 +19,9 @@ class hook_callbacks {
         if (!is_siteadmin()) {
             // 2026-12-12: no «?» footer button (support / profile / log out, all available elsewhere) for anyone
             // but the site admin: visitors, guests, members and lecturers.
-            $hook->add_html('<style>[data-region="footer-container-popover"]{display:none !important;}</style>');
+            // On phones the same content (support, «تم دخولك بصفة», «التبديل إلى القالب القياسي», «مشغل بواسطة») shows inline.
+            $hook->add_html('<style>[data-region="footer-container-popover"],#page-footer .footer-content-popover'
+                . '{display:none !important;}</style>');
         }
         if (!isloggedin() || isguestuser()) {
             return;

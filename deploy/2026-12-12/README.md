@@ -183,3 +183,5 @@ DB backup before the changes: `C:\Moodle\backups\db\moodle_db_2026-12-12_08-37.s
   enrolled with the «مُحاضِر» role (no capabilities). Passwords appended to the local test_accounts.txt (not in git).
 - Their names now show on those courses, «نخبة المحاضرين» and the lecturer ratings - remove before launch.
 - Roll back / before launch: `php create_test_lecturers.php rollback` (unenrol + suspend, nothing deleted).
+- Follow-up: on phones the same footer content is shown inline (`#page-footer .footer-content-popover`: support,
+  «تم دخولك بصفة», «التبديل إلى القالب القياسي», «مشغل بواسطة»); hidden too for non-admins.
