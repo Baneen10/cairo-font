@@ -79,3 +79,34 @@ DB backup before the changes: `C:\Moodle\backups\db\moodle_db_2026-12-12_08-37.s
 - New `local/mishkatsettings/profile.php`: site admins -> `/user/profile.php`, everyone else -> `/my/`.
   `menu_profile.php` now points «الملف الشخصي» to it (old menu saved; `php menu_profile.php rollback`).
 - Checked from the command line as admin (old card only) and in the browser as student2 (new cards, menu -> /my/).
+
+### «لوحة التحكم» hidden for members; the page is called «الملف الشخصي»
+- DB backup: `moodle_db_2026-12-12_10-21.sql` (OK).
+- Goal (hers): members and lecturers reach everything from «الملف الشخصي» in the picture menu; no «لوحة التحكم».
+- `local_mishkatsettings` 2026121200 (1.1), new setting «إخفاء «لوحة التحكم» عن المشتركين والمحاضرين»
+  (`local_mishkatsettings/hidedashboard`, on by default). For everyone except site admins, the head hook adds:
+  - CSS hiding the `/my/` link in the top menu, its «المزيد» dropdown and the phone drawer;
+  - a script renaming the Dashboard heading and browser-tab title «لوحة التحكم» → «الملف الشخصي».
+- The Dashboard itself is NOT turned off (turning it off would send everyone to «مقرراتي» and lose the cards).
+- Admin: no change (link, title and classic profile stay).
+- Roll back: untick the setting. Nothing is deleted.
+
+### Picture menu: التقديرات، الملفات الخاصة، التفضيلات moved into «الملف الشخصي»
+- DB backup: `moodle_db_2026-12-12_10-31.sql` (OK).
+- `blocks/mishkatwelcome` 2026121202 (1.3): «روابط سريعة» gets «الملفات الخاصة» (`/user/files.php`, if the user may
+  manage own files) and «التفضيلات» (`/user/preferences.php`). «تقديراتي» was already there.
+- `local_mishkatsettings` 2026121201: with «إخفاء لوحة التحكم…» on, the head hook also hides, for non-admins only, the
+  picture-menu items التقديرات / الملفات الخاصة / التفضيلات and the divider before التفضيلات. The menu setting
+  (`customusermenuitems`) is unchanged, so the admin's menu keeps all items.
+- Members' picture menu: الملف الشخصي، الإعدادات، تسجيل الخروج.
+- Roll back: untick the same setting (brings back «لوحة التحكم» and the three menu items). Nothing is deleted.
+
+### «الملف الشخصي» (members' Dashboard) in two columns
+- DB backup: `moodle_db_2026-12-12_10-40.sql` (OK).
+- `local_mishkatsettings` 2026121202: for non-admins (with «إخفاء لوحة التحكم…» on) the head script adds the class
+  `mishkat-member` to `<html>`.
+- `blocks/mishkatwelcome` 2026121203 (1.4) `styles.css`, only under `html.mishkat-member #page-my-index`:
+  CSS grid, 1080px wide: welcome (full width) | «روابط سريعة» + «المطلوب منك» | «مقرراتي» (full width) |
+  «شهاداتي» + «حسابي». Cards in one row have the same height. One column at 991px and below.
+- Admin: never gets the class, so the admin Dashboard stays one column as before.
+- Roll back: untick the same setting, or remove that CSS block. Nothing is deleted.

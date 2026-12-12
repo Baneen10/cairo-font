@@ -47,3 +47,5 @@ $string['acc_username'] = 'Username';
 $string['acc_firstaccess'] = 'First access';
 $string['acc_courses'] = 'Courses';
 $string['acc_certificates'] = 'Certificates';
+$string['link_files'] = 'Private files';
+$string['link_preferences'] = 'Preferences';

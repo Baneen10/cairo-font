@@ -47,3 +47,5 @@ $string['acc_username'] = 'اسم المستخدم';
 $string['acc_firstaccess'] = 'أول دخول للمنصة';
 $string['acc_courses'] = 'عدد المقررات';
 $string['acc_certificates'] = 'الشهادات';
+$string['link_files'] = 'الملفات الخاصة';
+$string['link_preferences'] = 'التفضيلات';

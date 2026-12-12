@@ -6,14 +6,24 @@ use core\hook\output\before_standard_head_html_generation;
 defined('MOODLE_INTERNAL') || die();
 
 /**
- * Puts data-mtheme="dark" on <html> as early as possible (inside <head>), so a dark page never flashes white.
- * Site administration pages stay light.
+ * 1. Puts data-mtheme="dark" on <html> as early as possible (inside <head>), so a dark page never flashes white.
+ *    Site administration pages stay light.
+ * 2. (2026-12-12) For everyone except site admins: «لوحة التحكم» disappears from the top menu / phone menu, and the
+ *    Dashboard page is called «الملف الشخصي» (the profile now lives there). Site admins see everything as before.
  */
 class hook_callbacks {
     public static function before_standard_head_html_generation(before_standard_head_html_generation $hook): void {
+        if (during_initial_install() || !isloggedin() || isguestuser()) {
+            return;
+        }
+        self::dark_mode($hook);
+        self::profile_dashboard($hook);
+    }
+
+    /** Dark mode script. */
+    protected static function dark_mode(before_standard_head_html_generation $hook): void {
         global $PAGE;
-        if (during_initial_install() || !get_config('local_mishkatsettings', 'enabled')
-                || !isloggedin() || isguestuser() || $PAGE->pagelayout === 'admin') {
+        if (!get_config('local_mishkatsettings', 'enabled') || $PAGE->pagelayout === 'admin') {
             return;
         }
         $mode = get_user_preferences(mode::PREF, mode::LIGHT);
@@ -26,5 +36,34 @@ class hook_callbacks {
             return;
         }
         $hook->add_html('<script>' . $js . '</script>');
+    }
+
+    /** Hide «لوحة التحكم» links and rename the Dashboard to «الملف الشخصي» (not for site admins). */
+    protected static function profile_dashboard(before_standard_head_html_generation $hook): void {
+        if (!get_config('local_mishkatsettings', 'hidedashboard') || is_siteadmin()) {
+            return;
+        }
+        $a = 'a[href$="/my/"], a[href$="/my/index.php"]';
+        $css = '.moremenu li.nav-item:has(> ' . str_replace(', ', '), .moremenu li.nav-item:has(> ', $a) . '),'
+            . '.moremenu .dropdown-menu li:has(> ' . str_replace(', ', '), .moremenu .dropdown-menu li:has(> ', $a) . '),'
+            . '.drawercontent .list-group > ' . str_replace(', ', ', .drawercontent .list-group > ', $a)
+            . '{display:none !important;}'
+            // Picture menu: التقديرات، الملفات الخاصة، التفضيلات now live in «الملف الشخصي» (quick links).
+            . '.usermenu .dropdown-item[href$="/grade/report/overview/index.php"],'
+            . '.usermenu .dropdown-item[href$="/grade/report/mygrades.php"],'
+            . '.usermenu .dropdown-item[href$="/user/files.php"],'
+            . '.usermenu .dropdown-item[href$="/user/preferences.php"],'
+            . '.usermenu .dropdown-divider:has(+ .dropdown-item[href$="/user/preferences.php"])'
+            . '{display:none !important;}';
+        $old = json_encode(get_string('myhome'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG);
+        $new = json_encode(get_string('profile'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG);
+        // html.mishkat-member: members' profile page uses the two-column layout (block_mishkatwelcome styles.css).
+        $js = '(function(){document.documentElement.classList.add("mishkat-member");var o=' . $old . ',n=' . $new . ';'
+            . 'if(document.title.indexOf(o)===0){document.title=n+document.title.slice(o.length);}'
+            . 'document.addEventListener("DOMContentLoaded",function(){'
+            . 'if(document.body.id!=="page-my-index"){return;}'
+            . 'document.querySelectorAll("#page-header h1, .page-header-headings h1").forEach(function(h){'
+            . 'if(h.textContent.trim()===o){h.textContent=n;}});});})();';
+        $hook->add_html('<style>' . $css . '</style><script>' . $js . '</script>');
     }
 }

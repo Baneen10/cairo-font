@@ -21,3 +21,5 @@ $string['save'] = 'Save';
 $string['saved'] = 'Your settings were saved.';
 $string['disabled'] = 'The settings page is closed right now.';
 $string['privacy:metadata:preference:mode'] = 'Light, dark, or following the device.';
+$string['hidedashboard'] = 'Hide «Dashboard» from members and lecturers';
+$string['hidedashboard_desc'] = 'The «Dashboard» link disappears from the top and phone menus and the page is called «Profile» (they open it from the user menu). Site admins see everything as before. Untick to bring the link and the name back; nothing is deleted.';

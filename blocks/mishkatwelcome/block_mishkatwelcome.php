@@ -185,6 +185,11 @@ class block_mishkatwelcome extends block_base {
                 get_string('link_certificates', $p)];
         }
         $links[] = [new moodle_url('/grade/report/overview/index.php'), 'fa-chart-column', get_string('link_grades', $p)];
+        // 2026-12-12: moved here from the picture menu (hidden there for members).
+        if (has_capability('moodle/user:manageownfiles', context_user::instance($uid))) {
+            $links[] = [new moodle_url('/user/files.php'), 'fa-folder-open', get_string('link_files', $p)];
+        }
+        $links[] = [new moodle_url('/user/preferences.php'), 'fa-sliders', get_string('link_preferences', $p)];
         $links[] = [new moodle_url('/mod/forum/user.php', ['id' => $uid]), 'fa-comments', get_string('link_posts', $p)];
         $links[] = [new moodle_url('/mod/forum/user.php', ['id' => $uid, 'mode' => 'discussions']), 'fa-list',
             get_string('link_discussions', $p)];

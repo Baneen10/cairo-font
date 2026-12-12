@@ -228,3 +228,41 @@ html[data-mtheme="dark"] body#page-my-index .mishkat-card-welcome .mw-avatar { b
 #page-my-index .block_mishkatwelcome.mishkat-card-welcome:has(.mw-short) { border-top: 1px solid #b5d99c; }
 #page-my-index .mishkat-card-welcome .mw-short { flex: 1; }
 #page-my-index .mishkat-card-welcome .mw-short .mw-links { margin-top: 10px; display: block; }
+
+/* 2026-12-12: members' profile page (html.mishkat-member, set by local_mishkatsettings; site admins never get it)
+   in two columns on a computer:
+     welcome (full) | quick links + «المطلوب منك» | «مقرراتي» (full) | «شهاداتي» + «حسابي».
+   Cards in the same row have the same height. One column on phones and small tablets. */
+html.mishkat-member #page-my-index #block-region-content {
+    max-width: 1080px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+}
+html.mishkat-member #page-my-index #block-region-content > :not(section) {
+    position: absolute;   /* skip links and their anchors take no grid cell */
+}
+html.mishkat-member #page-my-index #block-region-content > .block.card {
+    margin-bottom: 0;
+}
+html.mishkat-member #page-my-index #block-region-content > .mishkat-card-welcome,
+html.mishkat-member #page-my-index #block-region-content > .block_myoverview {
+    grid-column: 1 / -1;
+}
+html.mishkat-member #page-my-index .mishkat-card-links .mw-quick {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 991px) {
+    html.mishkat-member #page-my-index #block-region-content {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    html.mishkat-member #page-my-index .mishkat-card-links .mw-quick {
+        grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+    }
+}
+@media (max-width: 575px) {
+    html.mishkat-member #page-my-index .mishkat-card-links .mw-quick {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
