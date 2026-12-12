@@ -27,3 +27,14 @@ DB backup before the changes: `C:\Moodle\backups\db\moodle_db_2026-12-12_08-37.s
   opened from the menu (no `?query`). A lecturer's profile `profile.php?id=…` opened from a list keeps the old behaviour.
 - `back_home_2026-12-12/usermenu_back.php` adds one line after the footer-pages line (needs `back_home.php` applied).
 - Roll back: `php usermenu_back.php rollback`.
+
+### «خطط التعلم» hidden, «الكفاءات» kept
+- DB backup: `moodle_db_2026-12-12_08-55.sql` (OK).
+- She does not use learning plans. Competencies stay on: the framework «مستوى كفاءة Excel» (3 competencies, linked to
+  the Excel course) keeps working.
+- `hide_learningplans_2026-12-12/hide_lp.php` appends a marked block to the Academi Custom CSS
+  (`theme_academi/customcss`; old value saved next to the script on the server, first run only). It hides:
+  - every link to `/admin/tool/lp/plans.php` (the «خطط التعلم» line in the profile, «متنوع» card) and its list item;
+  - the «خطط التعلم / ليست هناك خطة تعلم…» part under each competency on the course competencies page.
+- The page itself still opens if someone types its address; nothing is turned off or deleted.
+- Roll back: `php hide_lp.php rollback`.
