@@ -13,7 +13,15 @@ defined('MOODLE_INTERNAL') || die();
  */
 class hook_callbacks {
     public static function before_standard_head_html_generation(before_standard_head_html_generation $hook): void {
-        if (during_initial_install() || !isloggedin() || isguestuser()) {
+        if (during_initial_install()) {
+            return;
+        }
+        if (!is_siteadmin()) {
+            // 2026-12-12: no «?» footer button (support / profile / log out, all available elsewhere) for anyone
+            // but the site admin: visitors, guests, members and lecturers.
+            $hook->add_html('<style>[data-region="footer-container-popover"]{display:none !important;}</style>');
+        }
+        if (!isloggedin() || isguestuser()) {
             return;
         }
         self::dark_mode($hook);

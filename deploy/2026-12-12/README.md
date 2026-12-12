@@ -163,3 +163,8 @@ DB backup before the changes: `C:\Moodle\backups\db\moodle_db_2026-12-12_08-37.s
   and ordered like the country list; العراق = site time zone (99, Asia/Baghdad). A user's existing value outside
   the list stays selectable. Options are a subset of Moodle's own, so form validation is unchanged.
   Admin unchanged. Roll back: revert this commit.
+
+### «?» footer button hidden for everyone except the admin
+- `local_mishkatsettings` head hook (now also runs for visitors and guests, for this rule only): hides
+  `[data-region="footer-container-popover"]` when the viewer is not a site admin. Its links (support, profile,
+  log out) are already in the user menu and the «الدعم» button. Roll back: revert this commit.
