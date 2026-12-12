@@ -53,7 +53,7 @@ class stats {
         foreach (self::numbers() as $key => $n) {
             $items .= '<div class="mst-item"><div class="mst-ico"><svg viewBox="0 0 24 24" aria-hidden="true">' . $icons[$key]
                 . '</svg></div><div class="mst-label">' . s(get_string('stat_' . $key, $p)) . '</div>'
-                . '<div class="mst-num">' . number_format($n) . '</div></div>';
+                . '<div class="mst-num" data-n="' . (int)$n . '">' . number_format($n) . '</div></div>';
         }
         // Transparent, in the page's own colours (her request): green line icons in light circles, gold numbers.
         $css = '#page-site-index #region-main > div:has(> #marketingspot) > #mishkat-stats{order:1}.mst{position:relative;padding:40px 18px;margin:10px 0 24px;background:transparent}'
@@ -72,7 +72,16 @@ class stats {
             . '.mst-num{font-size:2.3rem}}';
         $js = '(function(){var s=document.getElementById("mishkat-stats");if(!s){return;}'
             . 'var a=document.getElementById("marketingspot")||document.getElementById("promoted-courses");'
-            . 'if(a&&a.parentNode){a.parentNode.insertBefore(s,a.nextSibling);}s.hidden=false;})();';
+            . 'if(a&&a.parentNode){a.parentNode.insertBefore(s,a.nextSibling);}s.hidden=false;'
+            // Count up from 0 when the band comes into view (once); the real number is already in the HTML.
+            . 'var ns=s.querySelectorAll(".mst-num[data-n]");'
+            . 'if(!("IntersectionObserver" in window)||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){return;}'
+            . 'ns.forEach(function(e){e.textContent="0";});'
+            . 'function run(e){var n=+e.getAttribute("data-n"),d=1800,t0=null;'
+            . 'function f(t){if(t0===null){t0=t;}var p=Math.min(1,(t-t0)/d),v=Math.round(n*(1-Math.pow(1-p,3)));'
+            . 'e.textContent=v.toLocaleString("en-US");if(p<1){requestAnimationFrame(f);}}requestAnimationFrame(f);}'
+            . 'var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){o.disconnect();ns.forEach(run);}});},{threshold:0.4});'
+            . 'o.observe(s);})();';
         return '<style>' . $css . '</style><section id="mishkat-stats" class="mst" dir="rtl" hidden aria-label="'
             . s(get_string('stat_title', $p)) . '"><div class="mst-grid">' . $items . '</div></section><script>' . $js . '</script>';
     }

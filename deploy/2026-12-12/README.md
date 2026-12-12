@@ -210,3 +210,5 @@ DB backup before the changes: `C:\Moodle\backups\db\moodle_db_2026-12-12_08-37.s
 - Follow-up (her request): transparent look in the page colours (green icons in light circles, gold numbers,
   thin separators); order rule made as specific as the theme's front-page ordering rule so it sits before
   «ابدأ رحلة التعلّم».
+- Follow-up: the numbers count up from 0 (1.8 s, ease-out) when the band scrolls into view, once. Skipped when the
+  visitor asks for reduced motion or the browser has no IntersectionObserver (the real number stays in the HTML).
