@@ -185,3 +185,18 @@ DB backup before the changes: `C:\Moodle\backups\db\moodle_db_2026-12-12_08-37.s
 - Roll back / before launch: `php create_test_lecturers.php rollback` (unenrol + suspend, nothing deleted).
 - Follow-up: on phones the same footer content is shown inline (`#page-footer .footer-content-popover`: support,
   «تم دخولك بصفة», «التبديل إلى القالب القياسي», «مشغل بواسطة»); hidden too for non-admins.
+
+### Lecturer (مدرّب/ة) profile page, as in the approved preview
+- DB backup 13:37 (OK). `local_mishkatsettings` 2026121204 (1.3).
+- New public page `local/mishkatsettings/lecturer.php?id=` (only for users with the «مُحاضِر» role in a course;
+  anyone else goes to /teachers.php): picture, title + name, position, country / degree / course count, stars,
+  «قيّم المدرّب» (only for members allowed to rate), bio, courses with images, expertise tags, rating distribution.
+  «آخر التعليقات» and «التقييمات والتعليقات» only for the admin and the lecturer (comments are private).
+- The admin fills the information there («تعديل معلومات المدرّب», admin only): title / degree / expertise in user
+  preferences `mishkat_lec_*`, position in the standard department field, bio in the standard description
+  (plain text) - both also shown on «نخبة المحاضرين».
+- Hook `before_http_headers`: `user/profile.php?id=` and `user/view.php?id=` of a lecturer open the new page for
+  everyone except the admin (admin keeps Moodle's page).
+- `teachers.php`: «عرض الملف الشخصي» shown to everyone, pointing to the new page.
+- Test trainer زينب كريم (id 11) filled with the preview's sample text.
+- Roll back: revert this commit, purge caches.

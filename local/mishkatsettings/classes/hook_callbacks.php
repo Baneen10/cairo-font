@@ -12,6 +12,33 @@ defined('MOODLE_INTERNAL') || die();
  *    Dashboard page is called «الملف الشخصي» (the profile now lives there). Site admins see everything as before.
  */
 class hook_callbacks {
+    /**
+     * 2026-12-12: «user/profile.php?id=» and «user/view.php?id=» of a lecturer (role «مُحاضِر») open
+     * local/mishkatsettings/lecturer.php instead, for everyone except site admins (they keep Moodle's page).
+     */
+    public static function before_http_headers(\core\hook\output\before_http_headers $hook): void {
+        global $SCRIPT, $DB;
+        if (during_initial_install() || is_siteadmin()) {
+            return;
+        }
+        if ($SCRIPT !== '/user/profile.php' && $SCRIPT !== '/user/view.php') {
+            return;
+        }
+        $id = optional_param('id', 0, PARAM_INT);
+        if (!$id) {
+            return;
+        }
+        $islecturer = $DB->record_exists_sql("SELECT 1
+                                                FROM {role_assignments} ra
+                                                JOIN {role} r ON r.id = ra.roleid AND r.shortname = 'lecturer'
+                                                JOIN {context} ctx ON ctx.id = ra.contextid AND ctx.contextlevel = :lvl
+                                               WHERE ra.userid = :u AND ctx.instanceid <> :site",
+            ['lvl' => CONTEXT_COURSE, 'u' => $id, 'site' => SITEID]);
+        if ($islecturer) {
+            redirect(new \moodle_url('/local/mishkatsettings/lecturer.php', ['id' => $id]));
+        }
+    }
+
     public static function before_standard_head_html_generation(before_standard_head_html_generation $hook): void {
         if (during_initial_install()) {
             return;

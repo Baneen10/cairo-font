@@ -190,7 +190,8 @@ if ($ratings_on) {
                 
                 // المقررات التي يدرّسها هذا الأستاذ (محسوبة مسبقاً أعلى الصفحة)
                 $courses = $taught_courses[$teacher->id] ?? [];
-                $profileurl = new moodle_url('/user/profile.php', array('id' => $teacher->id));
+                // 2026-12-12: the lecturer page (public), for everyone.
+                $profileurl = new moodle_url('/local/mishkatsettings/lecturer.php', array('id' => $teacher->id));
                 $fullname = fullname($teacher);
                 $bio = format_text($teacher->description, $teacher->descriptionformat, ['context' => context_user::instance($teacher->id)]);
             ?>
@@ -231,12 +232,12 @@ if ($ratings_on) {
                         && local_mishkatrating_rateable_courses((int)$teacher->id, (int)$USER->id);
                     $can_see_comments = $ratings_on && $show_profile_links && ($can_view_all || $USER->id == $teacher->id);
                     ?>
-                    <?php if ($show_profile_button || $can_rate || $can_see_comments): ?>
+                    <?php if (true): // 2026-12-12: profile button for everyone. ?>
                     <div class="teacher-actions">
                         <?php if ($can_rate): ?>
                             <a href="<?php echo new moodle_url('/local/mishkatrating/rate.php', ['teacherid' => $teacher->id]); ?>" class="teacher-btn teacher-btn-gold">قيّم الأستاذ</a>
                         <?php endif; ?>
-                        <?php if ($show_profile_links && $show_profile_button): ?>
+                        <?php if (true): // 2026-12-12: lecturer page is public. ?>
                             <a href="<?php echo $profileurl; ?>" class="teacher-btn">عرض الملف الشخصي</a>
                         <?php endif; ?>
                         <?php if ($can_see_comments): ?>
