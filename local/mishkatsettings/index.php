@@ -99,7 +99,13 @@ echo $OUTPUT->header();
     </div>
   </section>
 
-  <button type="submit" class="msett-save"><?php echo s(get_string('save', $p)); ?></button>
+  <noscript><button type="submit" class="msett-save"><?php echo s(get_string('save', $p)); ?></button></noscript>
 </form>
+<script>
+// A choice is saved the moment it is picked (no separate "save" button to miss at the bottom of the page).
+document.querySelectorAll('form.msett .msett-radio').forEach(function (r) {
+    r.addEventListener('change', function () { r.form.submit(); });
+});
+</script>
 <?php
 echo $OUTPUT->footer();
