@@ -23,3 +23,5 @@ $string['disabled'] = 'The settings page is closed right now.';
 $string['privacy:metadata:preference:mode'] = 'Light, dark, or following the device.';
 $string['hidedashboard'] = 'Hide «Dashboard» from members and lecturers';
 $string['hidedashboard_desc'] = 'The «Dashboard» link disappears from the top and phone menus and the page is called «Profile» (they open it from the user menu). Site admins see everything as before. Untick to bring the link and the name back; nothing is deleted.';
+$string['hidenotifications'] = 'Hide unwanted notifications from members and lecturers';
+$string['hidenotifications_desc'] = '15 notification types (feedback, forum, lesson, badges, learning plans, competencies, insights, contact requests, async backup, grades, report schedules, course welcome) are hidden on «Notification preferences». They are switched off in existing accounts by the deploy script, and in new accounts automatically while this is ticked. Site admins are not affected.';

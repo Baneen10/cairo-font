@@ -16,5 +16,12 @@ if ($hassiteconfig) {
         get_string('hidedashboard_desc', 'local_mishkatsettings'),
         1
     ));
+    // 2026-12-12: 15 notification types switched off and hidden for everyone except site admins.
+    $settings->add(new admin_setting_configcheckbox(
+        'local_mishkatsettings/hidenotifications',
+        get_string('hidenotifications', 'local_mishkatsettings'),
+        get_string('hidenotifications_desc', 'local_mishkatsettings'),
+        1
+    ));
     $ADMIN->add('localplugins', $settings);
 }

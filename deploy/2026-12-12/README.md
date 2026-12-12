@@ -110,3 +110,22 @@ DB backup before the changes: `C:\Moodle\backups\db\moodle_db_2026-12-12_08-37.s
   «شهاداتي» + «حسابي». Cards in one row have the same height. One column at 991px and below.
 - Admin: never gets the class, so the admin Dashboard stays one column as before.
 - Roll back: untick the same setting, or remove that CSS block. Nothing is deleted.
+
+### 15 notification types switched off and hidden for members and lecturers
+- DB backup: `moodle_db_2026-12-12_11-07.sql` (OK).
+- Her choice, after being told what members will miss (forum posts, grade changes, course welcome message).
+- `local_mishkatsettings` 2026121203 (1.2):
+  - `classes/notifications.php` - the list (`OFF`): feedback submission + reminder, forum posts + digests, lesson
+    graded essay, badge recipient + creator, learning-plan comment, competency comment, insights, contact requests,
+    async backup/restore, grade notifications, report-builder schedule, course welcome message.
+  - setting «إخفاء إشعارات غير مطلوبة عن المشتركين والمحاضرين» (`hidenotifications`, on).
+  - head hook: for non-admins, hides those rows on «تفضيلات الإشعارات» (and the then-empty headings
+    الإفادة / منتدى / الدرس).
+  - `db/events.php`: `user_created` observer switches them off in every new non-admin account.
+- `notifications_off_2026-12-12/notifications_off.php`: user preference `message_provider_<type>_enabled = none` for
+  every existing non-admin account (5 accounts; the admin, user 2, left alone). Old values saved next to the script.
+  Checked: new-account observer works (probe inside a rolled-back transaction, nothing kept).
+- Note: «جدولة منشئ التقارير» by e-mail is forced on by the site, so it can't be switched off per user; it only reaches
+  people the admin sends scheduled reports to.
+- Roll back: `php notifications_off.php rollback`, then untick the setting (rows come back, new accounts get the
+  site defaults). Nothing is deleted.

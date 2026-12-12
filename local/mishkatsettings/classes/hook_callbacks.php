@@ -18,6 +18,9 @@ class hook_callbacks {
         }
         self::dark_mode($hook);
         self::profile_dashboard($hook);
+        if (get_config('local_mishkatsettings', 'hidenotifications') && !is_siteadmin()) {
+            $hook->add_html('<style>' . notifications::css() . '</style>');
+        }
     }
 
     /** Dark mode script. */
