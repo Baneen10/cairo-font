@@ -151,3 +151,8 @@ DB backup before the changes: `C:\Moodle\backups\db\moodle_db_2026-12-12_08-37.s
 - DB backup 11:44 (OK). `block_mishkatwelcome` 2026121205 (1.6): each certificate line shows the course name
   (bold), then «certificate name · date» in small text. For everyone, admin included (her choice).
 - Roll back: revert this commit, then purge caches.
+
+### More fields hidden on «تعديل الملف الشخصي»
+- Non-admins: MoodleNet profile, picture description, and the sections «الأسماء الإضافية», «الاهتمامات»,
+  «اختياري» (idnumber, institution, department, phones, address). Hidden only; stored values untouched.
+  Admin unchanged. Roll back: revert this commit.

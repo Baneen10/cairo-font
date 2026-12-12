@@ -22,7 +22,11 @@ class hook_callbacks {
             // 2026-12-12: no «مراسلة» (message yourself) button next to the «الإعدادات» heading.
             // 2026-12-12: no «الوصف» (HTML description editor) on «تعديل الملف الشخصي».
             $hook->add_html('<style>#page-local-mishkatsettings-index .header-button-group,'
-                . '#page-user-edit #fitem_id_description_editor'
+                . '#page-user-edit #fitem_id_description_editor,'
+                // Also MoodleNet profile, picture description and the «الأسماء الإضافية» / «الاهتمامات» / «اختياري» sections.
+                . '#page-user-edit #fitem_id_moodlenetprofile,#page-user-edit #fitem_id_imagealt,'
+                . '#page-user-edit #id_moodle_additional_names,#page-user-edit #id_moodle_interests,'
+                . '#page-user-edit #id_moodle_optional'
                 . '{display:none !important;}</style>');
         }
         if (get_config('local_mishkatsettings', 'hidenotifications') && !is_siteadmin()) {
