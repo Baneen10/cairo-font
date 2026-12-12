@@ -1,5 +1,5 @@
 <?php
-// Picture-menu pages (الملف الشخصي، التقديرات، الملفات الخاصة، الإعدادات، التفضيلات), opened from the menu (no ?query):
+// Picture-menu pages + Dashboard (2026-12-12: «الملف الشخصي» now opens /my/) (الملف الشخصي، التقديرات، الملفات الخاصة، الإعدادات، التفضيلات), opened from the menu (no ?query):
 // «رجوع» goes straight to the front page, like the footer pages. Needs back_home.php applied first.
 // A profile or grades page WITH a query (e.g. a lecturer's profile ?id=5 from a list) keeps the old behaviour.
 //   php usermenu_back.php            -> apply (safe to re-run)
@@ -10,7 +10,7 @@ require('C:/Moodle/server/moodle/config.php');
 $anchor = '        if (footerPages.indexOf(location.pathname) !== -1) { goParent(home + "/"); return; }';
 $line = "\n" . '        // Picture-menu pages opened from the menu (2026-12-12): straight to the front page too.' . "\n"
     . '        var menuPages = ["/user/profile.php", "/grade/report/overview/index.php", "/user/files.php",' . "\n"
-    . '            "/local/mishkatsettings/index.php", "/user/preferences.php"];' . "\n"
+    . '            "/local/mishkatsettings/index.php", "/user/preferences.php", "/my/", "/my/index.php"];' . "\n"
     . '        if (!location.search && menuPages.indexOf(location.pathname) !== -1) { goParent(home + "/"); return; }';
 
 $html = (string)$CFG->additionalhtmlfooter;

@@ -24,7 +24,9 @@ class block_mishkatwelcome_edit_form extends block_edit_form {
         $mform->addElement('header', 'configheader', get_string('blocksettings', 'block'));
         $mform->addElement('select', 'config_section', get_string('section', 'block_mishkatwelcome'), [
             'welcome' => get_string('section_welcome', 'block_mishkatwelcome'),
+            'links' => get_string('linkstitle', 'block_mishkatwelcome'),
             'certificates' => get_string('section_certificates', 'block_mishkatwelcome'),
+            'account' => get_string('accounttitle', 'block_mishkatwelcome'),
         ]);
         $mform->setDefault('config_section', 'welcome');
     }

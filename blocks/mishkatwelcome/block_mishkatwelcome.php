@@ -50,20 +50,23 @@ class block_mishkatwelcome extends block_base {
     /**
      * Which card this instance shows.
      *
-     * @return string welcome|certificates
+     * @return string welcome|links|certificates|account
      */
     protected function section(): string {
         $section = $this->config->section ?? 'welcome';
-        return $section === 'certificates' ? 'certificates' : 'welcome';
+        return in_array($section, self::SECTIONS, true) ? $section : 'welcome';
     }
+
+    /** @var string[] the cards this block can show (2026-12-12: links and account came from the profile page) */
+    const SECTIONS = ['welcome', 'links', 'certificates', 'account'];
 
     /**
      * Title per card (the welcome card has no title bar).
      */
     public function specialization() {
-        $this->title = $this->section() === 'certificates'
-            ? get_string('certificates', 'block_mishkatwelcome')
-            : get_string('section_welcome', 'block_mishkatwelcome');
+        $titles = ['welcome' => 'section_welcome', 'links' => 'linkstitle', 'certificates' => 'certificates',
+            'account' => 'accounttitle'];
+        $this->title = get_string($titles[$this->section()], 'block_mishkatwelcome');
     }
 
     /**
@@ -101,10 +104,85 @@ class block_mishkatwelcome extends block_base {
             return $this->content;
         }
         $this->add_dashboard_js();
-        $this->content->text = $this->section() === 'certificates'
-            ? $this->certificates_html((int)$USER->id)
-            : $this->welcome_html();
+        switch ($this->section()) {
+            case 'certificates':
+                $this->content->text = $this->certificates_html((int)$USER->id);
+                break;
+            case 'links':
+                $this->content->text = $this->links_html();
+                break;
+            case 'account':
+                $this->content->text = $this->account_html();
+                break;
+            default:
+                $this->content->text = $this->welcome_html();
+        }
         return $this->content;
+    }
+
+    /**
+     * Small icon + text button.
+     */
+    protected function btn(moodle_url $url, string $icon, string $text, string $class): string {
+        return html_writer::link($url, html_writer::tag('i', '', ['class' => 'fa ' . $icon, 'aria-hidden' => 'true'])
+            . ' ' . html_writer::span($text), ['class' => $class]);
+    }
+
+    /**
+     * «روابط سريعة»: the useful links of the profile page, one tap each.
+     *
+     * @return string
+     */
+    protected function links_html(): string {
+        global $USER, $CFG;
+        $p = 'block_mishkatwelcome';
+        $uid = (int)$USER->id;
+        $sys = context_system::instance();
+        $links = [];
+        if (core_component::get_component_directory('mod_customcert')) {
+            $links[] = [new moodle_url('/mod/customcert/my_certificates.php', ['userid' => $uid]), 'fa-certificate',
+                get_string('link_certificates', $p)];
+        }
+        $links[] = [new moodle_url('/grade/report/overview/index.php'), 'fa-chart-column', get_string('link_grades', $p)];
+        $links[] = [new moodle_url('/mod/forum/user.php', ['id' => $uid]), 'fa-comments', get_string('link_posts', $p)];
+        $links[] = [new moodle_url('/mod/forum/user.php', ['id' => $uid, 'mode' => 'discussions']), 'fa-list',
+            get_string('link_discussions', $p)];
+        if (!empty($CFG->enableblogs) && has_capability('moodle/blog:view', $sys)) {
+            $links[] = [new moodle_url('/blog/index.php', ['userid' => $uid]), 'fa-pen', get_string('link_blog', $p)];
+        }
+        if (has_capability('report/usersessions:manageownsessions', $sys)) {
+            $links[] = [new moodle_url('/report/usersessions/user.php'), 'fa-laptop', get_string('link_sessions', $p)];
+        }
+        $html = '';
+        foreach ($links as [$url, $icon, $text]) {
+            $html .= $this->btn($url, $icon, $text, 'mw-q');
+        }
+        return html_writer::div($html, 'mw-quick');
+    }
+
+    /**
+     * «حسابي»: a few facts from the profile page.
+     *
+     * @return string
+     */
+    protected function account_html(): string {
+        global $USER, $DB;
+        $p = 'block_mishkatwelcome';
+        $fmt = get_string('strftimedate', 'langconfig');
+        $courses = count(enrol_get_all_users_courses($USER->id, true, 'id'));
+        $certs = $DB->get_manager()->table_exists('customcert_issues')
+            ? $DB->count_records('customcert_issues', ['userid' => $USER->id]) : 0;
+        $rows = [
+            [get_string('acc_username', $p), s($USER->username)],
+            [get_string('acc_firstaccess', $p), $USER->firstaccess ? userdate($USER->firstaccess, $fmt) : '—'],
+            [get_string('acc_courses', $p), $courses],
+            [get_string('acc_certificates', $p), $certs],
+        ];
+        $html = '';
+        foreach ($rows as [$k, $v]) {
+            $html .= html_writer::div(html_writer::span($k, 'mw-k') . html_writer::span($v, 'mw-v'), 'mw-row');
+        }
+        return $html;
     }
 
     /**
@@ -127,13 +205,48 @@ class block_mishkatwelcome extends block_base {
             $due = get_string('due_many', 'block_mishkatwelcome', $count);
         }
         $name = format_string($USER->firstname, true, ['context' => context_system::instance()]);
-        $html = html_writer::tag('div', get_string('hello', 'block_mishkatwelcome', $name) . ' 👋', ['class' => 'mw-hello']);
-        $html .= html_writer::tag('div', $due, ['class' => 'mw-due' . ($count ? '' : ' mw-due-none')]);
-        $support = html_writer::link(new moodle_url('/user/contactsitesupport.php'),
-            html_writer::tag('i', '', ['class' => 'fa fa-headset', 'aria-hidden' => 'true']) . ' '
-            . get_string('support', 'block_mishkatwelcome'), ['class' => 'mw-support']);
-        $html .= html_writer::tag('div', $support, ['class' => 'mw-links']);
-        return $html;
+        $p = 'block_mishkatwelcome';
+        global $OUTPUT;
+
+        // 2026-12-12: the profile page merged into the welcome card (picture, e-mail, country, last login, edit buttons).
+        $pic = $OUTPUT->user_picture($USER, ['size' => 100, 'link' => false, 'visibletoscreenreaders' => false,
+            'class' => 'mw-avatar']);
+        $meta = [];
+        if (!empty($USER->email)) {
+            $meta[] = html_writer::span(html_writer::tag('i', '', ['class' => 'fa fa-envelope', 'aria-hidden' => 'true'])
+                . ' ' . s($USER->email), 'mw-meta-i', ['dir' => 'ltr']);
+        }
+        if (!empty($USER->country)) {
+            $countries = get_string_manager()->get_list_of_countries();
+            if (isset($countries[$USER->country])) {
+                $meta[] = html_writer::span(html_writer::tag('i', '', ['class' => 'fa fa-location-dot', 'aria-hidden' => 'true'])
+                    . ' ' . s($countries[$USER->country]), 'mw-meta-i');
+            }
+        }
+        if (!empty($USER->lastlogin)) {
+            $meta[] = html_writer::span(html_writer::tag('i', '', ['class' => 'fa fa-clock', 'aria-hidden' => 'true'])
+                . ' ' . get_string('lastlogin', $p, userdate($USER->lastlogin, get_string('strftimedatetimeshort', 'langconfig'))),
+                'mw-meta-i');
+        }
+
+        $main = html_writer::tag('div', get_string('hello', $p, $name) . ' 👋', ['class' => 'mw-hello']);
+        if ($meta) {
+            $main .= html_writer::div(implode('', $meta), 'mw-meta');
+        }
+        $main .= html_writer::tag('div', $due, ['class' => 'mw-due' . ($count ? '' : ' mw-due-none')]);
+
+        $btns = $this->btn(new moodle_url('/user/edit.php', ['id' => $USER->id, 'returnto' => 'profile']), 'fa-user-pen',
+            get_string('editprofile', $p), 'mw-support mw-primary');
+        if (get_config('local_mishkatsettings', 'enabled')
+                && file_exists($GLOBALS['CFG']->dirroot . '/local/mishkatsettings/index.php')) {
+            $btns .= $this->btn(new moodle_url('/local/mishkatsettings/index.php'), 'fa-gear', get_string('settings', $p),
+                'mw-support');
+        }
+        $btns .= $this->btn(new moodle_url('/user/contactsitesupport.php'), 'fa-headset', get_string('support', $p),
+            'mw-support');
+
+        return html_writer::div($pic, 'mw-pic') . html_writer::div($main, 'mw-main')
+            . html_writer::div($btns, 'mw-links');
     }
 
     /**

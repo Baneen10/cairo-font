@@ -105,3 +105,121 @@
         font-size: 1.2rem;
     }
 }
+
+/* 2026-12-12: profile merged into the Dashboard. */
+/* Welcome card: picture | hello, e-mail, country, last login, tasks | buttons. */
+#page-my-index .mishkat-card-welcome .card-text,
+#page-my-index .mishkat-card-welcome .card-body > .card-text {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+#page-my-index .mishkat-card-welcome {
+    border-top: 4px solid #c39237;
+}
+#page-my-index .mishkat-card-welcome .mw-pic { flex: none; }
+#page-my-index .mishkat-card-welcome .mw-avatar {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 2px #c39237;
+    margin: 0;
+}
+#page-my-index .mishkat-card-welcome .mw-main { flex: 1; min-width: 200px; }
+#page-my-index .mishkat-card-welcome .mw-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin-top: 4px;
+    color: #4d5a45;
+    font-size: .88rem;
+}
+#page-my-index .mishkat-card-welcome .mw-meta .fa { color: #c39237; }
+#page-my-index .mishkat-card-welcome .mw-due { margin-top: 6px; }
+#page-my-index .mishkat-card-welcome .mw-links {
+    margin-top: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+#page-my-index .mishkat-card-welcome .mw-support.mw-primary {
+    background: #0f5132;
+    border-color: #0f5132;
+    color: #fff;
+}
+
+/* Quick links card. */
+#page-my-index .mishkat-card-links .mw-quick {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+    gap: 10px;
+}
+#page-my-index .mishkat-card-links .mw-q {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 8px;
+    border: 1px solid #e3e9dd;
+    border-radius: 12px;
+    background: #fbfcfa;
+    color: #26361d;
+    font-weight: 600;
+    font-size: .9rem;
+    text-align: center;
+    text-decoration: none;
+}
+#page-my-index .mishkat-card-links .mw-q .fa { font-size: 1.35rem; color: #0f5132; }
+#page-my-index .mishkat-card-links .mw-q:hover,
+#page-my-index .mishkat-card-links .mw-q:focus-visible {
+    border-color: #c39237;
+    background: #fff8e6;
+    color: #0f5132;
+}
+
+/* Account card. */
+#page-my-index .mishkat-card-account .mw-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-top: 1px solid #eef2ea;
+    font-size: .93rem;
+}
+#page-my-index .mishkat-card-account .mw-row:first-child { border-top: 0; }
+#page-my-index .mishkat-card-account .mw-k { color: #5b6470; }
+#page-my-index .mishkat-card-account .mw-v { font-weight: 600; color: #26361d; }
+
+@media (max-width: 575px) {
+    #page-my-index .mishkat-card-welcome .mw-avatar { width: 64px; height: 64px; }
+    #page-my-index .mishkat-card-welcome .mw-links { width: 100%; }
+    #page-my-index .mishkat-card-links .mw-quick { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Dark mode (local_mishkatsettings puts data-mtheme="dark" on <html>). */
+html[data-mtheme="dark"] body#page-my-index .mishkat-card-welcome .mw-meta { color: #b9c4b5 !important; }
+html[data-mtheme="dark"] body#page-my-index .mishkat-card-links .mw-q {
+    background: #16201a !important;
+    border-color: #34443a !important;
+    color: #e3e9df !important;
+}
+html[data-mtheme="dark"] body#page-my-index .mishkat-card-links .mw-q .fa { color: #e6c76a !important; }
+html[data-mtheme="dark"] body#page-my-index .mishkat-card-account .mw-row { border-color: #26332a !important; }
+html[data-mtheme="dark"] body#page-my-index .mishkat-card-account .mw-k { color: #9aa79c !important; }
+html[data-mtheme="dark"] body#page-my-index .mishkat-card-account .mw-v { color: #e3e9df !important; }
+html[data-mtheme="dark"] body#page-my-index .mishkat-card-welcome .mw-hello { color: #e6c76a !important; }
+html[data-mtheme="dark"] body#page-my-index .mishkat-card-welcome .mw-due { color: #a8d08d !important; }
+html[data-mtheme="dark"] body#page-my-index .mishkat-card-welcome .mw-support {
+    background: #16201a !important;
+    border-color: #34443a !important;
+    color: #e3e9df !important;
+}
+html[data-mtheme="dark"] body#page-my-index .mishkat-card-welcome .mw-support.mw-primary {
+    background: #c39237 !important;
+    border-color: #c39237 !important;
+    color: #121a14 !important;
+}
+html[data-mtheme="dark"] body#page-my-index .mishkat-card-welcome .mw-avatar { border-color: #1a241d; }

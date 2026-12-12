@@ -46,3 +46,28 @@ DB backup before the changes: `C:\Moodle\backups\db\moodle_db_2026-12-12_08-37.s
 - `hide_sitegrades_2026-12-12/hide_sitegrades.php` appends a marked block to the Academi Custom CSS, profile page only
   (`#page-user-profile`); links to real courses (id=3, id=11…) are not matched. Old value saved next to the script.
 - Roll back: `php hide_sitegrades.php rollback`.
+
+### Cron runs every minute (no more "4 minutes" warning)
+- `C:\Moodle\cron\moodle_cron.vbs` (outside git): `admin\cli\cron.php --keep-alive=0`, so each run does the due tasks
+  once and exits; the Windows task «Moodle Cron» starts it again every minute. Before, each run stayed alive ~3 minutes
+  (Moodle's default keep-alive) and the admin page warned about a 4-minute gap although tasks ran every minute.
+- Roll back: copy `moodle_cron_old_2026-12-12.vbs` (same folder) over `moodle_cron.vbs`.
+- Note: the task is set to "No Start On Batteries" - on a laptop running on battery, cron does not start.
+
+### Profile merged into the Dashboard («لوحة التحكم»)
+- DB backup: `moodle_db_2026-12-12_10-02.sql` (OK).
+- `blocks/mishkatwelcome` version 2026121200 (release 1.1), two new cards and a bigger welcome card:
+  - welcome: picture, «مرحباً …», e-mail, country, last login, tasks this week; buttons «تعديل بياناتي وصورتي»
+    (`/user/edit.php`), «الإعدادات» (only if local_mishkatsettings is on), «الدعم».
+  - `links` «روابط سريعة»: شهاداتي، تقديراتي، منشوراتي بالمنتدى، نقاشاتي بالمنتدى، مدونتي (only if blogs are on),
+    أجهزتي المسجّلة (= «جلسات المستعرض»).
+  - `account` «حسابي»: username, first access, number of courses, number of certificates.
+  - Dark-mode colours for all three in the block's `styles.css`.
+- `dashboard_profile_2026-12-12/dashboard_profile.php` adds the two cards (links after welcome, account at the end) to
+  the default Dashboard AND to every user's own Dashboard copy (nobody reset, nothing deleted). Ids saved next to the
+  script. Roll back: `php dashboard_profile.php rollback` (removes only those cards).
+- `dashboard_profile_2026-12-12/menu_profile.php`: picture menu «الملف الشخصي» now opens `/my/`.
+  `/user/profile.php` still works (lecturers and members open each other's profiles there; after «تعديل بياناتي»
+  Moodle returns to it). Roll back: `php menu_profile.php rollback`.
+- `back_home_2026-12-12/usermenu_back.php` updated: «رجوع» on the Dashboard (`/my/`) goes to the front page too.
+- Admin: the admin's Dashboard gets the same cards; site administration pages are not touched.
