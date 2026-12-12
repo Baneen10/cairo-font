@@ -50,3 +50,11 @@ $string['lec_f_degree_hint'] = 'e.g. PhD in Artificial Intelligence.';
 $string['lec_f_expertise'] = 'Areas of expertise';
 $string['lec_f_expertise_hint'] = 'Separate with commas.';
 $string['lec_f_bio'] = 'About';
+// 2026-12-12: front page statistics (classes/stats.php).
+$string['showstats'] = 'Show platform statistics on the front page';
+$string['showstats_desc'] = 'Four live numbers: visible courses, members (without admins and trainers), trainers, issued certificates. Shown to everyone after the identity section.';
+$string['stat_title'] = 'Platform statistics';
+$string['stat_courses'] = 'Courses';
+$string['stat_members'] = 'Members';
+$string['stat_lecturers'] = 'Trainers';
+$string['stat_certificates'] = 'Certificates issued';

@@ -50,3 +50,11 @@ $string['lec_f_degree_hint'] = 'مثل: دكتوراه في الذكاء الا�
 $string['lec_f_expertise'] = 'مجالات الخبرة';
 $string['lec_f_expertise_hint'] = 'افصل بينها بفاصلة، مثل: الذكاء الاصطناعي، تعلّم الآلة، Python';
 $string['lec_f_bio'] = 'النبذة';
+// 2026-12-12: front page statistics (classes/stats.php).
+$string['showstats'] = 'عرض «إحصائيات المنصة» في الصفحة الرئيسية';
+$string['showstats_desc'] = 'شريط بأربعة أرقام تُحسب تلقائياً: المقررات الظاهرة، المشتركون (بدون الأدمن والمدرّبين)، المدرّبون، والشهادات الصادرة. يظهر للجميع بعد «هويتنا الأكاديمية».';
+$string['stat_title'] = 'إحصائيات المنصة';
+$string['stat_courses'] = 'مقرر تدريبي';
+$string['stat_members'] = 'مشترك';
+$string['stat_lecturers'] = 'مدرّب';
+$string['stat_certificates'] = 'شهادة صادرة';

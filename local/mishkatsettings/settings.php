@@ -23,5 +23,12 @@ if ($hassiteconfig) {
         get_string('hidenotifications_desc', 'local_mishkatsettings'),
         1
     ));
+    // 2026-12-12: front page statistics band (classes/stats.php).
+    $settings->add(new admin_setting_configcheckbox(
+        'local_mishkatsettings/showstats',
+        get_string('showstats', 'local_mishkatsettings'),
+        get_string('showstats_desc', 'local_mishkatsettings'),
+        1
+    ));
     $ADMIN->add('localplugins', $settings);
 }

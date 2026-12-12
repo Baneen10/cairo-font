@@ -200,3 +200,10 @@ DB backup before the changes: `C:\Moodle\backups\db\moodle_db_2026-12-12_08-37.s
 - `teachers.php`: «عرض الملف الشخصي» shown to everyone, pointing to the new page.
 - Test trainer زينب كريم (id 11) filled with the preview's sample text.
 - Roll back: revert this commit, purge caches.
+
+### «إحصائيات المنصة» band on the front page
+- `local_mishkatsettings` 2026121205 (1.4): `classes/stats.php` + `before_footer_html_generation` hook (front page
+  only, everyone incl. visitors and the admin). Live numbers: visible courses, members (not admins / lecturers /
+  guest), lecturers (role «مُحاضِر»), issued certificates. Look as in `previews/stats_preview.html`; placed right
+  after «هويتنا الأكاديمية» (flex order 1). Setting «عرض إحصائيات المنصة في الصفحة الرئيسية» (`showstats`, on).
+- Roll back: untick the setting (instant), or revert this commit.
