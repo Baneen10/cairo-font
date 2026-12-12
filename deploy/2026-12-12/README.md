@@ -168,3 +168,7 @@ DB backup before the changes: `C:\Moodle\backups\db\moodle_db_2026-12-12_08-37.s
 - `local_mishkatsettings` head hook (now also runs for visitors and guests, for this rule only): hides
   `[data-region="footer-container-popover"]` when the viewer is not a site admin. Its links (support, profile,
   log out) are already in the user menu and the «الدعم» button. Roll back: revert this commit.
+
+### «الإعدادات» removed from the picture menu
+- Non-admins: user-menu item `/local/mishkatsettings/index.php` hidden (same CSS as التقديرات / الملفات / التفضيلات).
+  The «الإعدادات» button on «الملف الشخصي» stays. Admin unchanged. Roll back: revert this commit.

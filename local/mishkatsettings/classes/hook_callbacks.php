@@ -94,6 +94,8 @@ class hook_callbacks {
             . '.usermenu .dropdown-item[href$="/grade/report/overview/index.php"],'
             . '.usermenu .dropdown-item[href$="/grade/report/mygrades.php"],'
             . '.usermenu .dropdown-item[href$="/user/files.php"],'
+            // 2026-12-12: «الإعدادات» too (her request); the button on «الملف الشخصي» stays.
+            . '.usermenu .dropdown-item[href$="/local/mishkatsettings/index.php"],'
             . '.usermenu .dropdown-item[href$="/user/preferences.php"],'
             . '.usermenu .dropdown-divider:has(+ .dropdown-item[href$="/user/preferences.php"])'
             . '{display:none !important;}';
