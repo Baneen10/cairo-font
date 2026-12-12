@@ -20,7 +20,9 @@ class hook_callbacks {
         self::profile_dashboard($hook);
         if (!is_siteadmin()) {
             // 2026-12-12: no «مراسلة» (message yourself) button next to the «الإعدادات» heading.
-            $hook->add_html('<style>#page-local-mishkatsettings-index .header-button-group'
+            // 2026-12-12: no «الوصف» (HTML description editor) on «تعديل الملف الشخصي».
+            $hook->add_html('<style>#page-local-mishkatsettings-index .header-button-group,'
+                . '#page-user-edit #fitem_id_description_editor'
                 . '{display:none !important;}</style>');
         }
         if (get_config('local_mishkatsettings', 'hidenotifications') && !is_siteadmin()) {

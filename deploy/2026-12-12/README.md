@@ -141,3 +141,8 @@ DB backup before the changes: `C:\Moodle\backups\db\moodle_db_2026-12-12_08-37.s
 ### «مراسلة» button removed from «الإعدادات»
 - `local_mishkatsettings` head hook: for non-admins, hides `.header-button-group` (the message-yourself button)
   on `/local/mishkatsettings/index.php`. Admin unchanged. Roll back: revert this commit.
+
+### «الوصف» hidden on «تعديل الملف الشخصي»
+- Same head-hook style for non-admins: `#page-user-edit #fitem_id_description_editor` hidden. No account had a
+  description (only the built-in guest), so nothing is lost; HTML there was already cleaned (trusttext off).
+  Admin unchanged. Roll back: revert this commit.
