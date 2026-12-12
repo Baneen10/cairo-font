@@ -19,3 +19,11 @@ DB backup before the changes: `C:\Moodle\backups\db\moodle_db_2026-12-12_08-37.s
 - `back_home_2026-12-12/back_home.php` patches the existing MISHKAT BACK-BUTTON block in `additionalhtmlfooter` in place
   (two exact replacements; the old full value is saved next to the script on the server, first run only).
 - Roll back: `php back_home.php rollback`.
+
+### «رجوع» on the picture-menu pages goes straight to the front page too
+- DB backup: `moodle_db_2026-12-12_08-44.sql` (OK).
+- Pages: الملف الشخصي (`/user/profile.php`), التقديرات (`/grade/report/overview/index.php`), الملفات الخاصة
+  (`/user/files.php`), الإعدادات (`/local/mishkatsettings/index.php`), التفضيلات (`/user/preferences.php`), only when
+  opened from the menu (no `?query`). A lecturer's profile `profile.php?id=…` opened from a list keeps the old behaviour.
+- `back_home_2026-12-12/usermenu_back.php` adds one line after the footer-pages line (needs `back_home.php` applied).
+- Roll back: `php usermenu_back.php rollback`.
