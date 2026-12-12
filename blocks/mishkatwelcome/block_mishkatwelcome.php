@@ -104,6 +104,12 @@ class block_mishkatwelcome extends block_base {
             return $this->content;
         }
         $this->add_dashboard_js();
+        // Site admins keep the Dashboard they had before 2026-12-12: no «روابط سريعة» / «حسابي» cards (an empty block
+        // is not shown) and the short welcome card.
+        $admin = is_siteadmin();
+        if ($admin && in_array($this->section(), ['links', 'account'], true)) {
+            return $this->content;
+        }
         switch ($this->section()) {
             case 'certificates':
                 $this->content->text = $this->certificates_html((int)$USER->id);
@@ -115,9 +121,44 @@ class block_mishkatwelcome extends block_base {
                 $this->content->text = $this->account_html();
                 break;
             default:
-                $this->content->text = $this->welcome_html();
+                $this->content->text = $admin ? $this->welcome_short_html() : $this->welcome_html();
         }
         return $this->content;
+    }
+
+    /**
+     * The welcome card as it was before 2026-12-12 (used for site admins): hello, tasks this week, «الدعم».
+     *
+     * @return string
+     */
+    protected function welcome_short_html(): string {
+        global $USER;
+        $p = 'block_mishkatwelcome';
+        $name = format_string($USER->firstname, true, ['context' => context_system::instance()]);
+        $html = html_writer::tag('div', get_string('hello', $p, $name) . ' 👋', ['class' => 'mw-hello']);
+        $html .= html_writer::tag('div', $this->due_text(), ['class' => 'mw-due']);
+        $html .= html_writer::tag('div', $this->btn(new moodle_url('/user/contactsitesupport.php'), 'fa-headset',
+            get_string('support', $p), 'mw-support'), ['class' => 'mw-links']);
+        return html_writer::div($html, 'mw-short');
+    }
+
+    /**
+     * «لا توجد مهام…» / «لديك … مهام…» for the next 7 days.
+     *
+     * @return string
+     */
+    protected function due_text(): string {
+        $count = $this->due_count();
+        if ($count === 0) {
+            return get_string('due_none', 'block_mishkatwelcome') . ' ✓';
+        } else if ($count === 1) {
+            return get_string('due_one', 'block_mishkatwelcome');
+        } else if ($count === 2) {
+            return get_string('due_two', 'block_mishkatwelcome');
+        } else if ($count <= 10) {
+            return get_string('due_few', 'block_mishkatwelcome', $count);
+        }
+        return get_string('due_many', 'block_mishkatwelcome', $count);
     }
 
     /**

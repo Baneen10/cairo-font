@@ -71,3 +71,11 @@ DB backup before the changes: `C:\Moodle\backups\db\moodle_db_2026-12-12_08-37.s
   Moodle returns to it). Roll back: `php menu_profile.php rollback`.
 - `back_home_2026-12-12/usermenu_back.php` updated: «رجوع» on the Dashboard (`/my/`) goes to the front page too.
 - Admin: the admin's Dashboard gets the same cards; site administration pages are not touched.
+
+### Admin Dashboard kept as it was (same day, after her review)
+- DB backup: `moodle_db_2026-12-12_10-15.sql` (OK).
+- `blocks/mishkatwelcome` 2026121201 (1.2): for site admins the welcome card is the old short one (hello, tasks, «الدعم»)
+  and the «روابط سريعة» / «حسابي» cards return empty content, so Moodle does not show them. Members keep the new cards.
+- New `local/mishkatsettings/profile.php`: site admins -> `/user/profile.php`, everyone else -> `/my/`.
+  `menu_profile.php` now points «الملف الشخصي» to it (old menu saved; `php menu_profile.php rollback`).
+- Checked from the command line as admin (old card only) and in the browser as student2 (new cards, menu -> /my/).

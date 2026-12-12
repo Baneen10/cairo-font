@@ -223,3 +223,8 @@ html[data-mtheme="dark"] body#page-my-index .mishkat-card-welcome .mw-support.mw
     color: #121a14 !important;
 }
 html[data-mtheme="dark"] body#page-my-index .mishkat-card-welcome .mw-avatar { border-color: #1a241d; }
+
+/* Site admins: the welcome card exactly as before 2026-12-12 (no gold top line, links under the text). */
+#page-my-index .block_mishkatwelcome.mishkat-card-welcome:has(.mw-short) { border-top: 1px solid #b5d99c; }
+#page-my-index .mishkat-card-welcome .mw-short { flex: 1; }
+#page-my-index .mishkat-card-welcome .mw-short .mw-links { margin-top: 10px; display: block; }
