@@ -176,3 +176,10 @@ DB backup before the changes: `C:\Moodle\backups\db\moodle_db_2026-12-12_08-37.s
 ### «شهاداتي» removed from «روابط سريعة»
 - `block_mishkatwelcome`: the certificates link is no longer in the quick links (the «شهاداتي» card has
   «عرض جميع الشهادات»). Quick links are members-only, so the admin is unchanged. Roll back: revert this commit.
+
+### Two test lecturer accounts
+- DB backup 12:47 (OK). `test_lecturers_2026-12-12/create_test_lecturers.php`: lecturer1 (أحمد حسن, id 10,
+  Microsoft Excel2026) and lecturer2 (زينب كريم, id 11, Artificial Intelligence Tools), fake example.com e-mails,
+  enrolled with the «مُحاضِر» role (no capabilities). Passwords appended to the local test_accounts.txt (not in git).
+- Their names now show on those courses, «نخبة المحاضرين» and the lecturer ratings - remove before launch.
+- Roll back / before launch: `php create_test_lecturers.php rollback` (unenrol + suspend, nothing deleted).
