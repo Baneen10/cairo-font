@@ -26,7 +26,9 @@ class hook_callbacks {
                 // Also MoodleNet profile, picture description and the «الأسماء الإضافية» / «الاهتمامات» / «اختياري» sections.
                 . '#page-user-edit #fitem_id_moodlenetprofile,#page-user-edit #fitem_id_imagealt,'
                 . '#page-user-edit #id_moodle_additional_names,#page-user-edit #id_moodle_interests,'
-                . '#page-user-edit #id_moodle_optional'
+                // «اختياري» stays only for «الهاتف» (her choice).
+                . '#page-user-edit #fitem_id_idnumber,#page-user-edit #fitem_id_institution,'
+                . '#page-user-edit #fitem_id_department,#page-user-edit #fitem_id_phone2,#page-user-edit #fitem_id_address'
                 . '{display:none !important;}</style>');
         }
         if (get_config('local_mishkatsettings', 'hidenotifications') && !is_siteadmin()) {

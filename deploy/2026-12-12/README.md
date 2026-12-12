@@ -155,4 +155,5 @@ DB backup before the changes: `C:\Moodle\backups\db\moodle_db_2026-12-12_08-37.s
 ### More fields hidden on «تعديل الملف الشخصي»
 - Non-admins: MoodleNet profile, picture description, and the sections «الأسماء الإضافية», «الاهتمامات»,
   «اختياري» (idnumber, institution, department, phones, address). Hidden only; stored values untouched.
+  Then (her request) «اختياري» shown again with only «الهاتف» (phone1).
   Admin unchanged. Roll back: revert this commit.
