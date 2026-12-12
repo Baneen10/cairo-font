@@ -31,6 +31,24 @@ class hook_callbacks {
                 . '#page-user-edit #fitem_id_department,#page-user-edit #fitem_id_phone2,#page-user-edit #fitem_id_address'
                 . '{display:none !important;}</style>');
         }
+        if (!is_siteadmin()) {
+            // 2026-12-12: «المنطقة الزمنية» lists the same countries as «إختر البلد», by country name, in the same order.
+            // Iraq = the site time zone (99, Asia/Baghdad). A value outside the list (set earlier) is kept as is.
+            $zones = ['IQ' => '99', 'KW' => 'Asia/Kuwait', 'SA' => 'Asia/Riyadh', 'JO' => 'Asia/Amman',
+                'SY' => 'Asia/Damascus', 'TR' => 'Europe/Istanbul', 'IR' => 'Asia/Tehran', 'AE' => 'Asia/Dubai',
+                'BH' => 'Asia/Bahrain', 'DZ' => 'Africa/Algiers', 'DJ' => 'Africa/Djibouti', 'SD' => 'Africa/Khartoum',
+                'SO' => 'Africa/Mogadishu', 'OM' => 'Asia/Muscat', 'PS' => 'Asia/Gaza', 'QA' => 'Asia/Qatar',
+                'KM' => 'Indian/Comoro', 'LB' => 'Asia/Beirut', 'LY' => 'Africa/Tripoli', 'EG' => 'Africa/Cairo',
+                'MA' => 'Africa/Casablanca', 'MR' => 'Africa/Nouakchott', 'TN' => 'Africa/Tunis', 'YE' => 'Asia/Aden'];
+            $hook->add_html('<script>document.addEventListener("DOMContentLoaded",function(){'
+                . 'if(document.body.id!=="page-user-edit"){return;}'
+                . 'var t=document.getElementById("id_timezone"),c=document.getElementById("id_country");if(!t||!c){return;}'
+                . 'var z=' . json_encode($zones) . ',cur=t.value,keep=[];'
+                . 'Array.prototype.forEach.call(c.options,function(o){var v=z[o.value],x=v&&t.querySelector(\'option[value="\'+v+\'"]\');'
+                . 'if(x){x.text=o.text;keep.push(x);}});'
+                . 'var own=t.querySelector(\'option[value="\'+cur+\'"]\');if(own&&keep.indexOf(own)<0){keep.push(own);}'
+                . 't.innerHTML="";keep.forEach(function(o){t.appendChild(o);});t.value=cur;});</script>');
+        }
         if (get_config('local_mishkatsettings', 'hidenotifications') && !is_siteadmin()) {
             $hook->add_html('<style>' . notifications::css() . '</style>');
         }

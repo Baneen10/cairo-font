@@ -157,3 +157,9 @@ DB backup before the changes: `C:\Moodle\backups\db\moodle_db_2026-12-12_08-37.s
   «اختياري» (idnumber, institution, department, phones, address). Hidden only; stored values untouched.
   Then (her request) «اختياري» shown again with only «الهاتف» (phone1).
   Admin unchanged. Roll back: revert this commit.
+
+### «المنطقة الزمنية» lists the same countries as «إختر البلد»
+- Non-admins, `user/edit.php`: head-hook JS keeps only one time zone per allowed country (`allcountrycodes`), named
+  and ordered like the country list; العراق = site time zone (99, Asia/Baghdad). A user's existing value outside
+  the list stays selectable. Options are a subset of Moodle's own, so form validation is unchanged.
+  Admin unchanged. Roll back: revert this commit.
