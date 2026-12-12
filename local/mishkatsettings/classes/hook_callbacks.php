@@ -18,6 +18,11 @@ class hook_callbacks {
         }
         self::dark_mode($hook);
         self::profile_dashboard($hook);
+        if (!is_siteadmin()) {
+            // 2026-12-12: no «مراسلة» (message yourself) button next to the «الإعدادات» heading.
+            $hook->add_html('<style>#page-local-mishkatsettings-index .header-button-group'
+                . '{display:none !important;}</style>');
+        }
         if (get_config('local_mishkatsettings', 'hidenotifications') && !is_siteadmin()) {
             $hook->add_html('<style>' . notifications::css() . '</style>');
         }

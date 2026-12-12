@@ -137,3 +137,7 @@ DB backup before the changes: `C:\Moodle\backups\db\moodle_db_2026-12-12_08-37.s
   gold top line and light green welcome card, round avatar with gold ring, buttons as in the preview,
   «المطلوب منك» without its filter / sort / search bar, dark-mode colours.
 - Roll back: `git revert` this commit, then purge caches.
+
+### «مراسلة» button removed from «الإعدادات»
+- `local_mishkatsettings` head hook: for non-admins, hides `.header-button-group` (the message-yourself button)
+  on `/local/mishkatsettings/index.php`. Admin unchanged. Roll back: revert this commit.
