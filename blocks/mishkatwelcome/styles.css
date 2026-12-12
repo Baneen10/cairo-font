@@ -266,3 +266,67 @@ html.mishkat-member #page-my-index .mishkat-card-links .mw-quick {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+/* 2026-12-12: members' «الملف الشخصي» styled like her approved preview (profile_grid_preview.html). */
+html.mishkat-member #page-my-index #block-region-content > .block.card.mishkat-card-welcome {
+    border-top: 4px solid #c39237;
+    background: #eaf3de;
+}
+html.mishkat-member #page-my-index .mishkat-card-welcome .mw-pic .userpicture,
+html.mishkat-member #page-my-index .mishkat-card-welcome .mw-pic .userinitials {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 2px #c39237;
+    margin: 0;
+}
+html.mishkat-member #page-my-index .mishkat-card-welcome .mw-pic .userinitials {
+    display: grid;
+    place-items: center;
+    background: #dfe8d6;
+    color: #0f5132;
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+/* Buttons: one filled, the rest white with a light green line. */
+html.mishkat-member #page-my-index .mishkat-card-welcome .mw-support .fa { display: none; }
+html.mishkat-member #page-my-index .mishkat-card-welcome .mw-support {
+    background: #fff;
+    border: 1px solid #b5d99c;
+    color: #0f5132;
+    font-weight: 700;
+    padding: 6px 16px;
+}
+html.mishkat-member #page-my-index .mishkat-card-welcome .mw-support.mw-primary {
+    background: #0f5132;
+    border-color: #0f5132;
+    color: #fff;
+}
+/* Quick links: colour icons, 4 per row, short names. */
+html.mishkat-member #page-my-index .mishkat-card-links .mw-q {
+    gap: 4px;
+    padding: 12px 4px;
+    font-size: .88rem;
+}
+html.mishkat-member #page-my-index .mishkat-card-links .mw-emoji {
+    font-size: 1.35rem;
+    line-height: 1.2;
+}
+/* «المطلوب منك»: just the list (or the empty message), without the filter / sort / search bar. */
+html.mishkat-member #page-my-index .block_timeline .row.g-0:has([data-region="day-filter"]) {
+    display: none;
+}
+/* Card titles. */
+html.mishkat-member #page-my-index #block-region-content > .block.card .card-title {
+    font-size: 1.1rem;
+}
+/* Dark mode for the parts above. */
+html[data-mtheme="dark"].mishkat-member body#page-my-index #block-region-content > .block.card.mishkat-card-welcome {
+    background: #1a241d !important;
+}
+html[data-mtheme="dark"].mishkat-member body#page-my-index .mishkat-card-welcome .mw-pic .userinitials {
+    background: #16201a;
+    color: #e6c76a;
+    border-color: #1a241d;
+}

@@ -199,9 +199,13 @@ class block_mishkatwelcome extends block_base {
         if (has_capability('report/usersessions:manageownsessions', $sys)) {
             $links[] = [new moodle_url('/report/usersessions/user.php'), 'fa-laptop', get_string('link_sessions', $p)];
         }
+        // Colour icons as in her approved preview (2026-12-12); the full name stays as the tooltip.
+        $emoji = ['fa-certificate' => '🎓', 'fa-chart-column' => '📊', 'fa-folder-open' => '📁', 'fa-sliders' => '🎚️',
+            'fa-comments' => '💬', 'fa-list' => '🗂️', 'fa-pen' => '✍️', 'fa-laptop' => '💻'];
         $html = '';
         foreach ($links as [$url, $icon, $text]) {
-            $html .= $this->btn($url, $icon, $text, 'mw-q');
+            $html .= html_writer::link($url, html_writer::span($emoji[$icon] ?? '•', 'mw-emoji', ['aria-hidden' => 'true'])
+                . html_writer::span($text), ['class' => 'mw-q', 'title' => $text]);
         }
         return html_writer::div($html, 'mw-quick');
     }

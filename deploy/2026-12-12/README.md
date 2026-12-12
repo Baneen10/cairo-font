@@ -129,3 +129,11 @@ DB backup before the changes: `C:\Moodle\backups\db\moodle_db_2026-12-12_08-37.s
   people the admin sends scheduled reports to.
 - Roll back: `php notifications_off.php rollback`, then untick the setting (rows come back, new accounts get the
   site defaults). Nothing is deleted.
+
+### Members' «الملف الشخصي» styled like the approved preview
+- Her request: the page should look like `previews/profile_grid_preview.html`.
+- `block_mishkatwelcome` 2026121204 (1.5): colour icons in «روابط سريعة» (full name kept as tooltip), shorter names
+  (منشوراتي / نقاشاتي / أجهزتي), and CSS (only under `html.mishkat-member`, so the admin page is unchanged):
+  gold top line and light green welcome card, round avatar with gold ring, buttons as in the preview,
+  «المطلوب منك» without its filter / sort / search bar, dark-mode colours.
+- Roll back: `git revert` this commit, then purge caches.
