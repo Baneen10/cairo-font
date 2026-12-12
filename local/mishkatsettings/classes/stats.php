@@ -55,15 +55,21 @@ class stats {
                 . '</svg></div><div class="mst-label">' . s(get_string('stat_' . $key, $p)) . '</div>'
                 . '<div class="mst-num">' . number_format($n) . '</div></div>';
         }
-        $css = '.mst{order:1;position:relative;padding:46px 18px;color:#fff;margin:24px 0;border-radius:16px;overflow:hidden;'
-            . 'background:linear-gradient(rgba(16,60,45,.88),rgba(16,60,45,.88)),radial-gradient(circle at 20% 30%,#4f7a62 0,transparent 40%),'
-            . 'radial-gradient(circle at 80% 70%,#2f5a45 0,transparent 45%),#1e4a39}'
+        // Transparent, in the page's own colours (her request): green line icons in light circles, gold numbers.
+        $css = '#page-site-index #region-main > div:has(> #marketingspot) > #mishkat-stats{order:1}.mst{position:relative;padding:40px 18px;margin:10px 0 24px;background:transparent}'
             . '.mst-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}'
-            . '.mst-ico{width:92px;height:92px;margin:0 auto 14px;border-radius:50%;border:1px dashed rgba(255,255,255,.45);display:grid;place-items:center}'
-            . '.mst-ico svg{width:34px;height:34px;stroke:#e6c76a;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}'
-            . '.mst-label{font-weight:700;font-size:1.05rem;margin-bottom:18px;color:#fff}'
-            . '.mst-num{font-size:3.4rem;font-weight:800;color:#e6c76a;line-height:1}'
-            . '@media (max-width:760px){.mst-grid{grid-template-columns:repeat(2,1fr);gap:30px 10px}.mst-num{font-size:2.4rem}}';
+            . '.mst-item+.mst-item{border-inline-start:1px solid #e3e9dd}'
+            . '.mst-ico{width:84px;height:84px;margin:0 auto 12px;border-radius:50%;border:1px dashed #b5d99c;background:#f1f6ec;display:grid;place-items:center}'
+            . '.mst-ico svg{width:32px;height:32px;stroke:#0f5132;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}'
+            . '.mst-num{font-size:3rem;font-weight:800;color:#c39237;line-height:1}'
+            . '.mst-label{font-weight:700;font-size:1.05rem;color:#0f5132;margin-bottom:10px}'
+            . 'html[data-mtheme="dark"] .mst-ico{background:#16201a;border-color:#3a5040}'
+            . 'html[data-mtheme="dark"] .mst-ico svg{stroke:#a8d08d}'
+            . 'html[data-mtheme="dark"] .mst-label{color:#d9e2d3}'
+            . 'html[data-mtheme="dark"] .mst-num{color:#e6c76a}'
+            . 'html[data-mtheme="dark"] .mst-item+.mst-item{border-color:#2a3a2f}'
+            . '@media (max-width:760px){.mst-grid{grid-template-columns:repeat(2,1fr);gap:30px 10px}.mst-item+.mst-item{border:0}'
+            . '.mst-num{font-size:2.3rem}}';
         $js = '(function(){var s=document.getElementById("mishkat-stats");if(!s){return;}'
             . 'var a=document.getElementById("marketingspot")||document.getElementById("promoted-courses");'
             . 'if(a&&a.parentNode){a.parentNode.insertBefore(s,a.nextSibling);}s.hidden=false;})();';

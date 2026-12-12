@@ -207,3 +207,6 @@ DB backup before the changes: `C:\Moodle\backups\db\moodle_db_2026-12-12_08-37.s
   guest), lecturers (role «مُحاضِر»), issued certificates. Look as in `previews/stats_preview.html`; placed right
   after «هويتنا الأكاديمية» (flex order 1). Setting «عرض إحصائيات المنصة في الصفحة الرئيسية» (`showstats`, on).
 - Roll back: untick the setting (instant), or revert this commit.
+- Follow-up (her request): transparent look in the page colours (green icons in light circles, gold numbers,
+  thin separators); order rule made as specific as the theme's front-page ordering rule so it sits before
+  «ابدأ رحلة التعلّم».
